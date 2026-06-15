@@ -32,8 +32,8 @@
                 },
                 {
                     "targetSceneId": "IMG_20260529_160241_00_245",
-                    "yaw": 3.0604361261776365,
-                    "pitch": 0.1487163057942702,
+                    "yaw": 3.031453028978447,
+                    "pitch": 0.14581774548495474,
                     "type": "ground-radar",
                     "label": "إلى 245"
                 },
@@ -43,16 +43,6 @@
                     "pitch": 0.0490478502014593,
                     "type": "ground-radar",
                     "label": "إلى 240"
-                },
-                {
-                    "targetSceneId": "IMG_20260529_160316_00_246",
-                    "yaw": -2.7669316460251707,
-                    "pitch": 0.025649458240586398,
-                    "type": "3d-arrow",
-                    "label": "إلى 246",
-                    "customImageUrl": "",
-                    "opacity": 1,
-                    "rotation": 270
                 }
             ]
         },
@@ -252,16 +242,6 @@
                     "pitch": 0.30824144067483417,
                     "type": "ground-radar",
                     "label": "إلى 245"
-                },
-                {
-                    "targetSceneId": "IMG_20260529_155535_00_239",
-                    "yaw": -2.306009588147699,
-                    "pitch": 0.1725437805353458,
-                    "type": "3d-arrow",
-                    "label": "إلى 239",
-                    "customImageUrl": "",
-                    "opacity": 1,
-                    "rotation": 270
                 }
             ]
         },
@@ -287,22 +267,22 @@
                 },
                 {
                     "targetSceneId": "IMG_20260529_160440_00_248",
-                    "yaw": 0.19850762318383097,
-                    "pitch": 0.3012005759048044,
+                    "yaw": 0.15706463016230288,
+                    "pitch": 0.3161230442225733,
                     "type": "ground-radar",
                     "label": "إلى 248"
                 },
                 {
                     "targetSceneId": "IMG_20260529_160622_00_249mod",
-                    "yaw": -0.05064296012139913,
-                    "pitch": 0.09606278997181583,
+                    "yaw": -0.05194235532163205,
+                    "pitch": 0.10951925475138857,
                     "type": "ground-radar",
                     "label": "إلى 249mod"
                 },
                 {
                     "targetSceneId": "IMG_20260529_161003_00_252mod",
-                    "yaw": 1.194543257768336,
-                    "pitch": 0.26624707985346596,
+                    "yaw": 1.1726156867084363,
+                    "pitch": 0.33378766507631497,
                     "type": "ground-radar",
                     "label": "إلى 252mod"
                 }
@@ -635,7 +615,8 @@
             "northOffset": 0,
             "initialYaw": 0,
             "initialPitch": 0,
-            "hotspots": []
+            "hotspots": [],
+            "name": "284"
         },
         {
             "sceneId": "IMG_20260529_164439_00_284mod",

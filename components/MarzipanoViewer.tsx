@@ -1605,6 +1605,131 @@ export default function MarzipanoViewer() {
                   }}
                 />
               </div>
+
+              {editingHotspot.type === "3d-blur" && (
+                <>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "8px",
+                      marginTop: "8px",
+                    }}
+                  >
+                    <label
+                      style={{
+                        fontSize: "14px",
+                        color: "#aaa",
+                        fontWeight: "bold",
+                      }}
+                    >
+                      العرض (Width):
+                    </label>
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: "12px",
+                        alignItems: "center",
+                      }}
+                    >
+                      <input
+                        type="range"
+                        min="50"
+                        max="600"
+                        step="10"
+                        value={editingHotspot.width || 100}
+                        onChange={(e) => {
+                          const val = parseInt(e.target.value);
+                          setEditingHotspot({ ...editingHotspot, width: val });
+                          const iconContainer =
+                            editingHotspot.domElement.querySelector(
+                              ".hs-icon-container",
+                            );
+                          if (iconContainer)
+                            iconContainer.innerHTML = getHotspotStyle(
+                              editingHotspot.type,
+                              editingHotspot.customImageUrl,
+                              editingHotspot.opacity,
+                              editingHotspot.rotation,
+                              val,
+                              editingHotspot.height,
+                            );
+                        }}
+                        style={{ flex: 1, cursor: "pointer" }}
+                      />
+                      <span
+                        style={{
+                          width: "40px",
+                          textAlign: "center",
+                          fontSize: "13px",
+                        }}
+                      >
+                        {editingHotspot.width || 100}px
+                      </span>
+                    </div>
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "8px",
+                      marginTop: "8px",
+                    }}
+                  >
+                    <label
+                      style={{
+                        fontSize: "14px",
+                        color: "#aaa",
+                        fontWeight: "bold",
+                      }}
+                    >
+                      الطول (Height):
+                    </label>
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: "12px",
+                        alignItems: "center",
+                      }}
+                    >
+                      <input
+                        type="range"
+                        min="50"
+                        max="600"
+                        step="10"
+                        value={editingHotspot.height || 100}
+                        onChange={(e) => {
+                          const val = parseInt(e.target.value);
+                          setEditingHotspot({ ...editingHotspot, height: val });
+                          const iconContainer =
+                            editingHotspot.domElement.querySelector(
+                              ".hs-icon-container",
+                            );
+                          if (iconContainer)
+                            iconContainer.innerHTML = getHotspotStyle(
+                              editingHotspot.type,
+                              editingHotspot.customImageUrl,
+                              editingHotspot.opacity,
+                              editingHotspot.rotation,
+                              editingHotspot.width,
+                              val,
+                            );
+                        }}
+                        style={{ flex: 1, cursor: "pointer" }}
+                      />
+                      <span
+                        style={{
+                          width: "40px",
+                          textAlign: "center",
+                          fontSize: "13px",
+                        }}
+                      >
+                        {editingHotspot.height || 100}px
+                      </span>
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
 
             <div style={{ display: "flex", gap: "12px", marginTop: "12px" }}>
@@ -1667,6 +1792,8 @@ export default function MarzipanoViewer() {
                       editingHotspot.originalHotspotRef.customImageUrl || "",
                       editingHotspot.originalHotspotRef.opacity ?? 1,
                       editingHotspot.originalHotspotRef.rotation || 0,
+                      editingHotspot.originalHotspotRef.width || 100,
+                      editingHotspot.originalHotspotRef.height || 100,
                     );
                   }
                   setEditingHotspot(null);
