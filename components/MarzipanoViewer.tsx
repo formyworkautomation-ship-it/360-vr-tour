@@ -382,22 +382,40 @@ export default function MarzipanoViewer() {
                 hotspotVisual.style.cursor = "grab"; // إعادة المؤشر في حالة النقر العادي
                 const target = scenes[hotspot.targetSceneId];
                 if (target) {
-                  // الحفاظ على اتجاه الرؤية عند الانتقال للمطور
                   const currentView = viewer.view();
-                  if (
-                    currentView &&
-                    sceneData.northOffset !== undefined &&
-                    target.data.northOffset !== undefined
-                  ) {
-                    const absoluteCompassYaw =
-                      currentView.yaw() + sceneData.northOffset;
-                    const newTargetYaw =
-                      absoluteCompassYaw - target.data.northOffset;
-                    target.scene.view().setYaw(newTargetYaw);
-                    target.scene.view().setPitch(currentView.pitch());
+                  if (currentView) {
+                    let newTargetYaw = currentView.yaw();
+                    if (
+                      sceneData.northOffset !== undefined &&
+                      target.data.northOffset !== undefined
+                    ) {
+                      newTargetYaw =
+                        hotspot.yaw +
+                        sceneData.northOffset -
+                        target.data.northOffset;
+                    }
+
+                    // حركة سينمائية: الالتفات والاندفاع نحو الباب (زوم إن)
+                    viewer.lookTo(
+                      {
+                        yaw: hotspot.yaw,
+                        pitch: hotspot.pitch,
+                        fov: currentView.fov() * 0.6,
+                      },
+                      { duration: 700 },
+                    );
+
+                    // العبور الشبحي (Cross-fade) في منتصف الاندفاع
+                    setTimeout(() => {
+                      target.scene.view().setParameters({
+                        yaw: newTargetYaw,
+                        pitch: currentView.pitch(),
+                        fov: Math.PI / 2,
+                      });
+                      target.scene.switchTo({ transitionDuration: 1500 });
+                      setCurrentSceneId(hotspot.targetSceneId);
+                    }, 400);
                   }
-                  target.scene.switchTo({ transitionDuration: 1200 });
-                  setCurrentSceneId(hotspot.targetSceneId);
                 }
               }
             };
@@ -414,23 +432,40 @@ export default function MarzipanoViewer() {
             if (target) {
               console.log(`جاري الانتقال إلى المشهد: ${hotspot.targetSceneId}`);
 
-              // --- الإبقاء على اتجاه البوصلة للعميل لمنع الضياع المعماري ---
               const currentView = viewer.view();
-              if (
-                currentView &&
-                sceneData.northOffset !== undefined &&
-                target.data.northOffset !== undefined
-              ) {
-                const absoluteCompassYaw =
-                  currentView.yaw() + sceneData.northOffset;
-                const newTargetYaw =
-                  absoluteCompassYaw - target.data.northOffset;
-                target.scene.view().setYaw(newTargetYaw);
-                target.scene.view().setPitch(currentView.pitch());
-              }
+              if (currentView) {
+                let newTargetYaw = currentView.yaw();
+                if (
+                  sceneData.northOffset !== undefined &&
+                  target.data.northOffset !== undefined
+                ) {
+                  newTargetYaw =
+                    hotspot.yaw +
+                    sceneData.northOffset -
+                    target.data.northOffset;
+                }
 
-              target.scene.switchTo({ transitionDuration: 1200 });
-              setCurrentSceneId(hotspot.targetSceneId);
+                // حركة سينمائية: الالتفات والاندفاع نحو الباب (زوم إن)
+                viewer.lookTo(
+                  {
+                    yaw: hotspot.yaw,
+                    pitch: hotspot.pitch,
+                    fov: currentView.fov() * 0.6,
+                  },
+                  { duration: 700 },
+                );
+
+                // العبور الشبحي (Cross-fade) في منتصف الاندفاع
+                setTimeout(() => {
+                  target.scene.view().setParameters({
+                    yaw: newTargetYaw,
+                    pitch: currentView.pitch(),
+                    fov: Math.PI / 2,
+                  });
+                  target.scene.switchTo({ transitionDuration: 1500 });
+                  setCurrentSceneId(hotspot.targetSceneId);
+                }, 400);
+              }
             } else {
               console.error(
                 `المشهد المطلوب غير موجود في بيانات JSON: ${hotspot.targetSceneId}`,
