@@ -2,118 +2,70 @@
 
 import { useEffect, useRef, useState } from "react";
 import Marzipano from "marzipano";
-
-// دالة لتوليد أشكال مختلفة من النقاط الساخنة (نُقلت للخارج لتستخدمها واجهة التعديل)
-const getHotspotStyle = (
-  type: string,
-  customImageUrl?: string,
-  opacity: number = 1,
-  rotation: number = 0,
-) => {
-  if (type === "custom-image" && customImageUrl) {
-    return `
-      <div style="position: relative; width: 55px; height: 55px; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 15px rgba(255,255,255,0.15); border: 2px solid white; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; opacity: ${opacity}; transform: rotate(${rotation}deg); transition: transform 0.2s;">
-        <img src="${customImageUrl}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'" />
-      </div>
-    `;
-  }
-  switch (type) {
-    case "ground-radar":
-      return `
-        <div class="hs-ground-radar" style="opacity: ${opacity};">
-          <div class="ring"></div>
-          <div class="ring"></div>
-          <div class="core"></div>
-        </div>
-      `;
-    case "orb":
-      return `
-        <div class="hs-orb" style="opacity: ${opacity};">
-           <div class="orb-ring"></div>
-           <div class="orb-core"></div>
-        </div>
-      `;
-    case "map-pin":
-      return `
-        <div class="hs-map-pin" style="opacity: ${opacity};">
-          <div class="pin"></div>
-          <div class="pulse"></div>
-        </div>
-      `;
-    case "3d-arrow":
-      return `
-        <div class="hs-3d-arrow" style="opacity: ${opacity}; transform: rotate(${rotation}deg); transition: transform 0.2s;">
-          <div class="arrow-body"></div>
-        </div>
-      `;
-    case "arrow":
-    default:
-      return `
-        <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; opacity: ${opacity}; transform: rotate(${rotation}deg); transition: transform 0.2s;">
-          <div style="position: absolute; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.5); border-radius: 50%; animation: pulse-animation 2s infinite;"></div>
-          <div style="position: relative; background: rgba(0,0,0,0.6); width: 36px; height: 36px; border-radius: 50%; border: 2px solid white; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px); box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
-            <svg viewBox="0 0 24 24" width="20" height="20" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </div>
-        </div>
-      `;
-  }
-};
-
-// --- دالة رياضية جديدة لحساب الحجم بناءً على البعد الرأسي (Pitch) ---
-// pitch = 0 (الأفق) => أصغر حجم
-// pitch = -PI/2 (أسفل الكاميرا) => أكبر حجم
-const calculateScale = (pitch: number) => {
-  // أخذ القيمة المطلقة لتجنب الانعكاس، 0=الأفق (أبعد)، 1.57=رأسي (أقرب)
-  const absPitch = Math.abs(pitch);
-  const ratio = Math.min(1, absPitch / (Math.PI / 2));
-
-  const minScale = 0.65; // حجم أصغر في الأفق (بعيد) لزيادة الواقعية
-  const maxScale = 2.5; // حجم كبير أسفل الكاميرا
-
-  // منحنى تكبير أسي لجعل الانتقال طبيعياً
-  return minScale + (maxScale - minScale) * Math.pow(ratio, 1.8);
-};
+import type {
+  ProjectData,
+  Scene,
+  Hotspot,
+  EditingHotspot,
+  HotspotType,
+} from "./project";
+import { getHotspotStyle, calculateScale } from "./hotspot";
+import HotspotControls from "./HotspotControls";
+import { useProjectStore } from "./projectStore";
+import { useMarzipano } from "./useMarzipano";
 
 export default function MarzipanoViewer() {
   const viewerRef = useRef<HTMLDivElement>(null);
 
   // حالة نافذة التعديل والتحكم المتقدمة
-  const [editingHotspot, setEditingHotspot] = useState<any>(null);
+  const [editingHotspot, setEditingHotspot] = useState<EditingHotspot | null>(
+    null,
+  );
   const [availableIcons, setAvailableIcons] = useState<string[]>([]);
-  const [currentSceneId, setCurrentSceneId] = useState<string>("");
   const [editingSceneId, setEditingSceneId] = useState<string | null>(null);
   const [tempSceneName, setTempSceneName] = useState<string>("");
-  const [projectData, setProjectData] = useState<any>(null);
   const [isGalleryOpen, setIsGalleryOpen] = useState(true);
+  const [isLanding, setIsLanding] = useState(true);
   const [menuPos, setMenuPos] = useState({ x: 50, y: 50 });
+  const {
+    projectData,
+    currentSceneId,
+    setProjectData,
+    setCurrentSceneId,
+    updateSceneName,
+    addHotspot,
+    deleteHotspot,
+    deleteScene,
+    updateHotspot,
+  } = useProjectStore();
   const lastUsedConfigRef = useRef({
     type: "ground-radar",
     customImageUrl: "",
     opacity: 1,
     rotation: 0,
+    width: 100,
+    height: 100,
+    borderRadius: 8,
   });
-  const hotspotElementsRef = useRef<
-    Record<string, Record<string, HTMLElement>>
-  >({});
-  const viewerInstanceRef = useRef<any>(null);
-  const scenesRef = useRef<Record<string, any>>({});
-
-  // تم استبدال [YOUR_BUCKET_NAME] باسم الـ Bucket الحقيقي
-  const SUPABASE_STORAGE_URL =
-    "https://ejvnmawlifhdytktdzer.supabase.co/storage/v1/object/public/tours/project_01/";
+  const hasLandedRef = useRef(false);
 
   // السماح بتعديل أماكن الأسهم فقط في بيئة التطوير (أثناء تشغيل npm run dev)
   const isEditMode = process.env.NODE_ENV === "development";
 
-  // --- جلب البيانات ديناميكياً لتخطي كاش Next.js العنيد ---
+  // --- جلب البيانات بنمط نظيف (Native Fetch) لتجنب أخطاء الشبكة ---
   useEffect(() => {
-    fetch("/data/final_project_data.json?t=" + new Date().getTime())
+    if (projectData) return; // تم جلب البيانات مسبقاً، لا داعي لإعادة الطلب
+
+    fetch("/data/final_project_data.json")
       .then((res) => res.json())
-      .then((data) => setProjectData(data))
+      .then((data) => {
+        setProjectData(data);
+        if (data.scenes.length > 0 && !currentSceneId) {
+          setCurrentSceneId(data.scenes[0].sceneId);
+        }
+      })
       .catch((err) => console.error("Error fetching project data:", err));
-  }, []);
+  }, [projectData, currentSceneId, setProjectData, setCurrentSceneId]);
 
   // جلب الأيقونات المتوفرة آلياً لعرضها في لوحة التحكم
   useEffect(() => {
@@ -151,346 +103,46 @@ export default function MarzipanoViewer() {
     }
   }, []);
 
-  useEffect(() => {
-    const viewerElement = viewerRef.current;
-    if (!viewerElement || !projectData) return;
+  const { viewerInstanceRef, scenesRef, hotspotElementsRef } = useMarzipano({
+    viewerRef,
+    projectData,
+    isEditMode,
+    currentSceneId,
+    setCurrentSceneId,
+    setEditingHotspot,
+    setIsLanding,
+    hasLandedRef,
+  });
 
-    const viewer = new Marzipano.Viewer(viewerElement);
-    viewerInstanceRef.current = viewer; // حفظ النسخة لاستخدامها عند الإفلات
-    const scenes: Record<string, any> = {};
-    hotspotElementsRef.current = {};
-
-    projectData.scenes.forEach((sceneData) => {
-      const imageUrl = `${SUPABASE_STORAGE_URL}${sceneData.sceneId}/base.webp`;
-      console.log("رابط الصورة الذي يحاول الموقع تحميله:", imageUrl);
-      const source = Marzipano.ImageUrlSource.fromString(imageUrl);
-      const geometry = new Marzipano.EquirectGeometry([{ width: 8192 }]);
-
-      const view = new Marzipano.RectilinearView({
-        yaw: sceneData.initialYaw ?? 0,
-        pitch: sceneData.initialPitch ?? 0,
-        fov: Math.PI / 2, // زاوية 90 درجة بدلاً من 45 المسببة للزوم الشديد
-      });
-
-      const scene = viewer.createScene({
-        source: source,
-        geometry: geometry,
-        view: view,
-      });
-
-      scenes[sceneData.sceneId] = { scene, data: sceneData };
-    });
-
-    scenesRef.current = scenes; // تعريض المشاهد للخارج ليتمكن شريط الصور من استخدامها
-
-    projectData.scenes.forEach((sceneData) => {
-      const currentSceneObj = scenes[sceneData.sceneId].scene;
-      if (!hotspotElementsRef.current[sceneData.sceneId])
-        hotspotElementsRef.current[sceneData.sceneId] = {};
-
-      // --- إضافة شعار الأرضية لإخفاء حامل الكاميرا (Nadir Logo) ---
-      const nadirElement = document.createElement("div");
-      nadirElement.className = "nadir-logo";
-      nadirElement.innerHTML = `<img src="/logo.png" alt="Company Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 30px rgba(0,0,0,0.8);" onerror="this.style.display='none'" />`;
-
-      currentSceneObj
-        .hotspotContainer()
-        .createHotspot(
-          nadirElement,
-          { yaw: 0, pitch: Math.PI / 2 },
-          { perspective: { radius: 1000 } },
-        );
-
-      sceneData.hotspots.forEach((hotspot: any) => {
-        // الحاوية الأساسية (لإحداثيات Marzipano)
-        const hotspotWrapper = document.createElement("div");
-
-        const distance = hotspot.distance || 3.0;
-        const type = hotspot.type || "ground-radar";
-        const opacity = hotspot.opacity !== undefined ? hotspot.opacity : 1;
-        const rotation = hotspot.rotation || 0;
-        const label = hotspot.label || "";
-
-        hotspotWrapper.style.zIndex = Math.round(1000 - distance).toString();
-        // العنصر المرئي (للتصميم والحركة)
-        const hotspotVisual = document.createElement("div");
-        hotspotVisual.className = "hotspot-visual";
-        hotspotVisual.style.cursor = isEditMode ? "grab" : "pointer";
-        hotspotVisual.title = label; // ضمان ظهور اسم الغرفة (Native Tooltip) كحل احتياطي قوي
-
-        // --- تطبيق الحجم المبدئي بناءً على زاوية الميل الأولية ---
-        const initialScale = calculateScale(hotspot.pitch);
-        hotspotVisual.style.setProperty(
-          "--depth-scale",
-          initialScale.toString(),
-        );
-
-        // 1. حاوية النص التوضيحي
-        const tooltip = document.createElement("div");
-        tooltip.className = "hs-tooltip";
-        tooltip.style.display = label ? "block" : "none";
-        tooltip.innerHTML = `
-          <span class="hs-tooltip-text">${label}</span>
-          <div class="hs-tooltip-arrow"></div>
-        `;
-
-        // 2. حاوية الأيقونة أو الشكل المختار
-        const iconContainer = document.createElement("div");
-        iconContainer.className = "hs-icon-container";
-        iconContainer.innerHTML = getHotspotStyle(
-          type,
-          hotspot.customImageUrl,
-          opacity,
-          rotation,
-        );
-
-        hotspotVisual.appendChild(tooltip);
-        hotspotVisual.appendChild(iconContainer);
-        hotspotWrapper.appendChild(hotspotVisual);
-        hotspotElementsRef.current[sceneData.sceneId][hotspot.targetSceneId] =
-          hotspotVisual;
-
-        const hs = currentSceneObj
-          .hotspotContainer()
-          .createHotspot(hotspotWrapper, {
-            yaw: hotspot.yaw,
-            pitch: hotspot.pitch,
-          });
-
-        if (isEditMode) {
-          // --- فتح نافذة التعديل عند الضغط بزر الماوس الأيمن (كليك يمين) ---
-          hotspotVisual.addEventListener("contextmenu", (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            setEditingHotspot({
-              sourceSceneId: sceneData.sceneId,
-              targetSceneId: hotspot.targetSceneId,
-              yaw: hotspot.yaw,
-              pitch: hotspot.pitch,
-              type: type,
-              customImageUrl: hotspot.customImageUrl || "",
-              opacity: opacity,
-              rotation: rotation,
-              label: label,
-              domElement: hotspotVisual,
-              originalHotspotRef: hotspot,
-            });
-          });
-
-          // --- منطق السحب والإفلات (للمطور فقط) ---
-          let isDragging = false;
-          let startX = 0;
-          let startY = 0;
-
-          hotspotVisual.addEventListener("mousedown", (e) => {
-            if (e.button !== 0) return; // السماح للكليك يمين بالمرور لفتح القائمة
-            e.preventDefault();
-            e.stopPropagation();
-            viewer.controls().disable();
-            isDragging = false;
-            startX = e.clientX;
-            startY = e.clientY;
-            hotspotVisual.style.cursor = "grabbing";
-
-            const onMouseMove = (moveEvent: MouseEvent) => {
-              const dx = moveEvent.clientX - startX;
-              const dy = moveEvent.clientY - startY;
-              if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
-                isDragging = true;
-              }
-              if (isDragging) {
-                const view = viewer.view();
-                if (!view) return;
-                const rect = viewerElement.getBoundingClientRect();
-                const coords = view.screenToCoordinates({
-                  x: moveEvent.clientX - rect.left,
-                  y: moveEvent.clientY - rect.top,
-                });
-                if (coords) hs.setPosition(coords);
-
-                // --- تطبيق التحجيم الديناميكي لحظة بلحظة أثناء السحب ---
-                const newScale = calculateScale(coords.pitch);
-                hotspotVisual.style.setProperty(
-                  "--depth-scale",
-                  newScale.toString(),
-                );
-              }
-            };
-
-            const onMouseUp = (upEvent: MouseEvent) => {
-              viewer.controls().enable();
-              window.removeEventListener("mousemove", onMouseMove);
-              window.removeEventListener("mouseup", onMouseUp);
-
-              if (isDragging) {
-                const view = viewer.view();
-                if (!view) return;
-                const rect = viewerElement.getBoundingClientRect();
-                const coords = view.screenToCoordinates({
-                  x: upEvent.clientX - rect.left,
-                  y: upEvent.clientY - rect.top,
-                });
-                if (coords) {
-                  // --- إعادة تطبيق الحجم النهائي وتغيير شكل المؤشر ---
-                  const finalScale = calculateScale(coords.pitch);
-                  hotspotVisual.style.setProperty(
-                    "--depth-scale",
-                    finalScale.toString(),
-                  );
-                  hotspotVisual.style.cursor = "grab";
-
-                  console.log(
-                    `📌 سهم الانتقال للمشهد [${hotspot.targetSceneId}] تم نقله!`,
-                  );
-
-                  fetch("/api/update-hotspot", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                      sourceSceneId: sceneData.sceneId,
-                      targetSceneId: hotspot.targetSceneId,
-                      yaw: hotspot.yaw,
-                      pitch: hotspot.pitch,
-                      newYaw: coords.yaw,
-                      newPitch: coords.pitch,
-                    }),
-                  })
-                    .then((res) => {
-                      if (!res.ok) {
-                        console.warn(
-                          "مسار الحفظ قيد التجهيز من قبل Turbopack...",
-                        );
-                        return { success: false };
-                      }
-                      return res.json();
-                    })
-                    .then((data) => {
-                      if (data.success) {
-                        console.log(
-                          "✅ تم حفظ الإحداثيات تلقائياً في ملف JSON!",
-                        );
-                        hotspot.yaw = coords.yaw;
-                        hotspot.pitch = coords.pitch;
-                      } else
-                        console.error("❌ حدث خطأ أثناء الحفظ:", data.error);
-                    })
-                    .catch((err) =>
-                      console.error("❌ فشل الاتصال بالخادم للحفظ:", err),
-                    );
-                }
-              } else {
-                hotspotVisual.style.cursor = "grab"; // إعادة المؤشر في حالة النقر العادي
-                const target = scenes[hotspot.targetSceneId];
-                if (target) {
-                  const currentView = viewer.view();
-                  if (currentView) {
-                    let newTargetYaw = currentView.yaw();
-                    if (
-                      sceneData.northOffset !== undefined &&
-                      target.data.northOffset !== undefined
-                    ) {
-                      newTargetYaw =
-                        hotspot.yaw +
-                        sceneData.northOffset -
-                        target.data.northOffset;
-                    }
-
-                    // حركة سينمائية: الالتفات والاندفاع نحو الباب (زوم إن)
-                    viewer.lookTo(
-                      {
-                        yaw: hotspot.yaw,
-                        pitch: hotspot.pitch,
-                        fov: currentView.fov() * 0.6,
-                      },
-                      { duration: 700 },
-                    );
-
-                    // العبور الشبحي (Cross-fade) في منتصف الاندفاع
-                    setTimeout(() => {
-                      target.scene.view().setParameters({
-                        yaw: newTargetYaw,
-                        pitch: currentView.pitch(),
-                        fov: Math.PI / 2,
-                      });
-                      target.scene.switchTo({ transitionDuration: 1500 });
-                      setCurrentSceneId(hotspot.targetSceneId);
-                    }, 400);
-                  }
-                }
-              }
-            };
-
-            window.addEventListener("mousemove", onMouseMove);
-            window.addEventListener("mouseup", onMouseUp);
-          });
-        } else {
-          // --- منطق الضغط العادي (للعميل / الزائر) ---
-          hotspotVisual.addEventListener("click", (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const target = scenes[hotspot.targetSceneId];
-            if (target) {
-              console.log(`جاري الانتقال إلى المشهد: ${hotspot.targetSceneId}`);
-
-              const currentView = viewer.view();
-              if (currentView) {
-                let newTargetYaw = currentView.yaw();
-                if (
-                  sceneData.northOffset !== undefined &&
-                  target.data.northOffset !== undefined
-                ) {
-                  newTargetYaw =
-                    hotspot.yaw +
-                    sceneData.northOffset -
-                    target.data.northOffset;
-                }
-
-                // حركة سينمائية: الالتفات والاندفاع نحو الباب (زوم إن)
-                viewer.lookTo(
-                  {
-                    yaw: hotspot.yaw,
-                    pitch: hotspot.pitch,
-                    fov: currentView.fov() * 0.6,
-                  },
-                  { duration: 700 },
-                );
-
-                // العبور الشبحي (Cross-fade) في منتصف الاندفاع
-                setTimeout(() => {
-                  target.scene.view().setParameters({
-                    yaw: newTargetYaw,
-                    pitch: currentView.pitch(),
-                    fov: Math.PI / 2,
-                  });
-                  target.scene.switchTo({ transitionDuration: 1500 });
-                  setCurrentSceneId(hotspot.targetSceneId);
-                }, 400);
-              }
-            } else {
-              console.error(
-                `المشهد المطلوب غير موجود في بيانات JSON: ${hotspot.targetSceneId}`,
-              );
-            }
-          });
-        }
-      });
-    });
-
-    if (projectData.scenes.length > 0) {
-      // إصلاح القفز الإجباري: ابق في المشهد الحالي بعد التحديث، أو اذهب للأول عند التحميل المبدئي
-      const sceneToLoad =
-        currentSceneId && scenes[currentSceneId]
-          ? currentSceneId
-          : projectData.scenes[0].sceneId;
-      scenes[sceneToLoad].scene.switchTo();
-      setCurrentSceneId(sceneToLoad);
+  // --- منطق حذف المشهد بالكامل ---
+  const handleDeleteScene = async (sceneId: string) => {
+    if (
+      !window.confirm(
+        `هل أنت متأكد من رغبتك في حذف المشهد [${sceneId}] نهائياً؟ هذا الإجراء سيحذف كل النقاط المؤدية إليه أيضاً.`,
+      )
+    ) {
+      return;
     }
 
-    return () => {
-      viewer.destroy();
-    };
-  }, [projectData, isEditMode]);
+    try {
+      const res = await fetch("/api/delete-scene", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sceneId }),
+      });
 
+      const result = await res.json();
+
+      if (result.success) {
+        console.log(`✅ تم حذف المشهد [${sceneId}] بنجاح من الخادم.`);
+        deleteScene(sceneId);
+      } else {
+        alert(`فشل حذف المشهد: ${result.error}`);
+      }
+    } catch (err) {
+      alert("حدث خطأ أثناء محاولة الاتصال بالخادم.");
+    }
+  };
   // --- منطق حذف النقطة التفاعلية ---
   const handleDeleteHotspot = async () => {
     if (!editingHotspot) return;
@@ -514,21 +166,12 @@ export default function MarzipanoViewer() {
       });
 
       if (res.ok) {
-        const updatedData = JSON.parse(JSON.stringify(projectData));
-        const scene = updatedData.scenes.find(
-          (s: any) => s.sceneId === editingHotspot.sourceSceneId,
+        deleteHotspot(
+          editingHotspot.sourceSceneId,
+          editingHotspot.targetSceneId,
+          editingHotspot.yaw,
+          editingHotspot.pitch,
         );
-        if (scene) {
-          scene.hotspots = scene.hotspots.filter(
-            (h: any) =>
-              !(
-                h.targetSceneId === editingHotspot.targetSceneId &&
-                h.yaw === editingHotspot.yaw &&
-                h.pitch === editingHotspot.pitch
-              ),
-          );
-          setProjectData(updatedData);
-        }
       }
     } catch (e) {
       console.error("❌ حدث خطأ أثناء الحذف:", e);
@@ -561,6 +204,8 @@ export default function MarzipanoViewer() {
         editingHotspot.customImageUrl,
         editingHotspot.opacity,
         editingHotspot.rotation,
+        editingHotspot.width,
+        editingHotspot.height,
       );
     }
 
@@ -576,6 +221,9 @@ export default function MarzipanoViewer() {
       customImageUrl: editingHotspot.customImageUrl || "",
       opacity: editingHotspot.opacity,
       rotation: editingHotspot.rotation || 0,
+      width: editingHotspot.width || 100,
+      height: editingHotspot.height || 100,
+      borderRadius: editingHotspot.borderRadius || 8,
     };
     localStorage.setItem(
       "360_last_hotspot_config",
@@ -597,16 +245,30 @@ export default function MarzipanoViewer() {
           opacity: editingHotspot.opacity,
           label: editingHotspot.label,
           rotation: editingHotspot.rotation,
+          width: editingHotspot.width,
+          height: editingHotspot.height,
+          borderRadius: editingHotspot.borderRadius,
         }),
       });
       if (res.ok) {
-        editingHotspot.originalHotspotRef.type = editingHotspot.type;
-        editingHotspot.originalHotspotRef.customImageUrl =
-          editingHotspot.customImageUrl || "";
-        editingHotspot.originalHotspotRef.opacity = editingHotspot.opacity;
-        editingHotspot.originalHotspotRef.label = editingHotspot.label || "";
-        editingHotspot.originalHotspotRef.rotation =
-          editingHotspot.rotation || 0;
+        updateHotspot(
+          editingHotspot.sourceSceneId,
+          editingHotspot.targetSceneId,
+          editingHotspot.yaw,
+          editingHotspot.pitch,
+          {
+            targetSceneId:
+              editingHotspot.newTargetSceneId || editingHotspot.targetSceneId,
+            type: editingHotspot.type,
+            customImageUrl: editingHotspot.customImageUrl,
+            opacity: editingHotspot.opacity,
+            label: editingHotspot.label,
+            rotation: editingHotspot.rotation,
+            width: editingHotspot.width,
+            height: editingHotspot.height,
+            borderRadius: editingHotspot.borderRadius,
+          },
+        );
       } else {
         console.warn("مسار الحفظ غير موجود أو به خطأ...");
       }
@@ -629,17 +291,57 @@ export default function MarzipanoViewer() {
         body: JSON.stringify({ sceneId, newName: tempSceneName }),
       });
       if (res.ok) {
-        const updatedData = JSON.parse(JSON.stringify(projectData));
-        const scene = updatedData.scenes.find(
-          (s: any) => s.sceneId === sceneId,
-        );
-        if (scene) scene.name = tempSceneName;
-        setProjectData(updatedData);
+        updateSceneName(sceneId, tempSceneName);
       }
     } catch (e) {
       console.error("❌ فشل حفظ اسم المشهد:", e);
     }
     setEditingSceneId(null);
+  };
+
+  // --- دالة لإضافة منطقة تشويش مستقلة تماماً في منتصف الشاشة الحالية ---
+  const handleAddIndependentBlur = async () => {
+    const viewer = viewerInstanceRef.current;
+    if (!viewer || !currentSceneId) return;
+    const view = viewer.view();
+    if (!view) return;
+    const yaw = view.yaw();
+    const pitch = view.pitch();
+    try {
+      const res = await fetch("/api/add-hotspot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sourceSceneId: currentSceneId,
+          targetSceneId: "blur_layer_" + Date.now(), // معرف وهمي لتمييزه كطبقة
+          yaw: yaw,
+          pitch: pitch,
+          type: "3d-blur",
+          opacity: 1,
+          rotation: 0,
+          width: 150,
+          height: 150,
+          borderRadius: 8,
+          label: "",
+        }),
+      });
+      if (res.ok) {
+        addHotspot(currentSceneId, {
+          targetSceneId: "blur_layer_" + Date.now(),
+          yaw,
+          pitch,
+          type: "3d-blur",
+          opacity: 1,
+          rotation: 0,
+          width: 150,
+          height: 150,
+          borderRadius: 8,
+          label: "",
+        });
+      }
+    } catch (err) {
+      console.error("❌ فشل إنشاء منطقة التشويش:", err);
+    }
   };
 
   // --- منطق منصة البناء: استقبال الصورة المسحوبة وتحويلها لنقطة ساخنة ---
@@ -674,6 +376,9 @@ export default function MarzipanoViewer() {
             type: lastUsedConfigRef.current.type,
             opacity: lastUsedConfigRef.current.opacity,
             rotation: lastUsedConfigRef.current.rotation,
+            width: lastUsedConfigRef.current.width,
+            height: lastUsedConfigRef.current.height,
+            borderRadius: lastUsedConfigRef.current.borderRadius || 8,
             customImageUrl: lastUsedConfigRef.current.customImageUrl,
             label: `إلى ${targetId.split("_").pop()}`,
           }),
@@ -681,23 +386,19 @@ export default function MarzipanoViewer() {
 
         if (res.ok) {
           // تحديث الواجهة فوراً لإظهار النقطة الجديدة
-          const updatedData = JSON.parse(JSON.stringify(projectData));
-          const sceneIndex = updatedData.scenes.findIndex(
-            (s: any) => s.sceneId === currentSceneId,
-          );
-          if (sceneIndex !== -1) {
-            updatedData.scenes[sceneIndex].hotspots.push({
-              targetSceneId: targetId,
-              yaw: coords.yaw,
-              pitch: coords.pitch,
-              type: lastUsedConfigRef.current.type,
-              opacity: lastUsedConfigRef.current.opacity,
-              rotation: lastUsedConfigRef.current.rotation,
-              customImageUrl: lastUsedConfigRef.current.customImageUrl,
-              label: `إلى ${targetId.split("_").pop()}`,
-            });
-            setProjectData(updatedData); // إعادة التصيير لإظهار النقطة
-          }
+          addHotspot(currentSceneId, {
+            targetSceneId: targetId,
+            yaw: coords.yaw,
+            pitch: coords.pitch,
+            type: lastUsedConfigRef.current.type as HotspotType,
+            opacity: lastUsedConfigRef.current.opacity,
+            rotation: lastUsedConfigRef.current.rotation,
+            width: lastUsedConfigRef.current.width,
+            height: lastUsedConfigRef.current.height,
+            borderRadius: lastUsedConfigRef.current.borderRadius || 8,
+            customImageUrl: lastUsedConfigRef.current.customImageUrl,
+            label: `إلى ${targetId.split("_").pop()}`,
+          });
         }
       } catch (err) {
         console.error("❌ فشل حفظ النقطة الجديدة:", err);
@@ -893,6 +594,31 @@ export default function MarzipanoViewer() {
         </div>
       )}
 
+      {/* زر إضافة التشويش المستقل */}
+      {isEditMode && projectData && (
+        <button
+          onClick={handleAddIndependentBlur}
+          style={{
+            position: "absolute",
+            top: "20px",
+            left: "20px",
+            zIndex: 1001,
+            background: "rgba(255, 50, 50, 0.8)",
+            color: "white",
+            border: "1px solid #ff4444",
+            borderRadius: "8px",
+            padding: "10px 16px",
+            cursor: "pointer",
+            backdropFilter: "blur(4px)",
+            fontWeight: "bold",
+            fontSize: "14px",
+            boxShadow: "0 4px 10px rgba(0,0,0,0.5)",
+          }}
+        >
+          + إضافة منطقة تشويش هنا
+        </button>
+      )}
+
       {/* --- شريط الصور المصغرة (متاح للجميع مع إمكانية الطي) --- */}
       {projectData && (
         <>
@@ -948,7 +674,7 @@ export default function MarzipanoViewer() {
             }}
           >
             <style>{`.custom-scrollbar::-webkit-scrollbar { width: 6px; } .custom-scrollbar::-webkit-scrollbar-thumb { background: #555; border-radius: 4px; }`}</style>
-            {projectData.scenes.map((s: any) => {
+            {projectData.scenes.map((s: Scene) => {
               const isActive = s.sceneId === currentSceneId;
               return (
                 <div
@@ -997,16 +723,13 @@ export default function MarzipanoViewer() {
                   }}
                 >
                   <img
-                    src={`/previews/${s.sceneId}.jpg`}
+                    src={`/images/${s.sceneId}.jpg`}
                     alt="Preview"
                     style={{
                       width: "100%",
                       height: "100%",
                       objectFit: "cover",
                       filter: isActive ? "brightness(1.1)" : "brightness(0.8)",
-                    }}
-                    onError={(e) => {
-                      e.currentTarget.src = "/logo.png";
                     }}
                   />
 
@@ -1088,7 +811,26 @@ export default function MarzipanoViewer() {
                           gap: "4px",
                         }}
                       >
-                        <span>{s.name || s.sceneId.split("_").pop()}</span>
+                        {isEditMode && (
+                          <span
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDeleteScene(s.sceneId);
+                            }}
+                            style={{
+                              cursor: "pointer",
+                              opacity: 0.7,
+                              padding: "2px 4px",
+                              fontSize: "14px",
+                            }}
+                            title="حذف المشهد بالكامل"
+                          >
+                            🗑️
+                          </span>
+                        )}
+                        <span style={{ flex: 1, textAlign: "center" }}>
+                          {s.name || s.sceneId.split("_").pop()}
+                        </span>
                         {isEditMode && (
                           <span
                             onClick={(e) => {
@@ -1120,785 +862,93 @@ export default function MarzipanoViewer() {
 
       {/* --- واجهة تحكم متقدمة لتخصيص النقطة التفاعلية تظهر فقط عند النقر الأيمن --- */}
       {isEditMode && editingHotspot && projectData && (
+        <HotspotControls
+          editingHotspot={editingHotspot}
+          setEditingHotspot={setEditingHotspot}
+          projectData={projectData}
+          menuPos={menuPos}
+          setMenuPos={setMenuPos}
+          availableIcons={availableIcons}
+          handleSaveEdit={handleSaveEdit}
+          handleDeleteHotspot={handleDeleteHotspot}
+        />
+      )}
+
+      {/* --- شاشة الرادار لتحديد الموقع (تظهر فقط قبل الهبوط المظلي) --- */}
+      {projectData && (
         <div
           style={{
-            position: "fixed",
-            top: menuPos.y,
-            left: menuPos.x,
-            zIndex: 9999,
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            zIndex: 99999,
+            pointerEvents: "none",
+            backgroundColor: "#001111",
+            backgroundImage: `
+              linear-gradient(rgba(0, 255, 204, 0.15) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(0, 255, 204, 0.15) 1px, transparent 1px)
+            `,
+            backgroundSize: "40px 40px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            transition:
+              "transform 1.2s cubic-bezier(0.5, 0, 0.1, 1), opacity 1s ease-in",
+            transform: isLanding ? "scale(1)" : "scale(5)",
+            opacity: isLanding ? 1 : 0,
           }}
         >
           <div
             style={{
-              background: "rgba(30,30,30,0.95)",
-              padding: "24px",
-              borderRadius: "12px",
-              width: "360px",
-              boxShadow: "0 10px 40px rgba(0,0,0,0.8)",
-              color: "white",
+              width: "120px",
+              height: "120px",
+              border: "2px dashed #00ffcc",
+              borderRadius: "50%",
+              animation: "pulse-animation 1s infinite",
               display: "flex",
-              flexDirection: "column",
-              gap: "16px",
-              border: "1px solid #444",
-              fontFamily: "system-ui, sans-serif",
-              backdropFilter: "blur(10px)",
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
-            <h3
-              onMouseDown={(e) => {
-                const startX = e.clientX - menuPos.x;
-                const startY = e.clientY - menuPos.y;
-                const onMouseMove = (moveEvent: MouseEvent) =>
-                  setMenuPos({
-                    x: moveEvent.clientX - startX,
-                    y: moveEvent.clientY - startY,
-                  });
-                const onMouseUp = () => {
-                  window.removeEventListener("mousemove", onMouseMove);
-                  window.removeEventListener("mouseup", onMouseUp);
-                  setMenuPos((prev) => {
-                    localStorage.setItem(
-                      "360_last_menu_pos",
-                      JSON.stringify(prev),
-                    );
-                    return prev;
-                  });
-                };
-                window.addEventListener("mousemove", onMouseMove);
-                window.addEventListener("mouseup", onMouseUp);
-              }}
-              style={{
-                margin: 0,
-                borderBottom: "1px solid #444",
-                paddingBottom: "12px",
-                fontSize: "18px",
-                textAlign: "center",
-                cursor: "move",
-                userSelect: "none",
-                background: "rgba(0,0,0,0.3)",
-                borderRadius: "6px",
-              }}
-              title="اسحب من هنا لتحريك القائمة"
-            >
-              تخصيص النقطة التفاعلية
-            </h3>
-
             <div
               style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "12px",
-                maxHeight: "60vh",
-                overflowY: "auto",
-                paddingRight: "4px",
+                width: "8px",
+                height: "8px",
+                background: "#ff0044",
+                borderRadius: "50%",
               }}
-            >
-              <div
-                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
-              >
-                <label
-                  style={{
-                    fontSize: "14px",
-                    color: "#aaa",
-                    fontWeight: "bold",
-                  }}
-                >
-                  الأشكال الأساسية المبنية في الكود:
-                </label>
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: "8px",
-                  }}
-                >
-                  {[
-                    { id: "ground-radar", label: "رادار أرضي" },
-                    { id: "orb", label: "كرة زجاجية" },
-                    { id: "map-pin", label: "دبوس" },
-                    { id: "arrow", label: "سهم عائم" },
-                    { id: "3d-arrow", label: "سهم ثلاثي الأبعاد" },
-                  ].map((shape) => (
-                    <button
-                      key={shape.id}
-                      onClick={() => {
-                        setEditingHotspot({
-                          ...editingHotspot,
-                          type: shape.id,
-                          customImageUrl: "",
-                        });
-                        const iconContainer =
-                          editingHotspot.domElement.querySelector(
-                            ".hs-icon-container",
-                          );
-                        if (iconContainer)
-                          iconContainer.innerHTML = getHotspotStyle(
-                            shape.id,
-                            "",
-                            editingHotspot.opacity,
-                            editingHotspot.rotation,
-                          );
-                      }}
-                      style={{
-                        padding: "8px",
-                        background:
-                          editingHotspot.type === shape.id &&
-                          !editingHotspot.customImageUrl
-                            ? "#0078ff"
-                            : "#2a2a2a",
-                        color: "white",
-                        border: "1px solid #444",
-                        borderRadius: "6px",
-                        cursor: "pointer",
-                        fontSize: "13px",
-                        transition: "background 0.2s",
-                      }}
-                    >
-                      {shape.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  marginTop: "8px",
-                }}
-              >
-                <label
-                  style={{
-                    fontSize: "14px",
-                    color: "#aaa",
-                    fontWeight: "bold",
-                  }}
-                >
-                  الأيقونات المخصصة (من مجلد public/icons):
-                </label>
-                {availableIcons.length > 0 ? (
-                  <div
-                    style={{
-                      display: "flex",
-                      flexWrap: "wrap",
-                      gap: "8px",
-                      background: "#222",
-                      padding: "12px",
-                      borderRadius: "6px",
-                      border: "1px solid #333",
-                    }}
-                  >
-                    {availableIcons.map((iconUrl) => (
-                      <div
-                        key={iconUrl}
-                        onClick={() => {
-                          setEditingHotspot({
-                            ...editingHotspot,
-                            type: "custom-image",
-                            customImageUrl: iconUrl,
-                          });
-                          const iconContainer =
-                            editingHotspot.domElement.querySelector(
-                              ".hs-icon-container",
-                            );
-                          if (iconContainer)
-                            iconContainer.innerHTML = getHotspotStyle(
-                              "custom-image",
-                              iconUrl,
-                              editingHotspot.opacity,
-                              editingHotspot.rotation,
-                            );
-                        }}
-                        style={{
-                          width: "48px",
-                          height: "48px",
-                          borderRadius: "6px",
-                          border:
-                            editingHotspot.customImageUrl === iconUrl
-                              ? "2px solid #0078ff"
-                              : "2px solid transparent",
-                          background: "#333",
-                          padding: "4px",
-                          cursor: "pointer",
-                          transition: "border 0.2s",
-                        }}
-                        title={iconUrl.replace("/icons/", "")}
-                      >
-                        <img
-                          src={iconUrl}
-                          alt="icon"
-                          style={{
-                            width: "100%",
-                            height: "100%",
-                            objectFit: "contain",
-                          }}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div
-                    style={{
-                      background: "#222",
-                      padding: "16px",
-                      borderRadius: "6px",
-                      border: "1px dashed #555",
-                      color: "#888",
-                      fontSize: "13px",
-                      textAlign: "center",
-                      lineHeight: "1.6",
-                    }}
-                  >
-                    لم يتم العثور على أيقونات هنا.
-                    <br />
-                    قم بإنشاء مجلد باسم <b>icons</b> داخل مجلد <b>public</b>
-                    <br />
-                    وضع صورك بداخله لتظهر هنا تلقائياً للاختيار منها.
-                  </div>
-                )}
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  marginTop: "8px",
-                }}
-              >
-                <label
-                  style={{
-                    fontSize: "14px",
-                    color: "#aaa",
-                    fontWeight: "bold",
-                  }}
-                >
-                  الشفافية (Opacity):
-                </label>
-                <div
-                  style={{ display: "flex", gap: "12px", alignItems: "center" }}
-                >
-                  <input
-                    type="range"
-                    min="0.1"
-                    max="1"
-                    step="0.1"
-                    value={editingHotspot.opacity || 1}
-                    onChange={(e) => {
-                      const val = parseFloat(e.target.value);
-                      const newOp = isNaN(val) ? 1 : val;
-                      setEditingHotspot({ ...editingHotspot, opacity: newOp });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          newOp,
-                          editingHotspot.rotation,
-                        );
-                    }}
-                    style={{ flex: 1, cursor: "pointer" }}
-                  />
-                  <input
-                    type="number"
-                    min="0.1"
-                    max="1"
-                    step="0.1"
-                    value={editingHotspot.opacity || 1}
-                    onChange={(e) => {
-                      const val = parseFloat(e.target.value);
-                      const newOp = isNaN(val) ? 1 : val;
-                      setEditingHotspot({ ...editingHotspot, opacity: newOp });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          newOp,
-                          editingHotspot.rotation,
-                        );
-                    }}
-                    style={{
-                      width: "60px",
-                      padding: "4px",
-                      background: "#333",
-                      color: "white",
-                      border: "1px solid #555",
-                      borderRadius: "4px",
-                      textAlign: "center",
-                    }}
-                  />
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  marginTop: "8px",
-                }}
-              >
-                <label
-                  style={{
-                    fontSize: "14px",
-                    color: "#aaa",
-                    fontWeight: "bold",
-                  }}
-                >
-                  اتجاه السهم (Rotation):
-                </label>
-                <div
-                  style={{
-                    display: "flex",
-                    gap: "12px",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <div
-                    onMouseDown={(e) => {
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const centerX = rect.left + rect.width / 2;
-                      const centerY = rect.top + rect.height / 2;
-                      const onMouseMove = (moveEvent: MouseEvent) => {
-                        const dx = moveEvent.clientX - centerX;
-                        const dy = moveEvent.clientY - centerY;
-                        let angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
-                        if (angle < 0) angle += 360;
-                        const newRot = Math.round(angle);
-                        setEditingHotspot((prev) => ({
-                          ...prev,
-                          rotation: newRot,
-                        }));
-                        const iconContainer =
-                          editingHotspot.domElement.querySelector(
-                            ".hs-icon-container",
-                          );
-                        if (iconContainer)
-                          iconContainer.innerHTML = getHotspotStyle(
-                            editingHotspot.type,
-                            editingHotspot.customImageUrl,
-                            editingHotspot.opacity,
-                            newRot,
-                          );
-                      };
-                      const onMouseUp = () => {
-                        window.removeEventListener("mousemove", onMouseMove);
-                        window.removeEventListener("mouseup", onMouseUp);
-                      };
-                      window.addEventListener("mousemove", onMouseMove);
-                      window.addEventListener("mouseup", onMouseUp);
-                    }}
-                    style={{
-                      width: "40px",
-                      height: "40px",
-                      borderRadius: "50%",
-                      background: "#222",
-                      border: "2px solid #555",
-                      position: "relative",
-                      cursor: "grab",
-                      boxShadow: "inset 0 0 10px rgba(0,0,0,0.8)",
-                      flexShrink: 0,
-                    }}
-                    title="اسحب الدائرة لتغيير الاتجاه"
-                  >
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: "50%",
-                        left: "50%",
-                        width: "2px",
-                        height: "18px",
-                        background: "#00ffcc",
-                        transformOrigin: "top center",
-                        transform: `rotate(${editingHotspot.rotation || 0}deg) translate(-50%, -100%)`,
-                        borderRadius: "2px",
-                      }}
-                    ></div>
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: "50%",
-                        left: "50%",
-                        width: "6px",
-                        height: "6px",
-                        background: "white",
-                        borderRadius: "50%",
-                        transform: "translate(-50%, -50%)",
-                      }}
-                    ></div>
-                  </div>
-                  <input
-                    type="range"
-                    min="0"
-                    max="360"
-                    step="1"
-                    value={editingHotspot.rotation || 0}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      const newRot = isNaN(val) ? 0 : val;
-                      setEditingHotspot({
-                        ...editingHotspot,
-                        rotation: newRot,
-                      });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          editingHotspot.opacity,
-                          newRot,
-                        );
-                    }}
-                    style={{ flex: 1, cursor: "pointer" }}
-                  />
-                  <input
-                    type="number"
-                    min="0"
-                    max="360"
-                    step="1"
-                    value={editingHotspot.rotation || 0}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      const newRot = isNaN(val) ? 0 : val;
-                      setEditingHotspot({
-                        ...editingHotspot,
-                        rotation: newRot,
-                      });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          editingHotspot.opacity,
-                          newRot,
-                        );
-                    }}
-                    style={{
-                      width: "55px",
-                      padding: "4px",
-                      background: "#333",
-                      color: "white",
-                      border: "1px solid #555",
-                      borderRadius: "4px",
-                      textAlign: "center",
-                    }}
-                  />
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  marginTop: "8px",
-                }}
-              >
-                <label
-                  style={{
-                    fontSize: "14px",
-                    color: "#aaa",
-                    fontWeight: "bold",
-                  }}
-                >
-                  اسم الغرفة (يظهر عند الوقوف بالماوس):
-                </label>
-                <input
-                  type="text"
-                  placeholder="مثال: المطبخ، الصالة..."
-                  value={editingHotspot.label || ""}
-                  onChange={(e) =>
-                    setEditingHotspot({
-                      ...editingHotspot,
-                      label: e.target.value,
-                    })
-                  }
-                  style={{
-                    width: "100%",
-                    padding: "10px",
-                    background: "#2a2a2a",
-                    color: "white",
-                    border: "1px solid #444",
-                    borderRadius: "6px",
-                    outline: "none",
-                    fontSize: "14px",
-                  }}
-                />
-              </div>
-
-              {editingHotspot.type === "3d-blur" && (
-                <>
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "8px",
-                      marginTop: "8px",
-                    }}
-                  >
-                    <label
-                      style={{
-                        fontSize: "14px",
-                        color: "#aaa",
-                        fontWeight: "bold",
-                      }}
-                    >
-                      العرض (Width):
-                    </label>
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: "12px",
-                        alignItems: "center",
-                      }}
-                    >
-                      <input
-                        type="range"
-                        min="50"
-                        max="600"
-                        step="10"
-                        value={editingHotspot.width || 100}
-                        onChange={(e) => {
-                          const val = parseInt(e.target.value);
-                          setEditingHotspot({ ...editingHotspot, width: val });
-                          const iconContainer =
-                            editingHotspot.domElement.querySelector(
-                              ".hs-icon-container",
-                            );
-                          if (iconContainer)
-                            iconContainer.innerHTML = getHotspotStyle(
-                              editingHotspot.type,
-                              editingHotspot.customImageUrl,
-                              editingHotspot.opacity,
-                              editingHotspot.rotation,
-                              val,
-                              editingHotspot.height,
-                            );
-                        }}
-                        style={{ flex: 1, cursor: "pointer" }}
-                      />
-                      <span
-                        style={{
-                          width: "40px",
-                          textAlign: "center",
-                          fontSize: "13px",
-                        }}
-                      >
-                        {editingHotspot.width || 100}px
-                      </span>
-                    </div>
-                  </div>
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "8px",
-                      marginTop: "8px",
-                    }}
-                  >
-                    <label
-                      style={{
-                        fontSize: "14px",
-                        color: "#aaa",
-                        fontWeight: "bold",
-                      }}
-                    >
-                      الطول (Height):
-                    </label>
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: "12px",
-                        alignItems: "center",
-                      }}
-                    >
-                      <input
-                        type="range"
-                        min="50"
-                        max="600"
-                        step="10"
-                        value={editingHotspot.height || 100}
-                        onChange={(e) => {
-                          const val = parseInt(e.target.value);
-                          setEditingHotspot({ ...editingHotspot, height: val });
-                          const iconContainer =
-                            editingHotspot.domElement.querySelector(
-                              ".hs-icon-container",
-                            );
-                          if (iconContainer)
-                            iconContainer.innerHTML = getHotspotStyle(
-                              editingHotspot.type,
-                              editingHotspot.customImageUrl,
-                              editingHotspot.opacity,
-                              editingHotspot.rotation,
-                              editingHotspot.width,
-                              val,
-                            );
-                        }}
-                        style={{ flex: 1, cursor: "pointer" }}
-                      />
-                      <span
-                        style={{
-                          width: "40px",
-                          textAlign: "center",
-                          fontSize: "13px",
-                        }}
-                      >
-                        {editingHotspot.height || 100}px
-                      </span>
-                    </div>
-                  </div>
-                </>
-              )}
-            </div>
-
-            <div style={{ display: "flex", gap: "12px", marginTop: "12px" }}>
-              <button
-                onClick={handleSaveEdit}
-                style={{
-                  flex: 1,
-                  padding: "12px",
-                  background: "#0078ff",
-                  color: "white",
-                  border: "none",
-                  borderRadius: "6px",
-                  cursor: "pointer",
-                  fontWeight: "bold",
-                  fontSize: "15px",
-                  transition: "background 0.2s",
-                }}
-                onMouseOver={(e) =>
-                  (e.currentTarget.style.background = "#0066cc")
-                }
-                onMouseOut={(e) =>
-                  (e.currentTarget.style.background = "#0078ff")
-                }
-              >
-                حفظ وتطبيق
-              </button>
-              <button
-                onClick={handleDeleteHotspot}
-                style={{
-                  flex: 1,
-                  padding: "12px",
-                  background: "#e74c3c",
-                  color: "white",
-                  border: "none",
-                  borderRadius: "6px",
-                  cursor: "pointer",
-                  fontWeight: "bold",
-                  fontSize: "15px",
-                  transition: "background 0.2s",
-                }}
-                onMouseOver={(e) =>
-                  (e.currentTarget.style.background = "#c0392b")
-                }
-                onMouseOut={(e) =>
-                  (e.currentTarget.style.background = "#e74c3c")
-                }
-              >
-                حذف النقطة
-              </button>
-              <button
-                onClick={() => {
-                  // التراجع عن التغييرات الحية في واجهة المتصفح إذا تم ضغط إلغاء
-                  const iconContainer =
-                    editingHotspot.domElement.querySelector(
-                      ".hs-icon-container",
-                    );
-                  if (iconContainer) {
-                    iconContainer.innerHTML = getHotspotStyle(
-                      editingHotspot.originalHotspotRef.type || "ground-radar",
-                      editingHotspot.originalHotspotRef.customImageUrl || "",
-                      editingHotspot.originalHotspotRef.opacity ?? 1,
-                      editingHotspot.originalHotspotRef.rotation || 0,
-                      editingHotspot.originalHotspotRef.width || 100,
-                      editingHotspot.originalHotspotRef.height || 100,
-                    );
-                  }
-                  setEditingHotspot(null);
-                }}
-                style={{
-                  flex: 1,
-                  padding: "12px",
-                  background: "transparent",
-                  color: "#ccc",
-                  border: "1px solid #555",
-                  borderRadius: "6px",
-                  cursor: "pointer",
-                  fontWeight: "bold",
-                  fontSize: "15px",
-                  transition: "background 0.2s",
-                }}
-                onMouseOver={(e) => (e.currentTarget.style.background = "#333")}
-                onMouseOut={(e) =>
-                  (e.currentTarget.style.background = "transparent")
-                }
-              >
-                إلغاء
-              </button>
-            </div>
+            ></div>
           </div>
-
           <div
             style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "8px",
-              marginTop: "8px",
+              marginTop: "20px",
+              color: "#00ffcc",
+              fontFamily: "monospace",
+              fontSize: "18px",
+              letterSpacing: "2px",
+              fontWeight: "bold",
+              textShadow: "0 0 10px #00ffcc",
             }}
           >
-            <label
-              style={{ fontSize: "14px", color: "#aaa", fontWeight: "bold" }}
-            >
-              وجهة السهم (الانتقال إلى مشهد):
-            </label>
-            <select
-              value={
-                editingHotspot.newTargetSceneId || editingHotspot.targetSceneId
-              }
-              onChange={(e) =>
-                setEditingHotspot({
-                  ...editingHotspot,
-                  newTargetSceneId: e.target.value,
-                })
-              }
-              style={{
-                width: "100%",
-                padding: "10px",
-                background: "#2a2a2a",
-                color: "white",
-                border: "1px solid #444",
-                borderRadius: "6px",
-                outline: "none",
-                fontSize: "14px",
-                cursor: "pointer",
-              }}
-            >
-              {projectData.scenes.map((s) => (
-                <option key={s.sceneId} value={s.sceneId}>
-                  {s.name || `المشهد ${s.sceneId.split("_").pop()}`}
-                </option>
-              ))}
-            </select>
+            TARGET LOCKED: {projectData.scenes[0]?.name || "STARTING POINT"}
+          </div>
+          <div
+            style={{
+              marginTop: "8px",
+              color: "white",
+              fontSize: "12px",
+              opacity: 0.7,
+              fontFamily: "monospace",
+            }}
+          >
+            Initiating Parachute Drop...
           </div>
         </div>
       )}
+
       <div ref={viewerRef} style={{ width: "100%", height: "100%" }} />
     </div>
   );
