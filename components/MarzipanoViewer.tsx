@@ -11,13 +11,13 @@ import type {
 } from "./project";
 import { getHotspotStyle, calculateScale } from "./hotspot";
 import HotspotControls from "./HotspotControls";
+import PolygonBlurLayer from "./PolygonBlurLayer";
 import { useProjectStore } from "./projectStore";
 import { useMarzipano } from "./useMarzipano";
 
 export default function MarzipanoViewer() {
   const viewerRef = useRef<HTMLDivElement>(null);
 
-  // حالة نافذة التعديل والتحكم المتقدمة
   const [editingHotspot, setEditingHotspot] = useState<EditingHotspot | null>(
     null,
   );
@@ -27,6 +27,13 @@ export default function MarzipanoViewer() {
   const [isGalleryOpen, setIsGalleryOpen] = useState(true);
   const [isLanding, setIsLanding] = useState(true);
   const [menuPos, setMenuPos] = useState({ x: 50, y: 50 });
+
+  // حالات أداة الرسم المضلع للتشويش
+  const [isDrawingBlur, setIsDrawingBlur] = useState(false);
+  const [blurPolygons, setBlurPolygons] = useState<
+    { yaw: number; pitch: number }[][]
+  >([]);
+
   const {
     projectData,
     currentSceneId,
@@ -38,6 +45,7 @@ export default function MarzipanoViewer() {
     deleteScene,
     updateHotspot,
   } = useProjectStore();
+
   const lastUsedConfigRef = useRef({
     type: "ground-radar",
     customImageUrl: "",
@@ -49,12 +57,10 @@ export default function MarzipanoViewer() {
   });
   const hasLandedRef = useRef(false);
 
-  // السماح بتعديل أماكن الأسهم فقط في بيئة التطوير (أثناء تشغيل npm run dev)
   const isEditMode = process.env.NODE_ENV === "development";
 
-  // --- جلب البيانات بنمط نظيف (Native Fetch) لتجنب أخطاء الشبكة ---
   useEffect(() => {
-    if (projectData) return; // تم جلب البيانات مسبقاً، لا داعي لإعادة الطلب
+    if (projectData) return;
 
     fetch("/data/final_project_data.json")
       .then((res) => res.json())
@@ -67,7 +73,6 @@ export default function MarzipanoViewer() {
       .catch((err) => console.error("Error fetching project data:", err));
   }, [projectData, currentSceneId, setProjectData, setCurrentSceneId]);
 
-  // جلب الأيقونات المتوفرة آلياً لعرضها في لوحة التحكم
   useEffect(() => {
     if (isEditMode) {
       fetch("/api/list-icons")
@@ -85,7 +90,6 @@ export default function MarzipanoViewer() {
     }
   }, [isEditMode]);
 
-  // --- استرجاع آخر إعدادات وموقع للقائمة من الذاكرة المحلية (الدخول الجديد) ---
   useEffect(() => {
     if (typeof window !== "undefined") {
       const savedConfig = localStorage.getItem("360_last_hotspot_config");
@@ -114,7 +118,11 @@ export default function MarzipanoViewer() {
     hasLandedRef,
   });
 
-  // --- منطق حذف المشهد بالكامل ---
+  const handleSavePolygon = (newPolygon: { yaw: number; pitch: number }[]) => {
+    setBlurPolygons((prev) => [...prev, newPolygon]);
+    setIsDrawingBlur(false);
+  };
+
   const handleDeleteScene = async (sceneId: string) => {
     if (
       !window.confirm(
@@ -143,11 +151,10 @@ export default function MarzipanoViewer() {
       alert("حدث خطأ أثناء محاولة الاتصال بالخادم.");
     }
   };
-  // --- منطق حذف النقطة التفاعلية ---
+
   const handleDeleteHotspot = async () => {
     if (!editingHotspot) return;
 
-    // إخفاء العنصر بصرياً فقط لتجنب تعارض الـ DOM مع محرك Marzipano عند تدمير المشهد
     const wrapper = editingHotspot.domElement.parentElement;
     if (wrapper) {
       wrapper.style.display = "none";
@@ -172,19 +179,20 @@ export default function MarzipanoViewer() {
           editingHotspot.yaw,
           editingHotspot.pitch,
         );
+      } else {
+        if (wrapper) wrapper.style.display = "block";
       }
     } catch (e) {
       console.error("❌ حدث خطأ أثناء الحذف:", e);
+      if (wrapper) wrapper.style.display = "block";
     }
 
     setEditingHotspot(null);
   };
 
-  // دالة حفظ التغييرات من لوحة التحكم
   const handleSaveEdit = async () => {
     if (!editingHotspot) return;
 
-    // تحديث الشكل فوراً في المشهد
     editingHotspot.domElement.title = editingHotspot.label || "";
     const tooltip = editingHotspot.domElement.querySelector(".hs-tooltip");
     if (tooltip) {
@@ -192,6 +200,8 @@ export default function MarzipanoViewer() {
         tooltip.style.display = "block";
         const textSpan = tooltip.querySelector(".hs-tooltip-text");
         if (textSpan) textSpan.textContent = editingHotspot.label;
+        else
+          tooltip.innerHTML = `<span class="hs-tooltip-text">${editingHotspot.label}</span><div class="hs-tooltip-arrow"></div>`;
       } else {
         tooltip.style.display = "none";
       }
@@ -209,13 +219,6 @@ export default function MarzipanoViewer() {
       );
     }
 
-    // تحديث الوجهة في الذاكرة فوراً لتجنب الحاجة لعمل ريفريش
-    if (editingHotspot.newTargetSceneId) {
-      editingHotspot.originalHotspotRef.targetSceneId =
-        editingHotspot.newTargetSceneId;
-    }
-
-    // حفظ الإعدادات كافتراضية للمرات القادمة
     lastUsedConfigRef.current = {
       type: editingHotspot.type,
       customImageUrl: editingHotspot.customImageUrl || "",
@@ -278,7 +281,6 @@ export default function MarzipanoViewer() {
     setEditingHotspot(null);
   };
 
-  // --- منطق حفظ الاسم العام للمشهد ---
   const handleSaveSceneName = async (sceneId: string) => {
     if (!tempSceneName.trim()) {
       setEditingSceneId(null);
@@ -299,52 +301,6 @@ export default function MarzipanoViewer() {
     setEditingSceneId(null);
   };
 
-  // --- دالة لإضافة منطقة تشويش مستقلة تماماً في منتصف الشاشة الحالية ---
-  const handleAddIndependentBlur = async () => {
-    const viewer = viewerInstanceRef.current;
-    if (!viewer || !currentSceneId) return;
-    const view = viewer.view();
-    if (!view) return;
-    const yaw = view.yaw();
-    const pitch = view.pitch();
-    try {
-      const res = await fetch("/api/add-hotspot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sourceSceneId: currentSceneId,
-          targetSceneId: "blur_layer_" + Date.now(), // معرف وهمي لتمييزه كطبقة
-          yaw: yaw,
-          pitch: pitch,
-          type: "3d-blur",
-          opacity: 1,
-          rotation: 0,
-          width: 150,
-          height: 150,
-          borderRadius: 8,
-          label: "",
-        }),
-      });
-      if (res.ok) {
-        addHotspot(currentSceneId, {
-          targetSceneId: "blur_layer_" + Date.now(),
-          yaw,
-          pitch,
-          type: "3d-blur",
-          opacity: 1,
-          rotation: 0,
-          width: 150,
-          height: 150,
-          borderRadius: 8,
-          label: "",
-        });
-      }
-    } catch (err) {
-      console.error("❌ فشل إنشاء منطقة التشويش:", err);
-    }
-  };
-
-  // --- منطق منصة البناء: استقبال الصورة المسحوبة وتحويلها لنقطة ساخنة ---
   const handleDropOnViewer = async (e: React.DragEvent) => {
     e.preventDefault();
     const targetId = e.dataTransfer.getData("targetSceneId");
@@ -355,7 +311,6 @@ export default function MarzipanoViewer() {
 
     const rect = viewerRef.current.getBoundingClientRect();
     const view = viewer.view();
-    // قراءة إحداثيات الماوس الهندسية في مكان الإفلات
     const coords = view.screenToCoordinates({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
@@ -385,7 +340,6 @@ export default function MarzipanoViewer() {
         });
 
         if (res.ok) {
-          // تحديث الواجهة فوراً لإظهار النقطة الجديدة
           addHotspot(currentSceneId, {
             targetSceneId: targetId,
             yaw: coords.yaw,
@@ -434,10 +388,10 @@ export default function MarzipanoViewer() {
 
         /* --- تنسيقات الأشكال الإضافية --- */
         
-        /* 1. الرادار الأرضي (يبدو مسطحاً على الأرض) */
+        /* 1. الرادار الأرضي */
         .hs-ground-radar {
           position: relative; width: 80px; height: 80px;
-          transform: rotateX(70deg); /* هذه الخاصية تجعل العنصر نائماً على الأرض */
+          transform: rotateX(70deg);
         }
         .hs-ground-radar .ring {
           position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -490,7 +444,7 @@ export default function MarzipanoViewer() {
           50% { transform: scale(1.5); opacity: 0.2; }
         }
 
-        /* 4. السهم الثلاثي الأبعاد المتحرك (معدل ليتوافق مع Marzipano) */
+        /* 4. السهم الثلاثي الأبعاد المتحرك */
         .hs-3d-arrow {
           width: 60px;
           height: 60px;
@@ -571,9 +525,8 @@ export default function MarzipanoViewer() {
         .nadir-logo {
           width: 350px;
           height: 350px;
-          pointer-events: none; /* لمنع إعاقة السحب بالماوس في الأرضية */
+          pointer-events: none;
           opacity: 0.9;
-          /* هذا السطر ضروري لإجبار المتصفح على التعامل مع الشعار كجسم ثلاثي الأبعاد */
           transform-style: preserve-3d;
         }
       `}</style>
@@ -594,18 +547,20 @@ export default function MarzipanoViewer() {
         </div>
       )}
 
-      {/* زر إضافة التشويش المستقل */}
+      {/* زر أداة التشويش الحر */}
       {isEditMode && projectData && (
         <button
-          onClick={handleAddIndependentBlur}
+          onClick={() => setIsDrawingBlur(!isDrawingBlur)}
           style={{
             position: "absolute",
             top: "20px",
             left: "20px",
-            zIndex: 1001,
-            background: "rgba(255, 50, 50, 0.8)",
+            zIndex: 10001,
+            background: isDrawingBlur
+              ? "rgba(255, 50, 50, 0.9)"
+              : "rgba(10, 10, 10, 0.8)",
             color: "white",
-            border: "1px solid #ff4444",
+            border: isDrawingBlur ? "1px solid #ff4444" : "1px solid #00ffcc",
             borderRadius: "8px",
             padding: "10px 16px",
             cursor: "pointer",
@@ -615,11 +570,11 @@ export default function MarzipanoViewer() {
             boxShadow: "0 4px 10px rgba(0,0,0,0.5)",
           }}
         >
-          + إضافة منطقة تشويش هنا
+          {isDrawingBlur ? "إلغاء أداة التشويش الحر" : "✂️ رسم منطقة تشويش حرة"}
         </button>
       )}
 
-      {/* --- شريط الصور المصغرة (متاح للجميع مع إمكانية الطي) --- */}
+      {/* --- شريط الصور المصغرة --- */}
       {projectData && (
         <>
           {/* زر الإظهار والإخفاء */}
@@ -874,7 +829,7 @@ export default function MarzipanoViewer() {
         />
       )}
 
-      {/* --- شاشة الرادار لتحديد الموقع (تظهر فقط قبل الهبوط المظلي) --- */}
+      {/* --- شاشة الرادار لتحديد الموقع --- */}
       {projectData && (
         <div
           style={{
@@ -949,7 +904,25 @@ export default function MarzipanoViewer() {
         </div>
       )}
 
-      <div ref={viewerRef} style={{ width: "100%", height: "100%" }} />
+      {/* إدراج طبقة الرسم فوق محرك Marzipano - التمرير السريع للمرجع */}
+      {viewerInstanceRef && (
+        <PolygonBlurLayer
+          viewerRef={viewerInstanceRef}
+          isDrawingMode={isDrawingBlur}
+          onDrawingComplete={handleSavePolygon}
+          savedPolygons={blurPolygons}
+        />
+      )}
+
+      <div
+        ref={viewerRef}
+        style={{
+          width: "100%",
+          height: "100%",
+          position: "absolute",
+          zIndex: 1,
+        }}
+      />
     </div>
   );
 }

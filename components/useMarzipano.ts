@@ -92,6 +92,8 @@ export function useMarzipano({
         );
 
       sceneData.hotspots.forEach((hotspot: Hotspot) => {
+        let currentYaw = hotspot.yaw;
+        let currentPitch = hotspot.pitch;
         // الحاوية الأساسية (لإحداثيات Marzipano)
         const hotspotWrapper = document.createElement("div");
 
@@ -113,7 +115,7 @@ export function useMarzipano({
         hotspotVisual.title = label; // ضمان ظهور اسم الغرفة (Native Tooltip) كحل احتياطي قوي
 
         // --- تطبيق الحجم المبدئي بناءً على زاوية الميل الأولية ---
-        const initialScale = calculateScale(hotspot.pitch);
+        const initialScale = calculateScale(currentPitch);
         hotspotVisual.style.setProperty(
           "--depth-scale",
           initialScale.toString(),
@@ -154,8 +156,8 @@ export function useMarzipano({
         const hs = currentSceneObj
           .hotspotContainer()
           .createHotspot(hotspotWrapper, {
-            yaw: hotspot.yaw,
-            pitch: hotspot.pitch,
+            yaw: currentYaw,
+            pitch: currentPitch,
           });
 
         if (isEditMode) {
@@ -166,8 +168,8 @@ export function useMarzipano({
             setEditingHotspot({
               sourceSceneId: sceneData.sceneId,
               targetSceneId: hotspot.targetSceneId,
-              yaw: hotspot.yaw,
-              pitch: hotspot.pitch,
+              yaw: currentYaw,
+              pitch: currentPitch,
               type: type as HotspotType,
               customImageUrl: hotspot.customImageUrl || "",
               opacity: opacity,
@@ -253,8 +255,8 @@ export function useMarzipano({
                     body: JSON.stringify({
                       sourceSceneId: sceneData.sceneId,
                       targetSceneId: hotspot.targetSceneId,
-                      yaw: hotspot.yaw,
-                      pitch: hotspot.pitch,
+                      yaw: currentYaw,
+                      pitch: currentPitch,
                       newYaw: coords.yaw,
                       newPitch: coords.pitch,
                     }),
@@ -273,8 +275,8 @@ export function useMarzipano({
                         console.log(
                           "✅ تم حفظ الإحداثيات تلقائياً في ملف JSON!",
                         );
-                        hotspot.yaw = coords.yaw;
-                        hotspot.pitch = coords.pitch;
+                        currentYaw = coords.yaw;
+                        currentPitch = coords.pitch;
                       } else
                         console.error("❌ حدث خطأ أثناء الحفظ:", data.error);
                     })
@@ -295,7 +297,7 @@ export function useMarzipano({
                       target.data.northOffset !== undefined
                     ) {
                       newTargetYaw =
-                        hotspot.yaw +
+                        currentYaw +
                         sceneData.northOffset -
                         target.data.northOffset;
                     }
@@ -303,8 +305,8 @@ export function useMarzipano({
                     // حركة سينمائية: الالتفات والاندفاع نحو الباب (زوم إن)
                     viewer.lookTo(
                       {
-                        yaw: hotspot.yaw,
-                        pitch: hotspot.pitch,
+                        yaw: currentYaw,
+                        pitch: currentPitch,
                         fov: currentView.fov() * 0.6,
                       },
                       { duration: 700 },
@@ -346,7 +348,7 @@ export function useMarzipano({
                   target.data.northOffset !== undefined
                 ) {
                   newTargetYaw =
-                    hotspot.yaw +
+                    currentYaw +
                     sceneData.northOffset -
                     target.data.northOffset;
                 }
@@ -354,8 +356,8 @@ export function useMarzipano({
                 // حركة سينمائية: الالتفات والاندفاع نحو الباب (زوم إن)
                 viewer.lookTo(
                   {
-                    yaw: hotspot.yaw,
-                    pitch: hotspot.pitch,
+                    yaw: currentYaw,
+                    pitch: currentPitch,
                     fov: currentView.fov() * 0.6,
                   },
                   { duration: 700 },
