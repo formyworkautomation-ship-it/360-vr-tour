@@ -1,3 +1,12 @@
+function escapeAttr(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 export const getHotspotStyle = (
   type: string,
   customImageUrl?: string,
@@ -8,9 +17,10 @@ export const getHotspotStyle = (
   borderRadius: number = 8,
 ) => {
   if (type === "custom-image" && customImageUrl) {
+    const safeUrl = escapeAttr(customImageUrl);
     return `
       <div style="position: relative; width: 55px; height: 55px; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 15px rgba(255,255,255,0.15); border: 2px solid white; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; opacity: ${opacity}; transform: rotate(${rotation}deg); transition: transform 0.2s;">
-        <img src="${customImageUrl}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'" />
+        <img src="${safeUrl}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'" />
       </div>
     `;
   }

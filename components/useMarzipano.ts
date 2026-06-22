@@ -9,6 +9,15 @@ import type {
 } from "./project";
 import { getHotspotStyle, calculateScale } from "./hotspot";
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;");
+}
+
 export interface UseMarzipanoProps {
   viewerRef: React.RefObject<HTMLDivElement | null>;
   projectData: ProjectData | null;
@@ -127,7 +136,7 @@ export function useMarzipano({
         } else {
           tooltip.style.display = label ? "block" : "none";
           tooltip.innerHTML = `
-            <span class="hs-tooltip-text">${label}</span>
+            <span class="hs-tooltip-text">${escapeHtml(label)}</span>
             <div class="hs-tooltip-arrow"></div>
           `;
         }
