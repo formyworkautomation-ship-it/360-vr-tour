@@ -8,6 +8,7 @@ import type {
   HotspotType,
 } from "./project";
 import { getHotspotStyle, calculateScale } from "./hotspot";
+import { performCinematicTransition } from "@/lib/scene-transition";
 
 export interface UseMarzipanoProps {
   viewerRef: React.RefObject<HTMLDivElement | null>;
@@ -287,40 +288,7 @@ export function useMarzipano({
                 if (type === "3d-blur") return; // التشويش لا يُنتقل منه
                 const target = scenes[hotspot.targetSceneId];
                 if (target) {
-                  const currentView = viewer.view();
-                  if (currentView) {
-                    let newTargetYaw = currentView.yaw();
-                    if (
-                      sceneData.northOffset !== undefined &&
-                      target.data.northOffset !== undefined
-                    ) {
-                      newTargetYaw =
-                        hotspot.yaw +
-                        sceneData.northOffset -
-                        target.data.northOffset;
-                    }
-
-                    // حركة سينمائية: الالتفات والاندفاع نحو الباب (زوم إن)
-                    viewer.lookTo(
-                      {
-                        yaw: hotspot.yaw,
-                        pitch: hotspot.pitch,
-                        fov: currentView.fov() * 0.6,
-                      },
-                      { duration: 700 },
-                    );
-
-                    // العبور الشبحي (Cross-fade) في منتصف الاندفاع
-                    setTimeout(() => {
-                      target.scene.view().setParameters({
-                        yaw: newTargetYaw,
-                        pitch: currentView.pitch(),
-                        fov: Math.PI / 2,
-                      });
-                      target.scene.switchTo({ transitionDuration: 1500 });
-                      setCurrentSceneId(hotspot.targetSceneId);
-                    }, 400);
-                  }
+                  performCinematicTransition(viewer, hotspot, sceneData, target, setCurrentSceneId);
                 }
               }
             };
@@ -337,41 +305,7 @@ export function useMarzipano({
             const target = scenes[hotspot.targetSceneId];
             if (target) {
               console.log(`جاري الانتقال إلى المشهد: ${hotspot.targetSceneId}`);
-
-              const currentView = viewer.view();
-              if (currentView) {
-                let newTargetYaw = currentView.yaw();
-                if (
-                  sceneData.northOffset !== undefined &&
-                  target.data.northOffset !== undefined
-                ) {
-                  newTargetYaw =
-                    hotspot.yaw +
-                    sceneData.northOffset -
-                    target.data.northOffset;
-                }
-
-                // حركة سينمائية: الالتفات والاندفاع نحو الباب (زوم إن)
-                viewer.lookTo(
-                  {
-                    yaw: hotspot.yaw,
-                    pitch: hotspot.pitch,
-                    fov: currentView.fov() * 0.6,
-                  },
-                  { duration: 700 },
-                );
-
-                // العبور الشبحي (Cross-fade) في منتصف الاندفاع
-                setTimeout(() => {
-                  target.scene.view().setParameters({
-                    yaw: newTargetYaw,
-                    pitch: currentView.pitch(),
-                    fov: Math.PI / 2,
-                  });
-                  target.scene.switchTo({ transitionDuration: 1500 });
-                  setCurrentSceneId(hotspot.targetSceneId);
-                }, 400);
-              }
+              performCinematicTransition(viewer, hotspot, sceneData, target, setCurrentSceneId);
             } else {
               console.error(
                 `المشهد المطلوب غير موجود في بيانات JSON: ${hotspot.targetSceneId}`,

@@ -1,18 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Marzipano from "marzipano";
 import type {
-  ProjectData,
   Scene,
-  Hotspot,
   EditingHotspot,
   HotspotType,
 } from "./project";
-import { getHotspotStyle, calculateScale } from "./hotspot";
+import { updateHotspotPreview } from "./hotspot";
 import HotspotControls from "./HotspotControls";
 import { useProjectStore } from "./projectStore";
 import { useMarzipano } from "./useMarzipano";
+import { postApi } from "@/lib/api-client";
 
 export default function MarzipanoViewer() {
   const viewerRef = useRef<HTMLDivElement>(null);
@@ -125,13 +123,7 @@ export default function MarzipanoViewer() {
     }
 
     try {
-      const res = await fetch("/api/delete-scene", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sceneId }),
-      });
-
-      const result = await res.json();
+      const result = await postApi("/api/delete-scene", { sceneId });
 
       if (result.success) {
         console.log(`✅ تم حذف المشهد [${sceneId}] بنجاح من الخادم.`);
@@ -154,18 +146,14 @@ export default function MarzipanoViewer() {
     }
 
     try {
-      const res = await fetch("/api/delete-hotspot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sourceSceneId: editingHotspot.sourceSceneId,
-          targetSceneId: editingHotspot.targetSceneId,
-          yaw: editingHotspot.yaw,
-          pitch: editingHotspot.pitch,
-        }),
+      const result = await postApi("/api/delete-hotspot", {
+        sourceSceneId: editingHotspot.sourceSceneId,
+        targetSceneId: editingHotspot.targetSceneId,
+        yaw: editingHotspot.yaw,
+        pitch: editingHotspot.pitch,
       });
 
-      if (res.ok) {
+      if (result.success) {
         deleteHotspot(
           editingHotspot.sourceSceneId,
           editingHotspot.targetSceneId,
@@ -196,18 +184,15 @@ export default function MarzipanoViewer() {
         tooltip.style.display = "none";
       }
     }
-    const iconContainer =
-      editingHotspot.domElement.querySelector(".hs-icon-container");
-    if (iconContainer) {
-      iconContainer.innerHTML = getHotspotStyle(
-        editingHotspot.type,
-        editingHotspot.customImageUrl,
-        editingHotspot.opacity,
-        editingHotspot.rotation,
-        editingHotspot.width,
-        editingHotspot.height,
-      );
-    }
+    updateHotspotPreview(
+      editingHotspot.domElement,
+      editingHotspot.type,
+      editingHotspot.customImageUrl,
+      editingHotspot.opacity,
+      editingHotspot.rotation,
+      editingHotspot.width,
+      editingHotspot.height,
+    );
 
     // تحديث الوجهة في الذاكرة فوراً لتجنب الحاجة لعمل ريفريش
     if (editingHotspot.newTargetSceneId) {
@@ -231,26 +216,22 @@ export default function MarzipanoViewer() {
     );
 
     try {
-      const res = await fetch("/api/update-hotspot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sourceSceneId: editingHotspot.sourceSceneId,
-          targetSceneId: editingHotspot.targetSceneId,
-          yaw: editingHotspot.yaw,
-          pitch: editingHotspot.pitch,
-          newTargetSceneId: editingHotspot.newTargetSceneId,
-          type: editingHotspot.type,
-          customImageUrl: editingHotspot.customImageUrl,
-          opacity: editingHotspot.opacity,
-          label: editingHotspot.label,
-          rotation: editingHotspot.rotation,
-          width: editingHotspot.width,
-          height: editingHotspot.height,
-          borderRadius: editingHotspot.borderRadius,
-        }),
+      const result = await postApi("/api/update-hotspot", {
+        sourceSceneId: editingHotspot.sourceSceneId,
+        targetSceneId: editingHotspot.targetSceneId,
+        yaw: editingHotspot.yaw,
+        pitch: editingHotspot.pitch,
+        newTargetSceneId: editingHotspot.newTargetSceneId,
+        type: editingHotspot.type,
+        customImageUrl: editingHotspot.customImageUrl,
+        opacity: editingHotspot.opacity,
+        label: editingHotspot.label,
+        rotation: editingHotspot.rotation,
+        width: editingHotspot.width,
+        height: editingHotspot.height,
+        borderRadius: editingHotspot.borderRadius,
       });
-      if (res.ok) {
+      if (result.success) {
         updateHotspot(
           editingHotspot.sourceSceneId,
           editingHotspot.targetSceneId,
@@ -269,8 +250,6 @@ export default function MarzipanoViewer() {
             borderRadius: editingHotspot.borderRadius,
           },
         );
-      } else {
-        console.warn("مسار الحفظ غير موجود أو به خطأ...");
       }
     } catch (e) {
       console.error("❌ حدث خطأ أثناء الحفظ:", e);
@@ -285,12 +264,11 @@ export default function MarzipanoViewer() {
       return;
     }
     try {
-      const res = await fetch("/api/update-scene-name", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sceneId, newName: tempSceneName }),
+      const result = await postApi("/api/update-scene-name", {
+        sceneId,
+        newName: tempSceneName,
       });
-      if (res.ok) {
+      if (result.success) {
         updateSceneName(sceneId, tempSceneName);
       }
     } catch (e) {
@@ -308,24 +286,20 @@ export default function MarzipanoViewer() {
     const yaw = view.yaw();
     const pitch = view.pitch();
     try {
-      const res = await fetch("/api/add-hotspot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sourceSceneId: currentSceneId,
-          targetSceneId: "blur_layer_" + Date.now(), // معرف وهمي لتمييزه كطبقة
-          yaw: yaw,
-          pitch: pitch,
-          type: "3d-blur",
-          opacity: 1,
-          rotation: 0,
-          width: 150,
-          height: 150,
-          borderRadius: 8,
-          label: "",
-        }),
+      const result = await postApi("/api/add-hotspot", {
+        sourceSceneId: currentSceneId,
+        targetSceneId: "blur_layer_" + Date.now(), // معرف وهمي لتمييزه كطبقة
+        yaw: yaw,
+        pitch: pitch,
+        type: "3d-blur",
+        opacity: 1,
+        rotation: 0,
+        width: 150,
+        height: 150,
+        borderRadius: 8,
+        label: "",
       });
-      if (res.ok) {
+      if (result.success) {
         addHotspot(currentSceneId, {
           targetSceneId: "blur_layer_" + Date.now(),
           yaw,
@@ -365,26 +339,22 @@ export default function MarzipanoViewer() {
       console.log(`🎯 تم إسقاط مشهد [${targetId}] لإنشاء نقطة انتقال!`);
 
       try {
-        const res = await fetch("/api/add-hotspot", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            sourceSceneId: currentSceneId,
-            targetSceneId: targetId,
-            yaw: coords.yaw,
-            pitch: coords.pitch,
-            type: lastUsedConfigRef.current.type,
-            opacity: lastUsedConfigRef.current.opacity,
-            rotation: lastUsedConfigRef.current.rotation,
-            width: lastUsedConfigRef.current.width,
-            height: lastUsedConfigRef.current.height,
-            borderRadius: lastUsedConfigRef.current.borderRadius || 8,
-            customImageUrl: lastUsedConfigRef.current.customImageUrl,
-            label: `إلى ${targetId.split("_").pop()}`,
-          }),
+        const result = await postApi("/api/add-hotspot", {
+          sourceSceneId: currentSceneId,
+          targetSceneId: targetId,
+          yaw: coords.yaw,
+          pitch: coords.pitch,
+          type: lastUsedConfigRef.current.type,
+          opacity: lastUsedConfigRef.current.opacity,
+          rotation: lastUsedConfigRef.current.rotation,
+          width: lastUsedConfigRef.current.width,
+          height: lastUsedConfigRef.current.height,
+          borderRadius: lastUsedConfigRef.current.borderRadius || 8,
+          customImageUrl: lastUsedConfigRef.current.customImageUrl,
+          label: `إلى ${targetId.split("_").pop()}`,
         });
 
-        if (res.ok) {
+        if (result.success) {
           // تحديث الواجهة فوراً لإظهار النقطة الجديدة
           addHotspot(currentSceneId, {
             targetSceneId: targetId,

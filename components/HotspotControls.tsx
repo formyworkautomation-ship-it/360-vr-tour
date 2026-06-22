@@ -1,6 +1,6 @@
 import React from "react";
 import type { EditingHotspot, ProjectData, Scene } from "./project";
-import { getHotspotStyle } from "./hotspot";
+import { updateHotspotPreview } from "./hotspot";
 
 interface HotspotControlsProps {
   editingHotspot: EditingHotspot;
@@ -129,19 +129,15 @@ export default function HotspotControls({
                       type: shape.id as any,
                       customImageUrl: "",
                     });
-                    const iconContainer =
-                      editingHotspot.domElement.querySelector(
-                        ".hs-icon-container",
-                      );
-                    if (iconContainer)
-                      iconContainer.innerHTML = getHotspotStyle(
-                        shape.id,
-                        "",
-                        editingHotspot.opacity,
-                        editingHotspot.rotation,
-                        editingHotspot.width,
-                        editingHotspot.height,
-                      );
+                    updateHotspotPreview(
+                      editingHotspot.domElement,
+                      shape.id,
+                      "",
+                      editingHotspot.opacity,
+                      editingHotspot.rotation,
+                      editingHotspot.width,
+                      editingHotspot.height,
+                    );
                   }}
                   style={{
                     padding: "8px",
@@ -203,19 +199,15 @@ export default function HotspotControls({
                           type: "custom-image",
                           customImageUrl: iconUrl,
                         });
-                        const iconContainer =
-                          editingHotspot.domElement.querySelector(
-                            ".hs-icon-container",
-                          );
-                        if (iconContainer)
-                          iconContainer.innerHTML = getHotspotStyle(
-                            "custom-image",
-                            iconUrl,
-                            editingHotspot.opacity,
-                            editingHotspot.rotation,
-                            editingHotspot.width,
-                            editingHotspot.height,
-                          );
+                        updateHotspotPreview(
+                          editingHotspot.domElement,
+                          "custom-image",
+                          iconUrl,
+                          editingHotspot.opacity,
+                          editingHotspot.rotation,
+                          editingHotspot.width,
+                          editingHotspot.height,
+                        );
                       }}
                       style={{
                         width: "48px",
@@ -295,19 +287,15 @@ export default function HotspotControls({
                   const val = parseFloat(e.target.value);
                   const newOp = isNaN(val) ? 1 : val;
                   setEditingHotspot({ ...editingHotspot, opacity: newOp });
-                  const iconContainer =
-                    editingHotspot.domElement.querySelector(
-                      ".hs-icon-container",
-                    );
-                  if (iconContainer)
-                    iconContainer.innerHTML = getHotspotStyle(
-                      editingHotspot.type,
-                      editingHotspot.customImageUrl,
-                      newOp,
-                      editingHotspot.rotation,
-                      editingHotspot.width,
-                      editingHotspot.height,
-                    );
+                  updateHotspotPreview(
+                    editingHotspot.domElement,
+                    editingHotspot.type,
+                    editingHotspot.customImageUrl,
+                    newOp,
+                    editingHotspot.rotation,
+                    editingHotspot.width,
+                    editingHotspot.height,
+                  );
                 }}
                 style={{ flex: 1, cursor: "pointer" }}
               />
@@ -321,19 +309,15 @@ export default function HotspotControls({
                   const val = parseFloat(e.target.value);
                   const newOp = isNaN(val) ? 1 : val;
                   setEditingHotspot({ ...editingHotspot, opacity: newOp });
-                  const iconContainer =
-                    editingHotspot.domElement.querySelector(
-                      ".hs-icon-container",
-                    );
-                  if (iconContainer)
-                    iconContainer.innerHTML = getHotspotStyle(
-                      editingHotspot.type,
-                      editingHotspot.customImageUrl,
-                      newOp,
-                      editingHotspot.rotation,
-                      editingHotspot.width,
-                      editingHotspot.height,
-                    );
+                  updateHotspotPreview(
+                    editingHotspot.domElement,
+                    editingHotspot.type,
+                    editingHotspot.customImageUrl,
+                    newOp,
+                    editingHotspot.rotation,
+                    editingHotspot.width,
+                    editingHotspot.height,
+                  );
                 }}
                 style={{
                   width: "60px",
@@ -390,19 +374,15 @@ export default function HotspotControls({
                           ...prev,
                           rotation: newRot,
                         }));
-                        const iconContainer =
-                          editingHotspot.domElement.querySelector(
-                            ".hs-icon-container",
-                          );
-                        if (iconContainer)
-                          iconContainer.innerHTML = getHotspotStyle(
-                            editingHotspot.type,
-                            editingHotspot.customImageUrl,
-                            editingHotspot.opacity,
-                            newRot,
-                            editingHotspot.width,
-                            editingHotspot.height,
-                          );
+                        updateHotspotPreview(
+                          editingHotspot.domElement,
+                          editingHotspot.type,
+                          editingHotspot.customImageUrl,
+                          editingHotspot.opacity,
+                          newRot,
+                          editingHotspot.width,
+                          editingHotspot.height,
+                        );
                       };
                       const onMouseUp = () => {
                         window.removeEventListener("mousemove", onMouseMove);
@@ -463,19 +443,15 @@ export default function HotspotControls({
                         ...editingHotspot,
                         rotation: newRot,
                       });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          editingHotspot.opacity,
-                          newRot,
-                          editingHotspot.width,
-                          editingHotspot.height,
-                        );
+                      updateHotspotPreview(
+                        editingHotspot.domElement,
+                        editingHotspot.type,
+                        editingHotspot.customImageUrl,
+                        editingHotspot.opacity,
+                        newRot,
+                        editingHotspot.width,
+                        editingHotspot.height,
+                      );
                     }}
                     style={{ flex: 1, cursor: "pointer" }}
                   />
@@ -492,19 +468,15 @@ export default function HotspotControls({
                         ...editingHotspot,
                         rotation: newRot,
                       });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          editingHotspot.opacity,
-                          newRot,
-                          editingHotspot.width,
-                          editingHotspot.height,
-                        );
+                      updateHotspotPreview(
+                        editingHotspot.domElement,
+                        editingHotspot.type,
+                        editingHotspot.customImageUrl,
+                        editingHotspot.opacity,
+                        newRot,
+                        editingHotspot.width,
+                        editingHotspot.height,
+                      );
                     }}
                     style={{
                       width: "55px",
@@ -592,19 +564,15 @@ export default function HotspotControls({
                     onChange={(e) => {
                       const val = parseInt(e.target.value);
                       setEditingHotspot({ ...editingHotspot, width: val });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          editingHotspot.opacity,
-                          editingHotspot.rotation,
-                          val,
-                          editingHotspot.height,
-                        );
+                      updateHotspotPreview(
+                        editingHotspot.domElement,
+                        editingHotspot.type,
+                        editingHotspot.customImageUrl,
+                        editingHotspot.opacity,
+                        editingHotspot.rotation,
+                        val,
+                        editingHotspot.height,
+                      );
                     }}
                     style={{ flex: 1, cursor: "pointer" }}
                   />
@@ -648,19 +616,15 @@ export default function HotspotControls({
                     onChange={(e) => {
                       const val = parseInt(e.target.value);
                       setEditingHotspot({ ...editingHotspot, height: val });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          editingHotspot.opacity,
-                          editingHotspot.rotation,
-                          editingHotspot.width,
-                          val,
-                        );
+                      updateHotspotPreview(
+                        editingHotspot.domElement,
+                        editingHotspot.type,
+                        editingHotspot.customImageUrl,
+                        editingHotspot.opacity,
+                        editingHotspot.rotation,
+                        editingHotspot.width,
+                        val,
+                      );
                     }}
                     style={{ flex: 1, cursor: "pointer" }}
                   />
@@ -707,20 +671,16 @@ export default function HotspotControls({
                         ...editingHotspot,
                         borderRadius: val,
                       });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          editingHotspot.opacity,
-                          editingHotspot.rotation,
-                          editingHotspot.width,
-                          editingHotspot.height,
-                          val,
-                        );
+                      updateHotspotPreview(
+                        editingHotspot.domElement,
+                        editingHotspot.type,
+                        editingHotspot.customImageUrl,
+                        editingHotspot.opacity,
+                        editingHotspot.rotation,
+                        editingHotspot.width,
+                        editingHotspot.height,
+                        val,
+                      );
                     }}
                     style={{ flex: 1, cursor: "pointer" }}
                   />
@@ -780,19 +740,16 @@ export default function HotspotControls({
           </button>
           <button
             onClick={() => {
-              const iconContainer =
-                editingHotspot.domElement.querySelector(".hs-icon-container");
-              if (iconContainer) {
-                iconContainer.innerHTML = getHotspotStyle(
-                  editingHotspot.originalHotspotRef.type || "ground-radar",
-                  editingHotspot.originalHotspotRef.customImageUrl || "",
-                  editingHotspot.originalHotspotRef.opacity ?? 1,
-                  editingHotspot.originalHotspotRef.rotation || 0,
-                  editingHotspot.originalHotspotRef.width || 100,
-                  editingHotspot.originalHotspotRef.height || 100,
-                  editingHotspot.originalHotspotRef.borderRadius || 8,
-                );
-              }
+              updateHotspotPreview(
+                editingHotspot.domElement,
+                editingHotspot.originalHotspotRef.type || "ground-radar",
+                editingHotspot.originalHotspotRef.customImageUrl || "",
+                editingHotspot.originalHotspotRef.opacity ?? 1,
+                editingHotspot.originalHotspotRef.rotation || 0,
+                editingHotspot.originalHotspotRef.width || 100,
+                editingHotspot.originalHotspotRef.height || 100,
+                editingHotspot.originalHotspotRef.borderRadius || 8,
+              );
               setEditingHotspot(null);
             }}
             style={{
