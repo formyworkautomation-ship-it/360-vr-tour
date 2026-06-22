@@ -62,6 +62,31 @@ export const getHotspotStyle = (
   }
 };
 
+export const updateHotspotPreview = (
+  domElement: HTMLElement,
+  type: string,
+  customImageUrl?: string,
+  opacity?: number,
+  rotation?: number,
+  width?: number,
+  height?: number,
+  borderRadius?: number,
+) => {
+  const iconContainer =
+    domElement.querySelector<HTMLElement>(".hs-icon-container");
+  if (iconContainer) {
+    iconContainer.innerHTML = getHotspotStyle(
+      type,
+      customImageUrl,
+      opacity,
+      rotation,
+      width,
+      height,
+      borderRadius,
+    );
+  }
+};
+
 // --- دالة رياضية جديدة لحساب الحجم بناءً على البعد الرأسي (Pitch) ---
 // pitch = 0 (الأفق) => أصغر حجم
 // pitch = -PI/2 (أسفل الكاميرا) => أكبر حجم
