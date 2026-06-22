@@ -18,6 +18,7 @@ export async function GET() {
 
     return NextResponse.json({ icons });
   } catch (error) {
-    return NextResponse.json({ icons: [] }, { status: 500 });
+    console.error('Server Error in /api/list-icons:', error);
+    return NextResponse.json({ icons: [], error: error instanceof Error ? error.message : 'Internal Server Error' }, { status: 500 });
   }
 }

@@ -57,7 +57,12 @@ export default function MarzipanoViewer() {
     if (projectData) return; // تم جلب البيانات مسبقاً، لا داعي لإعادة الطلب
 
     fetch("/data/final_project_data.json")
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`Failed to fetch project data: ${res.status} ${res.statusText}`);
+        }
+        return res.json();
+      })
       .then((data) => {
         setProjectData(data);
         if (data.scenes.length > 0 && !currentSceneId) {
@@ -92,13 +97,17 @@ export default function MarzipanoViewer() {
       if (savedConfig) {
         try {
           lastUsedConfigRef.current = JSON.parse(savedConfig);
-        } catch (e) {}
+        } catch (e) {
+          console.warn("Failed to parse saved hotspot config from localStorage:", e);
+        }
       }
       const savedMenuPos = localStorage.getItem("360_last_menu_pos");
       if (savedMenuPos) {
         try {
           setMenuPos(JSON.parse(savedMenuPos));
-        } catch (e) {}
+        } catch (e) {
+          console.warn("Failed to parse saved menu position from localStorage:", e);
+        }
       }
     }
   }, []);
@@ -172,6 +181,9 @@ export default function MarzipanoViewer() {
           editingHotspot.yaw,
           editingHotspot.pitch,
         );
+      } else {
+        const result = await res.json().catch(() => ({ error: 'Unknown error' }));
+        console.error(`Failed to delete hotspot (${res.status}):`, result.error);
       }
     } catch (e) {
       console.error("❌ حدث خطأ أثناء الحذف:", e);
@@ -270,7 +282,8 @@ export default function MarzipanoViewer() {
           },
         );
       } else {
-        console.warn("مسار الحفظ غير موجود أو به خطأ...");
+        const result = await res.json().catch(() => ({ error: 'Unknown error' }));
+        console.error(`Failed to update hotspot (${res.status}):`, result.error);
       }
     } catch (e) {
       console.error("❌ حدث خطأ أثناء الحفظ:", e);
@@ -292,6 +305,9 @@ export default function MarzipanoViewer() {
       });
       if (res.ok) {
         updateSceneName(sceneId, tempSceneName);
+      } else {
+        const result = await res.json().catch(() => ({ error: 'Unknown error' }));
+        console.error(`Failed to update scene name (${res.status}):`, result.error);
       }
     } catch (e) {
       console.error("❌ فشل حفظ اسم المشهد:", e);
@@ -338,6 +354,9 @@ export default function MarzipanoViewer() {
           borderRadius: 8,
           label: "",
         });
+      } else {
+        const result = await res.json().catch(() => ({ error: 'Unknown error' }));
+        console.error(`Failed to add blur zone (${res.status}):`, result.error);
       }
     } catch (err) {
       console.error("❌ فشل إنشاء منطقة التشويش:", err);
@@ -399,6 +418,9 @@ export default function MarzipanoViewer() {
             customImageUrl: lastUsedConfigRef.current.customImageUrl,
             label: `إلى ${targetId.split("_").pop()}`,
           });
+        } else {
+          const result = await res.json().catch(() => ({ error: 'Unknown error' }));
+          console.error(`Failed to add hotspot (${res.status}):`, result.error);
         }
       } catch (err) {
         console.error("❌ فشل حفظ النقطة الجديدة:", err);
