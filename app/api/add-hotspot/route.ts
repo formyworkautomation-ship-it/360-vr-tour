@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
+import { isValidSceneId, isFiniteNumber, isValidHotspotType, isValidLabel } from '@/lib/validation';
 
 export async function POST(request: Request) {
   if (process.env.NODE_ENV !== 'development') {
@@ -8,8 +9,22 @@ export async function POST(request: Request) {
   }
 
   try {
-    const { sourceSceneId, targetSceneId, yaw, pitch, type, label } = await request.json();
-    
+    const body = await request.json();
+    const { sourceSceneId, targetSceneId, yaw, pitch, type, label } = body;
+
+    if (!isValidSceneId(sourceSceneId) || !isValidSceneId(targetSceneId)) {
+      return NextResponse.json({ success: false, error: 'Invalid scene ID' }, { status: 400 });
+    }
+    if (!isFiniteNumber(yaw) || !isFiniteNumber(pitch)) {
+      return NextResponse.json({ success: false, error: 'Invalid coordinates' }, { status: 400 });
+    }
+    if (type !== undefined && !isValidHotspotType(type)) {
+      return NextResponse.json({ success: false, error: 'Invalid hotspot type' }, { status: 400 });
+    }
+    if (label !== undefined && !isValidLabel(label)) {
+      return NextResponse.json({ success: false, error: 'Invalid label' }, { status: 400 });
+    }
+
     const filePath = path.join(process.cwd(), 'public', 'data', 'final_project_data.json');
     const fileData = await fs.readFile(filePath, 'utf-8');
     const projectData = JSON.parse(fileData);
@@ -17,7 +32,6 @@ export async function POST(request: Request) {
     const sceneToUpdate = projectData.scenes.find((s: any) => s.sceneId === sourceSceneId);
     
     if (sceneToUpdate) {
-      // تم إلغاء شرط منع التكرار للسماح بوضع أكثر من نقطة تؤدي لنفس المشهد
       sceneToUpdate.hotspots.push({
         targetSceneId,
         yaw,

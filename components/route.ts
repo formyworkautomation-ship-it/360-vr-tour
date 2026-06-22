@@ -1,15 +1,21 @@
 import { NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
+import { isValidSceneId } from "@/lib/validation";
 
 export async function POST(request: Request) {
-  // This route is already protected by middleware.ts for non-development environments
+  if (process.env.NODE_ENV !== "development") {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized" },
+      { status: 401 },
+    );
+  }
 
   try {
     const { sceneId } = await request.json();
-    if (!sceneId) {
+    if (!isValidSceneId(sceneId)) {
       return NextResponse.json(
-        { success: false, error: "Scene ID is required" },
+        { success: false, error: "Invalid scene ID" },
         { status: 400 },
       );
     }
@@ -39,38 +45,53 @@ export async function POST(request: Request) {
     await fs.writeFile(filePath, JSON.stringify(projectData, null, 2), "utf-8");
 
     // 4. حذف ملفات الصور المرتبطة (الصورة الأصلية والمصغرة)
+    const safeFilename = `${sceneId}.jpg`;
     const imagePath = path.join(
       process.cwd(),
       "public",
       "images",
-      `${sceneId}.jpg`,
+      safeFilename,
     );
     const previewPath = path.join(
       process.cwd(),
       "public",
       "previews",
-      `${sceneId}.jpg`,
+      safeFilename,
     );
+
+    // Verify resolved paths stay within expected directories
+    const imagesBase = path.join(process.cwd(), "public", "images");
+    const previewsBase = path.join(process.cwd(), "public", "previews");
+
+    if (
+      !path.resolve(imagePath).startsWith(imagesBase) ||
+      !path.resolve(previewPath).startsWith(previewsBase)
+    ) {
+      return NextResponse.json(
+        { success: false, error: "Invalid scene ID" },
+        { status: 400 },
+      );
+    }
 
     // استخدام try-catch لكل ملف على حدة لتجنب فشل العملية إذا كان أحد الملفات محذوفاً بالفعل
     try {
       await fs.unlink(imagePath);
     } catch (err: any) {
       if (err.code !== "ENOENT")
-        console.error(`Failed to delete image: ${imagePath}`, err);
+        console.error("Failed to delete image file");
     }
     try {
       await fs.unlink(previewPath);
     } catch (err: any) {
       if (err.code !== "ENOENT")
-        console.error(`Failed to delete preview: ${previewPath}`, err);
+        console.error("Failed to delete preview file");
     }
 
     return NextResponse.json({ success: true });
   } catch (error: any) {
-    console.error("Server Error in /api/delete-scene:", error);
+    console.error("Server Error in /api/delete-scene");
     return NextResponse.json(
-      { success: false, error: error.message || "Internal Server Error" },
+      { success: false, error: "Internal Server Error" },
       { status: 500 },
     );
   }

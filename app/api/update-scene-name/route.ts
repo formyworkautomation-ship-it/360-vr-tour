@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
+import { isValidSceneId } from '@/lib/validation';
 
 export async function POST(request: Request) {
   if (process.env.NODE_ENV !== 'development') {
@@ -8,7 +9,16 @@ export async function POST(request: Request) {
   }
 
   try {
-    const { sceneId, newName } = await request.json();
+    const body = await request.json();
+    const { sceneId, newName } = body;
+
+    if (!isValidSceneId(sceneId)) {
+      return NextResponse.json({ success: false, error: 'Invalid scene ID' }, { status: 400 });
+    }
+    if (typeof newName !== 'string' || newName.length === 0 || newName.length > 200) {
+      return NextResponse.json({ success: false, error: 'Invalid scene name' }, { status: 400 });
+    }
+
     const filePath = path.join(process.cwd(), 'public', 'data', 'final_project_data.json');
     const fileData = await fs.readFile(filePath, 'utf-8');
     const projectData = JSON.parse(fileData);

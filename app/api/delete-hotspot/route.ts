@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
+import { isValidSceneId, isFiniteNumber } from '@/lib/validation';
 
 export async function POST(request: Request) {
   if (process.env.NODE_ENV !== 'development') {
@@ -8,9 +9,16 @@ export async function POST(request: Request) {
   }
 
   try {
-    // استقبال الإحداثيات لضمان مسح النقطة المحددة فقط
-    const { sourceSceneId, targetSceneId, yaw, pitch } = await request.json();
-    
+    const body = await request.json();
+    const { sourceSceneId, targetSceneId, yaw, pitch } = body;
+
+    if (!isValidSceneId(sourceSceneId) || !isValidSceneId(targetSceneId)) {
+      return NextResponse.json({ success: false, error: 'Invalid scene ID' }, { status: 400 });
+    }
+    if (!isFiniteNumber(yaw) || !isFiniteNumber(pitch)) {
+      return NextResponse.json({ success: false, error: 'Invalid coordinates' }, { status: 400 });
+    }
+
     const filePath = path.join(process.cwd(), 'public', 'data', 'final_project_data.json');
     const fileData = await fs.readFile(filePath, 'utf-8');
     const projectData = JSON.parse(fileData);
@@ -18,7 +26,6 @@ export async function POST(request: Request) {
     const sceneToUpdate = projectData.scenes.find((s: any) => s.sceneId === sourceSceneId);
     
     if (sceneToUpdate) {
-      // الفلترة باستخدام الوجهة + الإحداثيات لعدم حذف النقاط المشابهة
       sceneToUpdate.hotspots = sceneToUpdate.hotspots.filter((h: any) => !(h.targetSceneId === targetSceneId && h.yaw === yaw && h.pitch === pitch));
     }
 
