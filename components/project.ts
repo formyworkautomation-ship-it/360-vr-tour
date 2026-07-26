@@ -5,7 +5,9 @@ export type HotspotType =
   | "arrow"
   | "3d-arrow"
   | "3d-blur"
-  | "custom-image";
+  | "polygon-blur"
+  | "custom-image"
+  | "rich-info"; // إضافة النوع الجديد هندسياً
 
 export interface Hotspot {
   targetSceneId: string;
@@ -20,6 +22,12 @@ export interface Hotspot {
   borderRadius?: number;
   customImageUrl?: string;
   distance?: number;
+  polygonPoints?: { yaw: number; pitch: number }[];
+  // حقول بطاقة المعلومات الزجاجية
+  infoTitle?: string;
+  infoDescription?: string;
+  infoImage?: string;
+  infoLink?: string;
 }
 
 export interface Scene {
@@ -35,7 +43,6 @@ export interface ProjectData {
   scenes: Scene[];
 }
 
-// Type for the state when editing a hotspot
 export interface EditingHotspot extends Hotspot {
   sourceSceneId: string;
   domElement: HTMLElement;

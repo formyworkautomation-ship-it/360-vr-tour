@@ -1,0 +1,1822 @@
+[
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/data.json",
+    "LastModified": "2026-07-24T11:55:46.725Z",
+    "ETag": "\"77de40f76caf286cdbb1f67f722a4de6\"",
+    "Size": 30288,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/logo.png",
+    "LastModified": "2026-07-24T11:55:48.283Z",
+    "ETag": "\"c3afdd2abf2378f24b89439d35f1b75e\"",
+    "Size": 788138,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/075304a5-a3de-43d8-ad97-22b663eca365/metadata.json",
+    "LastModified": "2026-07-24T11:55:48.558Z",
+    "ETag": "\"3f08b49c5b7332cdfef187e892fb135f\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/075304a5-a3de-43d8-ad97-22b663eca365/pano.jpg",
+    "LastModified": "2026-07-24T11:55:54.166Z",
+    "ETag": "\"be615e09f04c3347875ab92acdb2583d\"",
+    "Size": 3515237,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/075304a5-a3de-43d8-ad97-22b663eca365/thumb.jpg",
+    "LastModified": "2026-07-24T11:55:54.425Z",
+    "ETag": "\"9d6b82adac54e194bded1c4c7f874b17\"",
+    "Size": 10692,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/10aa5446-a941-4688-b44c-23b5dc87ee4e/metadata.json",
+    "LastModified": "2026-07-24T11:55:54.660Z",
+    "ETag": "\"3b04fa13285d156ec3a71c292f46151e\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/10aa5446-a941-4688-b44c-23b5dc87ee4e/pano.jpg",
+    "LastModified": "2026-07-24T11:55:59.694Z",
+    "ETag": "\"997c5ddd1c5ac04731f938fed730946a\"",
+    "Size": 3210938,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/10aa5446-a941-4688-b44c-23b5dc87ee4e/thumb.jpg",
+    "LastModified": "2026-07-24T11:55:59.981Z",
+    "ETag": "\"a5a5e33d41a47c218047fd944a920e53\"",
+    "Size": 9148,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/13e98ed4-1233-4fac-8837-f1d7d823c3d0/metadata.json",
+    "LastModified": "2026-07-24T11:56:00.311Z",
+    "ETag": "\"9bbe240a1f059bc2e6f26a7d900b78c0\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/13e98ed4-1233-4fac-8837-f1d7d823c3d0/pano.jpg",
+    "LastModified": "2026-07-24T11:56:06.727Z",
+    "ETag": "\"4f6c5e8d69101bf8186bd0b3c1025ce9\"",
+    "Size": 4453015,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/13e98ed4-1233-4fac-8837-f1d7d823c3d0/thumb.jpg",
+    "LastModified": "2026-07-24T11:56:06.966Z",
+    "ETag": "\"7ba5b46447d145511b9792fc54a1b606\"",
+    "Size": 8706,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/19192289-d0c6-4482-9f62-f70fad0259c4/metadata.json",
+    "LastModified": "2026-07-24T11:56:07.203Z",
+    "ETag": "\"cb476762a5613990e85c38b51b5fcfe4\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/19192289-d0c6-4482-9f62-f70fad0259c4/pano.jpg",
+    "LastModified": "2026-07-24T11:56:13.251Z",
+    "ETag": "\"01f6e380b6751cadc18544f81e5fb0a3\"",
+    "Size": 3865202,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/19192289-d0c6-4482-9f62-f70fad0259c4/thumb.jpg",
+    "LastModified": "2026-07-24T11:56:13.516Z",
+    "ETag": "\"a799646df2fb207a88f6a903333148a8\"",
+    "Size": 12559,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/1cdbc7e1-ccc9-405d-b2d2-1c22b8a69be6/metadata.json",
+    "LastModified": "2026-07-24T11:56:13.779Z",
+    "ETag": "\"d9135b1d6263fb92ae7eb7380608cd9c\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/1cdbc7e1-ccc9-405d-b2d2-1c22b8a69be6/pano.jpg",
+    "LastModified": "2026-07-24T11:56:18.586Z",
+    "ETag": "\"84c68b91a901ef3a7dc0ed5f34a59b5c\"",
+    "Size": 3293953,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/1cdbc7e1-ccc9-405d-b2d2-1c22b8a69be6/thumb.jpg",
+    "LastModified": "2026-07-24T11:56:18.843Z",
+    "ETag": "\"ab6752d1b1b0724a2311d1416bde47ca\"",
+    "Size": 11785,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/2529004c-1749-4ea7-b965-1971e6257ca6/metadata.json",
+    "LastModified": "2026-07-24T11:56:19.073Z",
+    "ETag": "\"ea4999bc58c325b5ea63568f33b64945\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/2529004c-1749-4ea7-b965-1971e6257ca6/pano.jpg",
+    "LastModified": "2026-07-24T11:56:25.404Z",
+    "ETag": "\"e0096fa10a78762d86ed7553e71d65a1\"",
+    "Size": 3765057,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/2529004c-1749-4ea7-b965-1971e6257ca6/thumb.jpg",
+    "LastModified": "2026-07-24T11:56:25.662Z",
+    "ETag": "\"3ac8499533cba4bff6057f5c9614ef7f\"",
+    "Size": 10760,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/2a8b5bff-25e5-429e-ac69-fa0e362cbd92/metadata.json",
+    "LastModified": "2026-07-24T11:56:25.866Z",
+    "ETag": "\"1bd9aa38c2a76c7b46668cd1b5f5c1e5\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/2a8b5bff-25e5-429e-ac69-fa0e362cbd92/pano.jpg",
+    "LastModified": "2026-07-24T11:56:32.777Z",
+    "ETag": "\"c06756532042200fef8237faced7aeed\"",
+    "Size": 3713978,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/2a8b5bff-25e5-429e-ac69-fa0e362cbd92/thumb.jpg",
+    "LastModified": "2026-07-24T11:56:33.071Z",
+    "ETag": "\"b4292b2a701929ff9c5576340b507409\"",
+    "Size": 8798,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/2aa926dc-3588-4ba7-8b66-c842d6cbea2e/metadata.json",
+    "LastModified": "2026-07-24T11:56:33.330Z",
+    "ETag": "\"3454eb79f71c91a3c93553ad0238ed88\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/2aa926dc-3588-4ba7-8b66-c842d6cbea2e/pano.jpg",
+    "LastModified": "2026-07-24T11:56:41.670Z",
+    "ETag": "\"166216fc49b59df8b2d0673301881499\"",
+    "Size": 4637577,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/2aa926dc-3588-4ba7-8b66-c842d6cbea2e/thumb.jpg",
+    "LastModified": "2026-07-24T11:56:41.951Z",
+    "ETag": "\"5d31cdff560c573ec9ba7e09eb53af0b\"",
+    "Size": 12527,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/32ebaa81-5e76-41b2-a856-5b4124163330/metadata.json",
+    "LastModified": "2026-07-24T11:56:42.183Z",
+    "ETag": "\"dc2e46efdc5522629158f23673a8a9d5\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/32ebaa81-5e76-41b2-a856-5b4124163330/pano.jpg",
+    "LastModified": "2026-07-24T11:56:49.250Z",
+    "ETag": "\"f4812edc92315471a9d85e93238e3449\"",
+    "Size": 4560621,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/32ebaa81-5e76-41b2-a856-5b4124163330/thumb.jpg",
+    "LastModified": "2026-07-24T11:56:49.560Z",
+    "ETag": "\"5fb5dfac83457bd24b8a5c5b16a75ef7\"",
+    "Size": 11454,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/3f61571d-a360-4a3c-9b71-69501ac28f8e/metadata.json",
+    "LastModified": "2026-07-24T11:56:49.794Z",
+    "ETag": "\"35a15284d37910cad0468e0e81669f96\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/3f61571d-a360-4a3c-9b71-69501ac28f8e/pano.jpg",
+    "LastModified": "2026-07-24T11:56:55.787Z",
+    "ETag": "\"0433391946c8f9828a754ead647e9a46\"",
+    "Size": 4231712,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/3f61571d-a360-4a3c-9b71-69501ac28f8e/thumb.jpg",
+    "LastModified": "2026-07-24T11:56:56.047Z",
+    "ETag": "\"520f6553fb9a2983e42e5410931f1a7e\"",
+    "Size": 13032,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/3f97d3ee-7b79-411e-986a-345076814aa8/metadata.json",
+    "LastModified": "2026-07-24T11:56:56.307Z",
+    "ETag": "\"5971ef87b909d3386d4c666b08078875\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/3f97d3ee-7b79-411e-986a-345076814aa8/pano.jpg",
+    "LastModified": "2026-07-24T11:57:03.544Z",
+    "ETag": "\"457660315fc172b5ffdf14fe8bc36d18\"",
+    "Size": 5051772,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/3f97d3ee-7b79-411e-986a-345076814aa8/thumb.jpg",
+    "LastModified": "2026-07-24T11:57:03.817Z",
+    "ETag": "\"f38ff8601d5442deec86365b9f4b11a7\"",
+    "Size": 16488,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/408e40c9-1350-4974-a536-3a324682a71e/metadata.json",
+    "LastModified": "2026-07-24T11:57:04.026Z",
+    "ETag": "\"b80c03c709ff2eaf25a0c1d82b294e08\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/408e40c9-1350-4974-a536-3a324682a71e/pano.jpg",
+    "LastModified": "2026-07-24T11:57:09.447Z",
+    "ETag": "\"92f5b1730624aad92ce7b12d339f93a0\"",
+    "Size": 3224699,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/408e40c9-1350-4974-a536-3a324682a71e/thumb.jpg",
+    "LastModified": "2026-07-24T11:57:09.704Z",
+    "ETag": "\"64b0d45b7b858d4e7fe1af3cb05dc53d\"",
+    "Size": 9342,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/4412cf23-b790-4372-9d4e-57b30f0705d5/metadata.json",
+    "LastModified": "2026-07-24T11:57:09.921Z",
+    "ETag": "\"48128bf497c851917969ebbb4423976e\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/4412cf23-b790-4372-9d4e-57b30f0705d5/pano.jpg",
+    "LastModified": "2026-07-24T11:57:15.966Z",
+    "ETag": "\"634c99e035e56af3428a77db057e245a\"",
+    "Size": 3659144,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/4412cf23-b790-4372-9d4e-57b30f0705d5/thumb.jpg",
+    "LastModified": "2026-07-24T11:57:16.276Z",
+    "ETag": "\"a5d3ae4f4ac6e2db3bac4aa93bbcd1ee\"",
+    "Size": 12419,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/47316c9a-2da6-40f4-83fb-74f029d217e1/metadata.json",
+    "LastModified": "2026-07-24T11:57:16.522Z",
+    "ETag": "\"6724741c7dfaea6add6124f8b6a5e1ae\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/47316c9a-2da6-40f4-83fb-74f029d217e1/pano.jpg",
+    "LastModified": "2026-07-24T11:57:24.333Z",
+    "ETag": "\"e08e69fbf70f21fd44b2068b3ead65f3\"",
+    "Size": 5154139,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/47316c9a-2da6-40f4-83fb-74f029d217e1/thumb.jpg",
+    "LastModified": "2026-07-24T11:57:24.580Z",
+    "ETag": "\"9822d3c27f5cce98577a59a452f62cec\"",
+    "Size": 17485,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/4f3a4024-ddd4-4731-8797-e634ab2b32b7/metadata.json",
+    "LastModified": "2026-07-24T11:57:24.806Z",
+    "ETag": "\"c74f9a2cfcda1d948d9cfc04a1cf76c8\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/4f3a4024-ddd4-4731-8797-e634ab2b32b7/pano.jpg",
+    "LastModified": "2026-07-24T11:57:30.008Z",
+    "ETag": "\"a1c8f0bc38866fd87412ac6f97e7fa1e\"",
+    "Size": 3373529,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/4f3a4024-ddd4-4731-8797-e634ab2b32b7/thumb.jpg",
+    "LastModified": "2026-07-24T11:57:30.253Z",
+    "ETag": "\"ec7559f18d713c21bc829bc292a5de1c\"",
+    "Size": 12338,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/522ba762-d5c1-46b0-a7b7-633f5de9b0af/metadata.json",
+    "LastModified": "2026-07-24T11:57:30.495Z",
+    "ETag": "\"90abe20fb4b18ce487e63db315976576\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/522ba762-d5c1-46b0-a7b7-633f5de9b0af/pano.jpg",
+    "LastModified": "2026-07-24T11:57:35.796Z",
+    "ETag": "\"fa4eeaef8ddc37750f1da150b3aef186\"",
+    "Size": 3611462,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/522ba762-d5c1-46b0-a7b7-633f5de9b0af/thumb.jpg",
+    "LastModified": "2026-07-24T11:57:36.070Z",
+    "ETag": "\"af105566ea805f8d9f476c657d32f320\"",
+    "Size": 10886,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/52b6da65-4f93-469b-a045-96017c215b35/metadata.json",
+    "LastModified": "2026-07-24T11:57:36.312Z",
+    "ETag": "\"ae1547e42b555badda097c1219ce953e\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/52b6da65-4f93-469b-a045-96017c215b35/pano.jpg",
+    "LastModified": "2026-07-24T11:57:40.942Z",
+    "ETag": "\"accbb6385f252a10984ba7790b91e33b\"",
+    "Size": 3015891,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/52b6da65-4f93-469b-a045-96017c215b35/thumb.jpg",
+    "LastModified": "2026-07-24T11:57:41.225Z",
+    "ETag": "\"cee7beafd4c7376f08348883c1d95d2d\"",
+    "Size": 7959,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/55d0e617-0245-44b7-9c0b-0bfb84c2277d/metadata.json",
+    "LastModified": "2026-07-24T11:57:41.531Z",
+    "ETag": "\"b35f10e8f7ad0af654c73a8d8b32b82a\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/55d0e617-0245-44b7-9c0b-0bfb84c2277d/pano.jpg",
+    "LastModified": "2026-07-24T11:57:47.023Z",
+    "ETag": "\"fdfe35dbda4b854913f75d20d0a2d186\"",
+    "Size": 3411649,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/55d0e617-0245-44b7-9c0b-0bfb84c2277d/thumb.jpg",
+    "LastModified": "2026-07-24T11:57:47.285Z",
+    "ETag": "\"5288f1f0dacbaac333f5ec8d2c662780\"",
+    "Size": 11249,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/57a98e35-f354-41f5-9cbd-d1e1a1f5dc6c/metadata.json",
+    "LastModified": "2026-07-24T11:57:47.501Z",
+    "ETag": "\"d4ddb86c7d0da04032f4bcb48630fca9\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/57a98e35-f354-41f5-9cbd-d1e1a1f5dc6c/pano.jpg",
+    "LastModified": "2026-07-24T11:57:54.276Z",
+    "ETag": "\"25e9f44377889c668e16310e5cfb5dd8\"",
+    "Size": 4508708,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/57a98e35-f354-41f5-9cbd-d1e1a1f5dc6c/thumb.jpg",
+    "LastModified": "2026-07-24T11:57:54.518Z",
+    "ETag": "\"5c63ce64f5a32509bbd819f1094f7720\"",
+    "Size": 8930,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/5f698f5c-3843-4c13-96e2-00fc77170348/metadata.json",
+    "LastModified": "2026-07-24T11:57:54.759Z",
+    "ETag": "\"56877b9789530742d17d31f1eb35dfd8\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/5f698f5c-3843-4c13-96e2-00fc77170348/pano.jpg",
+    "LastModified": "2026-07-24T11:58:01.401Z",
+    "ETag": "\"f5554ca8e1863f651c4f5358d3f8c261\"",
+    "Size": 4891475,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/5f698f5c-3843-4c13-96e2-00fc77170348/thumb.jpg",
+    "LastModified": "2026-07-24T11:58:01.657Z",
+    "ETag": "\"9b3f96a7446257ad5605d293601c5df1\"",
+    "Size": 10733,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/60593313-0370-465a-9455-2fca0c2bf3b1/metadata.json",
+    "LastModified": "2026-07-24T11:58:01.941Z",
+    "ETag": "\"0aa2e98208767bd7ff1a391929a52f44\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/60593313-0370-465a-9455-2fca0c2bf3b1/pano.jpg",
+    "LastModified": "2026-07-24T11:58:08.357Z",
+    "ETag": "\"e46b2dcbadccf9ed5674323964dd5c57\"",
+    "Size": 3963385,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/60593313-0370-465a-9455-2fca0c2bf3b1/thumb.jpg",
+    "LastModified": "2026-07-24T11:58:08.603Z",
+    "ETag": "\"8b9a01042587c5824ec062d6ddead906\"",
+    "Size": 10620,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/622d8a01-7f3d-44af-b33b-33183445866e/metadata.json",
+    "LastModified": "2026-07-24T11:58:08.831Z",
+    "ETag": "\"b21b8336c38f2cc0f8966296bc1f946d\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/622d8a01-7f3d-44af-b33b-33183445866e/pano.jpg",
+    "LastModified": "2026-07-24T11:58:13.502Z",
+    "ETag": "\"089ebcca4ec9e92a1d7e5c027e8ad691\"",
+    "Size": 3482113,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/622d8a01-7f3d-44af-b33b-33183445866e/thumb.jpg",
+    "LastModified": "2026-07-24T11:58:13.723Z",
+    "ETag": "\"4c7e0faf05cc0a01c81a43d4104796e7\"",
+    "Size": 8870,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/68e0a8a2-d09b-48ca-9473-a54bee90aa18/metadata.json",
+    "LastModified": "2026-07-24T11:58:13.960Z",
+    "ETag": "\"2fe0e51bfb8a7526fb5d20be82a7d5ef\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/68e0a8a2-d09b-48ca-9473-a54bee90aa18/pano.jpg",
+    "LastModified": "2026-07-24T11:58:18.165Z",
+    "ETag": "\"10c173420fa5f8cd829f77cc66243083\"",
+    "Size": 2598484,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/68e0a8a2-d09b-48ca-9473-a54bee90aa18/thumb.jpg",
+    "LastModified": "2026-07-24T11:58:18.403Z",
+    "ETag": "\"96f497dd589072112a640cdb0efeed08\"",
+    "Size": 8952,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/6cc5b481-20da-4e60-9636-274b7b5bbd4e/metadata.json",
+    "LastModified": "2026-07-24T11:58:18.631Z",
+    "ETag": "\"614c99f1d427cfab73524e3f7df83e0c\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/6cc5b481-20da-4e60-9636-274b7b5bbd4e/pano.jpg",
+    "LastModified": "2026-07-24T11:58:25.731Z",
+    "ETag": "\"1d905cfc60c6d88d431bfbce50d91b4f\"",
+    "Size": 4203476,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/6cc5b481-20da-4e60-9636-274b7b5bbd4e/thumb.jpg",
+    "LastModified": "2026-07-24T11:58:25.986Z",
+    "ETag": "\"79fe8527ceac03660d05f94ec4f581ae\"",
+    "Size": 12289,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/6ff6f587-e9ea-4b14-9da1-df2fcfa0f279/metadata.json",
+    "LastModified": "2026-07-24T11:58:26.196Z",
+    "ETag": "\"effb18b3f925f024de53b34c70423e6c\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/6ff6f587-e9ea-4b14-9da1-df2fcfa0f279/pano.jpg",
+    "LastModified": "2026-07-24T11:58:34.328Z",
+    "ETag": "\"2ed1653cea7ab3149b9ac44766c6f27e\"",
+    "Size": 5081059,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/6ff6f587-e9ea-4b14-9da1-df2fcfa0f279/thumb.jpg",
+    "LastModified": "2026-07-24T11:58:34.575Z",
+    "ETag": "\"6fed0112f64d88d86bb83c3b44b73dcd\"",
+    "Size": 11892,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/81231204-b180-491a-89f9-f014101b2561/metadata.json",
+    "LastModified": "2026-07-24T11:58:34.856Z",
+    "ETag": "\"a2074a99bc87ef03931ef9ff751b555f\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/81231204-b180-491a-89f9-f014101b2561/pano.jpg",
+    "LastModified": "2026-07-24T11:58:41.860Z",
+    "ETag": "\"50f2fdecea5441e2b8a2d2473990b2df\"",
+    "Size": 4441501,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/81231204-b180-491a-89f9-f014101b2561/thumb.jpg",
+    "LastModified": "2026-07-24T11:58:42.097Z",
+    "ETag": "\"833032b47b4b37c12701989f735705b7\"",
+    "Size": 13458,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/850d2878-4b07-49d8-b93f-85042d56cdfd/metadata.json",
+    "LastModified": "2026-07-24T11:58:42.333Z",
+    "ETag": "\"0fc708584f258ae63b1928ad496fee84\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/850d2878-4b07-49d8-b93f-85042d56cdfd/pano.jpg",
+    "LastModified": "2026-07-24T11:58:46.935Z",
+    "ETag": "\"9f5d93e996216f4a49b743432bc54022\"",
+    "Size": 3087224,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/850d2878-4b07-49d8-b93f-85042d56cdfd/thumb.jpg",
+    "LastModified": "2026-07-24T11:58:47.160Z",
+    "ETag": "\"17ee6305577f50a0a96397d41841b4bd\"",
+    "Size": 12930,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/8ec0e569-53ea-46bb-8830-7f5b6bdf9453/metadata.json",
+    "LastModified": "2026-07-24T11:58:47.364Z",
+    "ETag": "\"a02017e32abece3c1d038fc3001be6f5\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/8ec0e569-53ea-46bb-8830-7f5b6bdf9453/pano.jpg",
+    "LastModified": "2026-07-24T11:58:53.313Z",
+    "ETag": "\"7a02e877b86aa39efb5f26a82d010869\"",
+    "Size": 3119840,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/8ec0e569-53ea-46bb-8830-7f5b6bdf9453/thumb.jpg",
+    "LastModified": "2026-07-24T11:58:53.615Z",
+    "ETag": "\"0e240560bbf7418be73090a0da278af3\"",
+    "Size": 9605,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/8f3367bc-54fa-4ef4-891d-a1c0abcc3d40/metadata.json",
+    "LastModified": "2026-07-24T11:58:53.858Z",
+    "ETag": "\"a0d8612c08d81350a744a91b87518fea\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/8f3367bc-54fa-4ef4-891d-a1c0abcc3d40/pano.jpg",
+    "LastModified": "2026-07-24T11:58:59.045Z",
+    "ETag": "\"a922c38750aa09863b10c4a22f010c74\"",
+    "Size": 3048937,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/8f3367bc-54fa-4ef4-891d-a1c0abcc3d40/thumb.jpg",
+    "LastModified": "2026-07-24T11:58:59.296Z",
+    "ETag": "\"97745a0562852d8b2cf2bf86c6d1774c\"",
+    "Size": 9652,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/911cd08d-58ea-4a90-84de-ad4b1642fce9/metadata.json",
+    "LastModified": "2026-07-24T11:58:59.534Z",
+    "ETag": "\"f25b248c947715de924935c4778b0c85\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/911cd08d-58ea-4a90-84de-ad4b1642fce9/pano.jpg",
+    "LastModified": "2026-07-24T11:59:04.726Z",
+    "ETag": "\"915a7c0862fcc59091fd68589e1ed747\"",
+    "Size": 2927968,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/911cd08d-58ea-4a90-84de-ad4b1642fce9/thumb.jpg",
+    "LastModified": "2026-07-24T11:59:05.012Z",
+    "ETag": "\"8bc3e747a1f3d3351b2060198f0d6d03\"",
+    "Size": 8638,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/922925e8-7e70-468b-8fd8-9030999343fc/metadata.json",
+    "LastModified": "2026-07-24T11:59:05.225Z",
+    "ETag": "\"d855422b39f5ba686b641f5a23d9f314\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "e4b165c9-63d3-47ca-8081-a2f6cd7a3172/tiles/922925e8-7e70-468b-8fd8-9030999343fc/pano.jpg",
+    "LastModified": "2026-07-24T11:59:12.548Z",
+    "ETag": "\"6caf0c702e44121ff0a00270c93791d8\"",
+    "Size": 3982496,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/data.json",
+    "LastModified": "2026-07-13T07:12:22.308Z",
+    "ETag": "\"bdd030bf2bf31f23c2736b1b48740019\"",
+    "Size": 21695,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/075304a5-a3de-43d8-ad97-22b663eca365/metadata.json",
+    "LastModified": "2026-07-13T07:12:22.557Z",
+    "ETag": "\"3f08b49c5b7332cdfef187e892fb135f\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/075304a5-a3de-43d8-ad97-22b663eca365/pano.jpg",
+    "LastModified": "2026-07-13T07:12:26.264Z",
+    "ETag": "\"be615e09f04c3347875ab92acdb2583d\"",
+    "Size": 3515237,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/075304a5-a3de-43d8-ad97-22b663eca365/thumb.jpg",
+    "LastModified": "2026-07-13T07:12:26.523Z",
+    "ETag": "\"9d6b82adac54e194bded1c4c7f874b17\"",
+    "Size": 10692,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/10aa5446-a941-4688-b44c-23b5dc87ee4e/metadata.json",
+    "LastModified": "2026-07-13T07:12:26.750Z",
+    "ETag": "\"3b04fa13285d156ec3a71c292f46151e\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/10aa5446-a941-4688-b44c-23b5dc87ee4e/pano.jpg",
+    "LastModified": "2026-07-13T07:12:31.751Z",
+    "ETag": "\"997c5ddd1c5ac04731f938fed730946a\"",
+    "Size": 3210938,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/10aa5446-a941-4688-b44c-23b5dc87ee4e/thumb.jpg",
+    "LastModified": "2026-07-13T07:12:31.977Z",
+    "ETag": "\"a5a5e33d41a47c218047fd944a920e53\"",
+    "Size": 9148,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/13e98ed4-1233-4fac-8837-f1d7d823c3d0/metadata.json",
+    "LastModified": "2026-07-13T07:12:32.188Z",
+    "ETag": "\"9bbe240a1f059bc2e6f26a7d900b78c0\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/13e98ed4-1233-4fac-8837-f1d7d823c3d0/pano.jpg",
+    "LastModified": "2026-07-13T07:12:39.298Z",
+    "ETag": "\"4f6c5e8d69101bf8186bd0b3c1025ce9\"",
+    "Size": 4453015,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/13e98ed4-1233-4fac-8837-f1d7d823c3d0/thumb.jpg",
+    "LastModified": "2026-07-13T07:12:39.545Z",
+    "ETag": "\"7ba5b46447d145511b9792fc54a1b606\"",
+    "Size": 8706,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/19192289-d0c6-4482-9f62-f70fad0259c4/metadata.json",
+    "LastModified": "2026-07-13T07:12:39.755Z",
+    "ETag": "\"cb476762a5613990e85c38b51b5fcfe4\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/19192289-d0c6-4482-9f62-f70fad0259c4/pano.jpg",
+    "LastModified": "2026-07-13T07:12:45.490Z",
+    "ETag": "\"01f6e380b6751cadc18544f81e5fb0a3\"",
+    "Size": 3865202,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/19192289-d0c6-4482-9f62-f70fad0259c4/thumb.jpg",
+    "LastModified": "2026-07-13T07:12:45.740Z",
+    "ETag": "\"a799646df2fb207a88f6a903333148a8\"",
+    "Size": 12559,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/1cdbc7e1-ccc9-405d-b2d2-1c22b8a69be6/metadata.json",
+    "LastModified": "2026-07-13T07:12:45.944Z",
+    "ETag": "\"d9135b1d6263fb92ae7eb7380608cd9c\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/1cdbc7e1-ccc9-405d-b2d2-1c22b8a69be6/pano.jpg",
+    "LastModified": "2026-07-13T07:12:49.106Z",
+    "ETag": "\"84c68b91a901ef3a7dc0ed5f34a59b5c\"",
+    "Size": 3293953,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/1cdbc7e1-ccc9-405d-b2d2-1c22b8a69be6/thumb.jpg",
+    "LastModified": "2026-07-13T07:12:49.331Z",
+    "ETag": "\"ab6752d1b1b0724a2311d1416bde47ca\"",
+    "Size": 11785,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/2529004c-1749-4ea7-b965-1971e6257ca6/metadata.json",
+    "LastModified": "2026-07-13T07:12:49.536Z",
+    "ETag": "\"ea4999bc58c325b5ea63568f33b64945\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/2529004c-1749-4ea7-b965-1971e6257ca6/pano.jpg",
+    "LastModified": "2026-07-13T07:12:54.342Z",
+    "ETag": "\"e0096fa10a78762d86ed7553e71d65a1\"",
+    "Size": 3765057,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/2529004c-1749-4ea7-b965-1971e6257ca6/thumb.jpg",
+    "LastModified": "2026-07-13T07:12:54.577Z",
+    "ETag": "\"3ac8499533cba4bff6057f5c9614ef7f\"",
+    "Size": 10760,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/2a8b5bff-25e5-429e-ac69-fa0e362cbd92/metadata.json",
+    "LastModified": "2026-07-13T07:12:54.835Z",
+    "ETag": "\"1bd9aa38c2a76c7b46668cd1b5f5c1e5\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/2a8b5bff-25e5-429e-ac69-fa0e362cbd92/pano.jpg",
+    "LastModified": "2026-07-13T07:12:58.362Z",
+    "ETag": "\"c06756532042200fef8237faced7aeed\"",
+    "Size": 3713978,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/2a8b5bff-25e5-429e-ac69-fa0e362cbd92/thumb.jpg",
+    "LastModified": "2026-07-13T07:12:58.575Z",
+    "ETag": "\"b4292b2a701929ff9c5576340b507409\"",
+    "Size": 8798,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/2aa926dc-3588-4ba7-8b66-c842d6cbea2e/metadata.json",
+    "LastModified": "2026-07-13T07:12:58.772Z",
+    "ETag": "\"3454eb79f71c91a3c93553ad0238ed88\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/2aa926dc-3588-4ba7-8b66-c842d6cbea2e/pano.jpg",
+    "LastModified": "2026-07-13T07:13:03.986Z",
+    "ETag": "\"166216fc49b59df8b2d0673301881499\"",
+    "Size": 4637577,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/2aa926dc-3588-4ba7-8b66-c842d6cbea2e/thumb.jpg",
+    "LastModified": "2026-07-13T07:13:04.224Z",
+    "ETag": "\"5d31cdff560c573ec9ba7e09eb53af0b\"",
+    "Size": 12527,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/32ebaa81-5e76-41b2-a856-5b4124163330/metadata.json",
+    "LastModified": "2026-07-13T07:13:04.474Z",
+    "ETag": "\"dc2e46efdc5522629158f23673a8a9d5\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/32ebaa81-5e76-41b2-a856-5b4124163330/pano.jpg",
+    "LastModified": "2026-07-13T07:13:09.093Z",
+    "ETag": "\"f4812edc92315471a9d85e93238e3449\"",
+    "Size": 4560621,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/32ebaa81-5e76-41b2-a856-5b4124163330/thumb.jpg",
+    "LastModified": "2026-07-13T07:13:09.342Z",
+    "ETag": "\"5fb5dfac83457bd24b8a5c5b16a75ef7\"",
+    "Size": 11454,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/3f61571d-a360-4a3c-9b71-69501ac28f8e/metadata.json",
+    "LastModified": "2026-07-13T07:13:09.581Z",
+    "ETag": "\"35a15284d37910cad0468e0e81669f96\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/3f61571d-a360-4a3c-9b71-69501ac28f8e/pano.jpg",
+    "LastModified": "2026-07-13T07:13:14.654Z",
+    "ETag": "\"0433391946c8f9828a754ead647e9a46\"",
+    "Size": 4231712,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/3f61571d-a360-4a3c-9b71-69501ac28f8e/thumb.jpg",
+    "LastModified": "2026-07-13T07:13:14.896Z",
+    "ETag": "\"520f6553fb9a2983e42e5410931f1a7e\"",
+    "Size": 13032,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/3f97d3ee-7b79-411e-986a-345076814aa8/metadata.json",
+    "LastModified": "2026-07-13T07:13:15.084Z",
+    "ETag": "\"5971ef87b909d3386d4c666b08078875\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/3f97d3ee-7b79-411e-986a-345076814aa8/pano.jpg",
+    "LastModified": "2026-07-13T07:13:20.853Z",
+    "ETag": "\"457660315fc172b5ffdf14fe8bc36d18\"",
+    "Size": 5051772,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/3f97d3ee-7b79-411e-986a-345076814aa8/thumb.jpg",
+    "LastModified": "2026-07-13T07:13:21.132Z",
+    "ETag": "\"f38ff8601d5442deec86365b9f4b11a7\"",
+    "Size": 16488,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/408e40c9-1350-4974-a536-3a324682a71e/metadata.json",
+    "LastModified": "2026-07-13T07:13:21.340Z",
+    "ETag": "\"b80c03c709ff2eaf25a0c1d82b294e08\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/408e40c9-1350-4974-a536-3a324682a71e/pano.jpg",
+    "LastModified": "2026-07-13T07:13:28.824Z",
+    "ETag": "\"92f5b1730624aad92ce7b12d339f93a0\"",
+    "Size": 3224699,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/408e40c9-1350-4974-a536-3a324682a71e/thumb.jpg",
+    "LastModified": "2026-07-13T07:13:29.058Z",
+    "ETag": "\"64b0d45b7b858d4e7fe1af3cb05dc53d\"",
+    "Size": 9342,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/4412cf23-b790-4372-9d4e-57b30f0705d5/metadata.json",
+    "LastModified": "2026-07-13T07:13:29.269Z",
+    "ETag": "\"48128bf497c851917969ebbb4423976e\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/4412cf23-b790-4372-9d4e-57b30f0705d5/pano.jpg",
+    "LastModified": "2026-07-13T07:13:36.673Z",
+    "ETag": "\"634c99e035e56af3428a77db057e245a\"",
+    "Size": 3659144,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/4412cf23-b790-4372-9d4e-57b30f0705d5/thumb.jpg",
+    "LastModified": "2026-07-13T07:13:36.909Z",
+    "ETag": "\"a5d3ae4f4ac6e2db3bac4aa93bbcd1ee\"",
+    "Size": 12419,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/47316c9a-2da6-40f4-83fb-74f029d217e1/metadata.json",
+    "LastModified": "2026-07-13T07:13:37.158Z",
+    "ETag": "\"6724741c7dfaea6add6124f8b6a5e1ae\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/47316c9a-2da6-40f4-83fb-74f029d217e1/pano.jpg",
+    "LastModified": "2026-07-13T07:13:45.867Z",
+    "ETag": "\"e08e69fbf70f21fd44b2068b3ead65f3\"",
+    "Size": 5154139,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/47316c9a-2da6-40f4-83fb-74f029d217e1/thumb.jpg",
+    "LastModified": "2026-07-13T07:13:46.147Z",
+    "ETag": "\"9822d3c27f5cce98577a59a452f62cec\"",
+    "Size": 17485,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/4f3a4024-ddd4-4731-8797-e634ab2b32b7/metadata.json",
+    "LastModified": "2026-07-13T07:13:46.348Z",
+    "ETag": "\"c74f9a2cfcda1d948d9cfc04a1cf76c8\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/4f3a4024-ddd4-4731-8797-e634ab2b32b7/pano.jpg",
+    "LastModified": "2026-07-13T07:13:53.528Z",
+    "ETag": "\"a1c8f0bc38866fd87412ac6f97e7fa1e\"",
+    "Size": 3373529,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/4f3a4024-ddd4-4731-8797-e634ab2b32b7/thumb.jpg",
+    "LastModified": "2026-07-13T07:13:53.799Z",
+    "ETag": "\"ec7559f18d713c21bc829bc292a5de1c\"",
+    "Size": 12338,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/522ba762-d5c1-46b0-a7b7-633f5de9b0af/metadata.json",
+    "LastModified": "2026-07-13T07:13:54.044Z",
+    "ETag": "\"90abe20fb4b18ce487e63db315976576\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/522ba762-d5c1-46b0-a7b7-633f5de9b0af/pano.jpg",
+    "LastModified": "2026-07-13T07:14:01.555Z",
+    "ETag": "\"fa4eeaef8ddc37750f1da150b3aef186\"",
+    "Size": 3611462,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/522ba762-d5c1-46b0-a7b7-633f5de9b0af/thumb.jpg",
+    "LastModified": "2026-07-13T07:14:01.796Z",
+    "ETag": "\"af105566ea805f8d9f476c657d32f320\"",
+    "Size": 10886,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/52b6da65-4f93-469b-a045-96017c215b35/metadata.json",
+    "LastModified": "2026-07-13T07:14:02.034Z",
+    "ETag": "\"ae1547e42b555badda097c1219ce953e\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/52b6da65-4f93-469b-a045-96017c215b35/pano.jpg",
+    "LastModified": "2026-07-13T07:14:07.155Z",
+    "ETag": "\"accbb6385f252a10984ba7790b91e33b\"",
+    "Size": 3015891,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/52b6da65-4f93-469b-a045-96017c215b35/thumb.jpg",
+    "LastModified": "2026-07-13T07:14:07.409Z",
+    "ETag": "\"cee7beafd4c7376f08348883c1d95d2d\"",
+    "Size": 7959,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/55d0e617-0245-44b7-9c0b-0bfb84c2277d/metadata.json",
+    "LastModified": "2026-07-13T07:14:07.651Z",
+    "ETag": "\"b35f10e8f7ad0af654c73a8d8b32b82a\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/55d0e617-0245-44b7-9c0b-0bfb84c2277d/pano.jpg",
+    "LastModified": "2026-07-13T07:14:13.465Z",
+    "ETag": "\"fdfe35dbda4b854913f75d20d0a2d186\"",
+    "Size": 3411649,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/55d0e617-0245-44b7-9c0b-0bfb84c2277d/thumb.jpg",
+    "LastModified": "2026-07-13T07:14:13.755Z",
+    "ETag": "\"5288f1f0dacbaac333f5ec8d2c662780\"",
+    "Size": 11249,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/57a98e35-f354-41f5-9cbd-d1e1a1f5dc6c/metadata.json",
+    "LastModified": "2026-07-13T07:14:13.973Z",
+    "ETag": "\"d4ddb86c7d0da04032f4bcb48630fca9\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/57a98e35-f354-41f5-9cbd-d1e1a1f5dc6c/pano.jpg",
+    "LastModified": "2026-07-13T07:14:22.540Z",
+    "ETag": "\"25e9f44377889c668e16310e5cfb5dd8\"",
+    "Size": 4508708,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/57a98e35-f354-41f5-9cbd-d1e1a1f5dc6c/thumb.jpg",
+    "LastModified": "2026-07-13T07:14:22.795Z",
+    "ETag": "\"5c63ce64f5a32509bbd819f1094f7720\"",
+    "Size": 8930,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/5f698f5c-3843-4c13-96e2-00fc77170348/metadata.json",
+    "LastModified": "2026-07-13T07:14:23.023Z",
+    "ETag": "\"56877b9789530742d17d31f1eb35dfd8\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/5f698f5c-3843-4c13-96e2-00fc77170348/pano.jpg",
+    "LastModified": "2026-07-13T07:14:33.671Z",
+    "ETag": "\"f5554ca8e1863f651c4f5358d3f8c261\"",
+    "Size": 4891475,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/5f698f5c-3843-4c13-96e2-00fc77170348/thumb.jpg",
+    "LastModified": "2026-07-13T07:14:33.887Z",
+    "ETag": "\"9b3f96a7446257ad5605d293601c5df1\"",
+    "Size": 10733,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/60593313-0370-465a-9455-2fca0c2bf3b1/metadata.json",
+    "LastModified": "2026-07-13T07:14:34.140Z",
+    "ETag": "\"0aa2e98208767bd7ff1a391929a52f44\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/60593313-0370-465a-9455-2fca0c2bf3b1/pano.jpg",
+    "LastModified": "2026-07-13T07:14:39.884Z",
+    "ETag": "\"e46b2dcbadccf9ed5674323964dd5c57\"",
+    "Size": 3963385,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/60593313-0370-465a-9455-2fca0c2bf3b1/thumb.jpg",
+    "LastModified": "2026-07-13T07:14:40.143Z",
+    "ETag": "\"8b9a01042587c5824ec062d6ddead906\"",
+    "Size": 10620,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/622d8a01-7f3d-44af-b33b-33183445866e/metadata.json",
+    "LastModified": "2026-07-13T07:14:40.354Z",
+    "ETag": "\"b21b8336c38f2cc0f8966296bc1f946d\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/622d8a01-7f3d-44af-b33b-33183445866e/pano.jpg",
+    "LastModified": "2026-07-13T07:14:44.862Z",
+    "ETag": "\"089ebcca4ec9e92a1d7e5c027e8ad691\"",
+    "Size": 3482113,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/622d8a01-7f3d-44af-b33b-33183445866e/thumb.jpg",
+    "LastModified": "2026-07-13T07:14:45.083Z",
+    "ETag": "\"4c7e0faf05cc0a01c81a43d4104796e7\"",
+    "Size": 8870,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/68e0a8a2-d09b-48ca-9473-a54bee90aa18/metadata.json",
+    "LastModified": "2026-07-13T07:14:45.352Z",
+    "ETag": "\"2fe0e51bfb8a7526fb5d20be82a7d5ef\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/68e0a8a2-d09b-48ca-9473-a54bee90aa18/pano.jpg",
+    "LastModified": "2026-07-13T07:14:50.104Z",
+    "ETag": "\"10c173420fa5f8cd829f77cc66243083\"",
+    "Size": 2598484,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/68e0a8a2-d09b-48ca-9473-a54bee90aa18/thumb.jpg",
+    "LastModified": "2026-07-13T07:14:50.331Z",
+    "ETag": "\"96f497dd589072112a640cdb0efeed08\"",
+    "Size": 8952,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/6cc5b481-20da-4e60-9636-274b7b5bbd4e/metadata.json",
+    "LastModified": "2026-07-13T07:14:50.561Z",
+    "ETag": "\"614c99f1d427cfab73524e3f7df83e0c\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/6cc5b481-20da-4e60-9636-274b7b5bbd4e/pano.jpg",
+    "LastModified": "2026-07-13T07:14:57.237Z",
+    "ETag": "\"1d905cfc60c6d88d431bfbce50d91b4f\"",
+    "Size": 4203476,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/6cc5b481-20da-4e60-9636-274b7b5bbd4e/thumb.jpg",
+    "LastModified": "2026-07-13T07:14:57.471Z",
+    "ETag": "\"79fe8527ceac03660d05f94ec4f581ae\"",
+    "Size": 12289,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/6ff6f587-e9ea-4b14-9da1-df2fcfa0f279/metadata.json",
+    "LastModified": "2026-07-13T07:14:57.688Z",
+    "ETag": "\"effb18b3f925f024de53b34c70423e6c\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/6ff6f587-e9ea-4b14-9da1-df2fcfa0f279/pano.jpg",
+    "LastModified": "2026-07-13T07:15:04.597Z",
+    "ETag": "\"2ed1653cea7ab3149b9ac44766c6f27e\"",
+    "Size": 5081059,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/6ff6f587-e9ea-4b14-9da1-df2fcfa0f279/thumb.jpg",
+    "LastModified": "2026-07-13T07:15:04.878Z",
+    "ETag": "\"6fed0112f64d88d86bb83c3b44b73dcd\"",
+    "Size": 11892,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/81231204-b180-491a-89f9-f014101b2561/metadata.json",
+    "LastModified": "2026-07-13T07:15:05.102Z",
+    "ETag": "\"a2074a99bc87ef03931ef9ff751b555f\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/81231204-b180-491a-89f9-f014101b2561/pano.jpg",
+    "LastModified": "2026-07-13T07:15:12.311Z",
+    "ETag": "\"50f2fdecea5441e2b8a2d2473990b2df\"",
+    "Size": 4441501,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/81231204-b180-491a-89f9-f014101b2561/thumb.jpg",
+    "LastModified": "2026-07-13T07:15:12.534Z",
+    "ETag": "\"833032b47b4b37c12701989f735705b7\"",
+    "Size": 13458,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/850d2878-4b07-49d8-b93f-85042d56cdfd/metadata.json",
+    "LastModified": "2026-07-13T07:15:12.747Z",
+    "ETag": "\"0fc708584f258ae63b1928ad496fee84\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/850d2878-4b07-49d8-b93f-85042d56cdfd/pano.jpg",
+    "LastModified": "2026-07-13T07:15:16.300Z",
+    "ETag": "\"9f5d93e996216f4a49b743432bc54022\"",
+    "Size": 3087224,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/850d2878-4b07-49d8-b93f-85042d56cdfd/thumb.jpg",
+    "LastModified": "2026-07-13T07:15:16.554Z",
+    "ETag": "\"17ee6305577f50a0a96397d41841b4bd\"",
+    "Size": 12930,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/8ec0e569-53ea-46bb-8830-7f5b6bdf9453/metadata.json",
+    "LastModified": "2026-07-13T07:15:16.804Z",
+    "ETag": "\"a02017e32abece3c1d038fc3001be6f5\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/8ec0e569-53ea-46bb-8830-7f5b6bdf9453/pano.jpg",
+    "LastModified": "2026-07-13T07:15:20.686Z",
+    "ETag": "\"7a02e877b86aa39efb5f26a82d010869\"",
+    "Size": 3119840,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/8ec0e569-53ea-46bb-8830-7f5b6bdf9453/thumb.jpg",
+    "LastModified": "2026-07-13T07:15:20.908Z",
+    "ETag": "\"0e240560bbf7418be73090a0da278af3\"",
+    "Size": 9605,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/8f3367bc-54fa-4ef4-891d-a1c0abcc3d40/metadata.json",
+    "LastModified": "2026-07-13T07:15:21.117Z",
+    "ETag": "\"a0d8612c08d81350a744a91b87518fea\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/8f3367bc-54fa-4ef4-891d-a1c0abcc3d40/pano.jpg",
+    "LastModified": "2026-07-13T07:15:26.417Z",
+    "ETag": "\"a922c38750aa09863b10c4a22f010c74\"",
+    "Size": 3048937,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/8f3367bc-54fa-4ef4-891d-a1c0abcc3d40/thumb.jpg",
+    "LastModified": "2026-07-13T07:15:26.658Z",
+    "ETag": "\"97745a0562852d8b2cf2bf86c6d1774c\"",
+    "Size": 9652,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/911cd08d-58ea-4a90-84de-ad4b1642fce9/metadata.json",
+    "LastModified": "2026-07-13T07:15:26.889Z",
+    "ETag": "\"f25b248c947715de924935c4778b0c85\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/911cd08d-58ea-4a90-84de-ad4b1642fce9/pano.jpg",
+    "LastModified": "2026-07-13T07:15:33.034Z",
+    "ETag": "\"915a7c0862fcc59091fd68589e1ed747\"",
+    "Size": 2927968,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/911cd08d-58ea-4a90-84de-ad4b1642fce9/thumb.jpg",
+    "LastModified": "2026-07-13T07:15:33.253Z",
+    "ETag": "\"8bc3e747a1f3d3351b2060198f0d6d03\"",
+    "Size": 8638,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/922925e8-7e70-468b-8fd8-9030999343fc/metadata.json",
+    "LastModified": "2026-07-13T07:15:33.455Z",
+    "ETag": "\"d855422b39f5ba686b641f5a23d9f314\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/922925e8-7e70-468b-8fd8-9030999343fc/pano.jpg",
+    "LastModified": "2026-07-13T07:15:38.640Z",
+    "ETag": "\"6caf0c702e44121ff0a00270c93791d8\"",
+    "Size": 3982496,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/922925e8-7e70-468b-8fd8-9030999343fc/thumb.jpg",
+    "LastModified": "2026-07-13T07:15:38.845Z",
+    "ETag": "\"a079333153f107d55c20b5a1f86b18fe\"",
+    "Size": 12402,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/9456c631-c15a-4d20-bdbb-1dbb1d735737/metadata.json",
+    "LastModified": "2026-07-13T07:15:39.051Z",
+    "ETag": "\"2ebb44295fffcda70c9c1819b895d066\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/9456c631-c15a-4d20-bdbb-1dbb1d735737/pano.jpg",
+    "LastModified": "2026-07-13T07:15:43.057Z",
+    "ETag": "\"5a7dc1d57299144dc8f0c1ca79179e10\"",
+    "Size": 2913409,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/9456c631-c15a-4d20-bdbb-1dbb1d735737/thumb.jpg",
+    "LastModified": "2026-07-13T07:15:43.287Z",
+    "ETag": "\"e8c96383679aa5131229a9af7ee998b7\"",
+    "Size": 8581,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/94b1304b-70f6-47e0-a2b7-a03c040b176a/metadata.json",
+    "LastModified": "2026-07-13T07:15:43.498Z",
+    "ETag": "\"25937e62e65fe1a835bfdb499d7dbf22\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/94b1304b-70f6-47e0-a2b7-a03c040b176a/pano.jpg",
+    "LastModified": "2026-07-13T07:15:47.941Z",
+    "ETag": "\"9acbe8172b33f43086703eee078ac382\"",
+    "Size": 3458896,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/94b1304b-70f6-47e0-a2b7-a03c040b176a/thumb.jpg",
+    "LastModified": "2026-07-13T07:15:48.189Z",
+    "ETag": "\"538abec79389a39d323d1651072ebf99\"",
+    "Size": 8631,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/9d53a773-b760-4e37-abf8-cd69497d158a/metadata.json",
+    "LastModified": "2026-07-13T07:15:48.400Z",
+    "ETag": "\"63988278e5c8b76e25b6bbfd61ac07a4\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/9d53a773-b760-4e37-abf8-cd69497d158a/pano.jpg",
+    "LastModified": "2026-07-13T07:15:57.143Z",
+    "ETag": "\"1ca8988c3562f635e5aec35e5382c317\"",
+    "Size": 6063608,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/9d53a773-b760-4e37-abf8-cd69497d158a/thumb.jpg",
+    "LastModified": "2026-07-13T07:15:57.408Z",
+    "ETag": "\"0b4e1c0a809bfa073f8a5571b121a24b\"",
+    "Size": 19241,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/a203ceda-b495-4481-9140-7a0a3840fb8a/metadata.json",
+    "LastModified": "2026-07-13T07:15:57.741Z",
+    "ETag": "\"19611069472a20605ca4cf385f3b6f2a\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/a203ceda-b495-4481-9140-7a0a3840fb8a/pano.jpg",
+    "LastModified": "2026-07-13T07:16:03.950Z",
+    "ETag": "\"58d9944679bb1d6930c4b2c42d402083\"",
+    "Size": 4717399,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/a203ceda-b495-4481-9140-7a0a3840fb8a/thumb.jpg",
+    "LastModified": "2026-07-13T07:16:04.170Z",
+    "ETag": "\"9bb2431a74943ae535fab6ad49f65fee\"",
+    "Size": 10452,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/a5ec0758-580f-40c3-a55c-217df97dab54/metadata.json",
+    "LastModified": "2026-07-13T07:16:04.373Z",
+    "ETag": "\"8f8bb465a412ecad05b1be00037c8859\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/a5ec0758-580f-40c3-a55c-217df97dab54/pano.jpg",
+    "LastModified": "2026-07-13T07:16:09.438Z",
+    "ETag": "\"bc09bb712cb20d3ac57325da7932ba84\"",
+    "Size": 3641784,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/a5ec0758-580f-40c3-a55c-217df97dab54/thumb.jpg",
+    "LastModified": "2026-07-13T07:16:09.650Z",
+    "ETag": "\"f74f8684b2134728334cd63f5bf92ea8\"",
+    "Size": 8574,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/ab45027f-01ae-4c8d-b59e-557e248d9ece/metadata.json",
+    "LastModified": "2026-07-13T07:16:09.871Z",
+    "ETag": "\"bdf40ca64a611fcf8b2da7dc41b389fe\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/ab45027f-01ae-4c8d-b59e-557e248d9ece/pano.jpg",
+    "LastModified": "2026-07-13T07:16:17.026Z",
+    "ETag": "\"af60d32f7311e6744d6c382d9df3e3ca\"",
+    "Size": 4296285,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/ab45027f-01ae-4c8d-b59e-557e248d9ece/thumb.jpg",
+    "LastModified": "2026-07-13T07:16:17.250Z",
+    "ETag": "\"090c5d03f09933a15de2eb17b1b79ff7\"",
+    "Size": 14679,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/afb24e42-4239-4df8-9ebf-d69cc9201e45/metadata.json",
+    "LastModified": "2026-07-13T07:16:17.691Z",
+    "ETag": "\"e751d007839753da87062cd0835cf53f\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/afb24e42-4239-4df8-9ebf-d69cc9201e45/pano.jpg",
+    "LastModified": "2026-07-13T07:16:24.773Z",
+    "ETag": "\"84f507448f6497d510f85fe3c64afa7c\"",
+    "Size": 4698556,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/afb24e42-4239-4df8-9ebf-d69cc9201e45/thumb.jpg",
+    "LastModified": "2026-07-13T07:16:24.993Z",
+    "ETag": "\"2f96e1684a6c7ae6d1d05bf82dc563e9\"",
+    "Size": 10941,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/b48ba436-7d17-4771-804d-90b42cf2ab5f/metadata.json",
+    "LastModified": "2026-07-13T07:16:25.544Z",
+    "ETag": "\"d82d1c6d0ef959ec69a1eeaa4f54513e\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/b48ba436-7d17-4771-804d-90b42cf2ab5f/pano.jpg",
+    "LastModified": "2026-07-13T07:16:31.015Z",
+    "ETag": "\"c5311e2eac48f0527a2b4962ae8e7fb9\"",
+    "Size": 4127123,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/b48ba436-7d17-4771-804d-90b42cf2ab5f/thumb.jpg",
+    "LastModified": "2026-07-13T07:16:31.267Z",
+    "ETag": "\"98e653685e705993742afde1ae600e44\"",
+    "Size": 12360,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/b587d392-6927-4613-8654-1cd788dca148/metadata.json",
+    "LastModified": "2026-07-13T07:16:31.500Z",
+    "ETag": "\"7c8132de61700269d9fa084d81168248\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/b587d392-6927-4613-8654-1cd788dca148/pano.jpg",
+    "LastModified": "2026-07-13T07:16:36.165Z",
+    "ETag": "\"41f3da9f3b1d92eb5c0ac57aaac4dae4\"",
+    "Size": 2980852,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/b587d392-6927-4613-8654-1cd788dca148/thumb.jpg",
+    "LastModified": "2026-07-13T07:16:36.402Z",
+    "ETag": "\"cb21f283f80a3db61b0d0635339431b4\"",
+    "Size": 8074,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/bcd21378-1164-473a-b4ee-81d3dd78bf43/metadata.json",
+    "LastModified": "2026-07-13T07:16:36.615Z",
+    "ETag": "\"f676d87412895a472792db565bcb5c91\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/bcd21378-1164-473a-b4ee-81d3dd78bf43/pano.jpg",
+    "LastModified": "2026-07-13T07:16:42.267Z",
+    "ETag": "\"9ff2340c50caf9432a4e07c81074c078\"",
+    "Size": 4108888,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/bcd21378-1164-473a-b4ee-81d3dd78bf43/thumb.jpg",
+    "LastModified": "2026-07-13T07:16:42.516Z",
+    "ETag": "\"761bf741b30a58c7af7bcdcae4391a35\"",
+    "Size": 11179,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/be6718b6-b99f-438e-9252-9ca5b61135e0/metadata.json",
+    "LastModified": "2026-07-13T07:16:42.784Z",
+    "ETag": "\"086f9fe28da986afe262c2432aa390c9\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/be6718b6-b99f-438e-9252-9ca5b61135e0/pano.jpg",
+    "LastModified": "2026-07-13T07:16:49.016Z",
+    "ETag": "\"f3976d6600ab4683f7815101abfff755\"",
+    "Size": 4239293,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/be6718b6-b99f-438e-9252-9ca5b61135e0/thumb.jpg",
+    "LastModified": "2026-07-13T07:16:49.273Z",
+    "ETag": "\"dd420552fff691eb7e38bfd999c2b864\"",
+    "Size": 10235,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/c8632901-31a1-4ae7-abd3-842c481f3978/metadata.json",
+    "LastModified": "2026-07-13T07:16:49.525Z",
+    "ETag": "\"e95ef18ae149ecb692ba741b969b0030\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/c8632901-31a1-4ae7-abd3-842c481f3978/pano.jpg",
+    "LastModified": "2026-07-13T07:16:57.553Z",
+    "ETag": "\"58d22638e334b7733acac29f97483e08\"",
+    "Size": 4349939,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/c8632901-31a1-4ae7-abd3-842c481f3978/thumb.jpg",
+    "LastModified": "2026-07-13T07:16:57.780Z",
+    "ETag": "\"1f98c34fdcec823b9d455d225f3f9690\"",
+    "Size": 14014,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/d4eb9d93-7957-4d06-bd10-3a79ee85d161/metadata.json",
+    "LastModified": "2026-07-13T07:16:58.004Z",
+    "ETag": "\"baaea941e7ee23b058885499f70a1b07\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/d4eb9d93-7957-4d06-bd10-3a79ee85d161/pano.jpg",
+    "LastModified": "2026-07-13T07:17:02.647Z",
+    "ETag": "\"9dcf1a76993875ba526b56f80d3802e9\"",
+    "Size": 3245856,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/d4eb9d93-7957-4d06-bd10-3a79ee85d161/thumb.jpg",
+    "LastModified": "2026-07-13T07:17:02.870Z",
+    "ETag": "\"80248a72a3b874b03d0ea081ccd19504\"",
+    "Size": 8203,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/d50907aa-c5e5-4cad-b2fb-f863ccb26944/metadata.json",
+    "LastModified": "2026-07-13T07:17:03.091Z",
+    "ETag": "\"b1b8dc56de7d8943974524bca719f284\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/d50907aa-c5e5-4cad-b2fb-f863ccb26944/pano.jpg",
+    "LastModified": "2026-07-13T07:17:10.289Z",
+    "ETag": "\"c56aff735e8e57c102eba53b7ac38169\"",
+    "Size": 4395720,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/d50907aa-c5e5-4cad-b2fb-f863ccb26944/thumb.jpg",
+    "LastModified": "2026-07-13T07:17:10.541Z",
+    "ETag": "\"c344cab37dfdf4665c5eeee06d0f09ce\"",
+    "Size": 13933,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/dc6f7e01-a569-4a65-ae72-4cda4f820888/metadata.json",
+    "LastModified": "2026-07-13T07:17:10.761Z",
+    "ETag": "\"3dd258c0e14489afcae0aaeec4efeecb\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/dc6f7e01-a569-4a65-ae72-4cda4f820888/pano.jpg",
+    "LastModified": "2026-07-13T07:17:17.281Z",
+    "ETag": "\"97314b8ffd3b13208fe71e16c5c0bb4a\"",
+    "Size": 4683080,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/dc6f7e01-a569-4a65-ae72-4cda4f820888/thumb.jpg",
+    "LastModified": "2026-07-13T07:17:17.501Z",
+    "ETag": "\"370ccb014e3da9b6d20fef5b137b2c5d\"",
+    "Size": 10341,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/dd8625b9-2bbc-4a5c-b531-23395fd5a3e9/metadata.json",
+    "LastModified": "2026-07-13T07:17:17.711Z",
+    "ETag": "\"c28821e6af6ed3313e14d7fb36ad5a16\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/dd8625b9-2bbc-4a5c-b531-23395fd5a3e9/pano.jpg",
+    "LastModified": "2026-07-13T07:17:24.152Z",
+    "ETag": "\"5a6e24a8a816dd74db7abd5cee75bc09\"",
+    "Size": 3714848,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/dd8625b9-2bbc-4a5c-b531-23395fd5a3e9/thumb.jpg",
+    "LastModified": "2026-07-13T07:17:24.424Z",
+    "ETag": "\"8262403dba22ac1e2c0a8f3209b6e4ee\"",
+    "Size": 10457,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/e4cc6a40-f3d7-43fc-8416-0cc98e82b91d/metadata.json",
+    "LastModified": "2026-07-13T07:17:24.626Z",
+    "ETag": "\"3d57d41406c58c96cd8e588cac36fd51\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/e4cc6a40-f3d7-43fc-8416-0cc98e82b91d/pano.jpg",
+    "LastModified": "2026-07-13T07:17:31.917Z",
+    "ETag": "\"460f809caf8fc0e8f205128b04835c64\"",
+    "Size": 4086972,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/e4cc6a40-f3d7-43fc-8416-0cc98e82b91d/thumb.jpg",
+    "LastModified": "2026-07-13T07:17:32.118Z",
+    "ETag": "\"f8b602ab13c1cd64b6b315198dd2d59d\"",
+    "Size": 9305,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/e5f0bc25-6cf0-4b2b-91bb-225db7e7709d/metadata.json",
+    "LastModified": "2026-07-13T07:17:32.450Z",
+    "ETag": "\"08b294b841e3b47af0d322f3a3fd8a08\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/e5f0bc25-6cf0-4b2b-91bb-225db7e7709d/pano.jpg",
+    "LastModified": "2026-07-13T07:17:41.701Z",
+    "ETag": "\"099258b5418cafa1f4c2e971c205e369\"",
+    "Size": 4241511,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/e5f0bc25-6cf0-4b2b-91bb-225db7e7709d/thumb.jpg",
+    "LastModified": "2026-07-13T07:17:41.997Z",
+    "ETag": "\"e4348b02da59b400c10dca2b39d80b9b\"",
+    "Size": 11907,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/e86496dd-e518-4340-8ced-732ec42910d8/metadata.json",
+    "LastModified": "2026-07-13T07:17:42.393Z",
+    "ETag": "\"92f260eeb275388b318e879433885ac5\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/e86496dd-e518-4340-8ced-732ec42910d8/pano.jpg",
+    "LastModified": "2026-07-13T07:17:51.370Z",
+    "ETag": "\"60e137a9e92daf65705a426b7fde3c70\"",
+    "Size": 4706289,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/e86496dd-e518-4340-8ced-732ec42910d8/thumb.jpg",
+    "LastModified": "2026-07-13T07:17:51.678Z",
+    "ETag": "\"28a918b070a73fa8ffafbda5c22b8aab\"",
+    "Size": 13737,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/f461a42c-666f-4d57-ae99-72e56b21b6ad/metadata.json",
+    "LastModified": "2026-07-13T07:17:51.866Z",
+    "ETag": "\"0b996e238a4652e3e564e781db88b689\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/f461a42c-666f-4d57-ae99-72e56b21b6ad/pano.jpg",
+    "LastModified": "2026-07-13T07:18:00.629Z",
+    "ETag": "\"76e41b29a077593adee0a50dea68cff8\"",
+    "Size": 3423200,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/f461a42c-666f-4d57-ae99-72e56b21b6ad/thumb.jpg",
+    "LastModified": "2026-07-13T07:18:00.876Z",
+    "ETag": "\"4440c0335cf9b42017b8eb8cfc4249a8\"",
+    "Size": 10678,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/f726c474-f344-4116-ace4-2f9bf0f8524e/metadata.json",
+    "LastModified": "2026-07-13T07:18:01.110Z",
+    "ETag": "\"ab6ffb2a768292f9489e92f4cfa3d833\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/f726c474-f344-4116-ace4-2f9bf0f8524e/pano.jpg",
+    "LastModified": "2026-07-13T07:18:09.601Z",
+    "ETag": "\"7941397dcf20a01005113038e2b62c0b\"",
+    "Size": 3554597,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/f726c474-f344-4116-ace4-2f9bf0f8524e/thumb.jpg",
+    "LastModified": "2026-07-13T07:18:09.873Z",
+    "ETag": "\"e463782322404cce44c73693b99999cc\"",
+    "Size": 8940,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/f7479200-7ecb-4cfe-a66e-f8d9aabee6c4/metadata.json",
+    "LastModified": "2026-07-13T07:18:10.087Z",
+    "ETag": "\"e8f8203a6bddb63263182c88b1729179\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/f7479200-7ecb-4cfe-a66e-f8d9aabee6c4/pano.jpg",
+    "LastModified": "2026-07-13T07:18:17.847Z",
+    "ETag": "\"3761fcddd7724e529093390ef87dd4f6\"",
+    "Size": 3174701,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/f7479200-7ecb-4cfe-a66e-f8d9aabee6c4/thumb.jpg",
+    "LastModified": "2026-07-13T07:18:18.095Z",
+    "ETag": "\"1f34ff55188d4d17bf319528305467ab\"",
+    "Size": 11224,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/fd417243-7d63-4ffb-8f4b-2fae2d5e6efb/metadata.json",
+    "LastModified": "2026-07-13T07:18:18.325Z",
+    "ETag": "\"91a804a5b3de4edf1ca7c1e4799221a3\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/fd417243-7d63-4ffb-8f4b-2fae2d5e6efb/pano.jpg",
+    "LastModified": "2026-07-13T07:18:31.330Z",
+    "ETag": "\"03dd354adbc588dbcd4d180bb376b5e0\"",
+    "Size": 5914978,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/fd417243-7d63-4ffb-8f4b-2fae2d5e6efb/thumb.jpg",
+    "LastModified": "2026-07-13T07:18:31.572Z",
+    "ETag": "\"6cb1475de6b9f07ab4c250d8cf43f191\"",
+    "Size": 17836,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/ff3560ac-5759-45db-9a41-2a728eee96dc/metadata.json",
+    "LastModified": "2026-07-13T07:18:31.769Z",
+    "ETag": "\"ef63df6191bea4b188082a3cb834c7a7\"",
+    "Size": 102,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/ff3560ac-5759-45db-9a41-2a728eee96dc/pano.jpg",
+    "LastModified": "2026-07-13T07:18:39.798Z",
+    "ETag": "\"209c3304129c9d7fe2795048a7abf925\"",
+    "Size": 3887743,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "elzaytoon_house/tiles/ff3560ac-5759-45db-9a41-2a728eee96dc/thumb.jpg",
+    "LastModified": "2026-07-13T07:18:40.025Z",
+    "ETag": "\"17e914605af283f9a9576f4d1cd9b76b\"",
+    "Size": 12322,
+    "StorageClass": "STANDARD"
+  }
+]

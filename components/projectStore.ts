@@ -7,7 +7,6 @@ interface ProjectState {
   currentSceneId: string | null;
   isEditMode: boolean;
 
-  // الإجراءات (Actions)
   setProjectData: (data: ProjectData) => void;
   setCurrentSceneId: (sceneId: string) => void;
   updateSceneName: (sceneId: string, newName: string) => void;
@@ -32,6 +31,7 @@ interface ProjectState {
     updates: Partial<Hotspot>,
   ) => void;
   deleteScene: (sceneId: string) => void;
+  deleteMultipleScenes: (sceneIds: string[]) => void; // إضافة دالة الحذف المتعدد
 }
 
 export const useProjectStore = create<ProjectState>((set) => ({
@@ -40,10 +40,8 @@ export const useProjectStore = create<ProjectState>((set) => ({
   isEditMode: process.env.NODE_ENV === "development",
 
   setProjectData: (data) => set({ projectData: data }),
-
   setCurrentSceneId: (sceneId) => set({ currentSceneId: sceneId }),
 
-  // استخدام Immer يسمح بتعديل عميق وسريع جداً دون الحاجة لنسخ المصفوفات بالكامل
   updateSceneName: (sceneId, newName) =>
     set(
       produce((draft: ProjectState) => {
@@ -123,16 +121,27 @@ export const useProjectStore = create<ProjectState>((set) => ({
     set(
       produce((draft: ProjectState) => {
         if (!draft.projectData) return;
-
-        // 1. حذف المشهد نفسه
         draft.projectData.scenes = draft.projectData.scenes.filter(
           (s) => s.sceneId !== sceneId,
         );
-
-        // 2. حذف كل النقاط الساخنة التي كانت تؤدي إلى هذا المشهد المحذوف
         draft.projectData.scenes.forEach((scene) => {
           scene.hotspots = scene.hotspots.filter(
             (h) => h.targetSceneId !== sceneId,
+          );
+        });
+      }),
+    ),
+
+  deleteMultipleScenes: (sceneIds) =>
+    set(
+      produce((draft: ProjectState) => {
+        if (!draft.projectData) return;
+        draft.projectData.scenes = draft.projectData.scenes.filter(
+          (s) => !sceneIds.includes(s.sceneId),
+        );
+        draft.projectData.scenes.forEach((scene) => {
+          scene.hotspots = scene.hotspots.filter(
+            (h) => !sceneIds.includes(h.targetSceneId),
           );
         });
       }),

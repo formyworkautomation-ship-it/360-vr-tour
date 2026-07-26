@@ -20,6 +20,7 @@ export interface UseMarzipanoProps {
   >;
   setIsLanding: React.Dispatch<React.SetStateAction<boolean>>;
   hasLandedRef: React.MutableRefObject<boolean>;
+  cloudBaseUrl?: string;
 }
 
 export function useMarzipano({
@@ -31,8 +32,9 @@ export function useMarzipano({
   setEditingHotspot,
   setIsLanding,
   hasLandedRef,
+  cloudBaseUrl,
 }: UseMarzipanoProps) {
-  const viewerInstanceRef = useRef<Marzipano.Viewer | null>(null);
+  const viewerInstanceRef = useRef<any>(null);
   const scenesRef = useRef<
     Record<string, { scene: Marzipano.Scene; data: Scene }>
   >({});
@@ -40,308 +42,191 @@ export function useMarzipano({
     Record<string, Record<string, HTMLElement>>
   >({});
 
+  // التعديل الهندسي: قفل حماية لمنع تداخل الانتقالات عند النقر السريع
+  const isTransitioningRef = useRef(false);
+
   useEffect(() => {
     const viewerElement = viewerRef.current;
     if (!viewerElement || !projectData) return;
 
+    let isMounted = true;
     const viewer = new Marzipano.Viewer(viewerElement);
-    viewerInstanceRef.current = viewer; // حفظ النسخة لاستخدامها عند الإفلات
+    viewerInstanceRef.current = viewer;
     const scenes: Record<string, { scene: Marzipano.Scene; data: Scene }> = {};
-    hotspotElementsRef.current = {};
 
-    projectData.scenes.forEach((sceneData: Scene) => {
-      // --- بناء رابط الصورة ديناميكياً (محلي أو من السحابة) ---
-      const imageUrl = `/images/${sceneData.sceneId}.jpg`;
-      console.log("رابط الصورة الذي يحاول الموقع تحميله:", imageUrl);
-      const source = Marzipano.ImageUrlSource.fromString(imageUrl);
-      const geometry = new Marzipano.EquirectGeometry([{ width: 8192 }]);
-
-      const view = new Marzipano.RectilinearView({
-        yaw: sceneData.initialYaw ?? 0,
-        pitch: sceneData.initialPitch ?? 0,
-        fov: Math.PI / 2, // زاوية 90 درجة بدلاً من 45 المسببة للزوم الشديد
-      });
-
-      const scene = viewer.createScene({
-        source: source,
-        geometry: geometry,
-        view: view,
-      });
-
-      scenes[sceneData.sceneId] = { scene, data: sceneData };
+    // التعديل الهندسي: تنظيف كارت الشاشة (VRAM) من أي مشاهد تم حذفها سابقاً
+    Object.keys(scenesRef.current).forEach((oldId) => {
+      const stillExists = projectData.scenes.some((s) => s.sceneId === oldId);
+      if (!stillExists && scenesRef.current[oldId]?.scene) {
+        try {
+          scenesRef.current[oldId].scene.destroy();
+        } catch (e) {}
+      }
     });
 
-    scenesRef.current = scenes; // تعريض المشاهد للخارج ليتمكن شريط الصور من استخدامها
+    hotspotElementsRef.current = {};
 
-    projectData.scenes.forEach((sceneData: Scene) => {
-      const currentSceneObj = scenes[sceneData.sceneId].scene;
-      if (!hotspotElementsRef.current[sceneData.sceneId])
-        hotspotElementsRef.current[sceneData.sceneId] = {};
+    async function initViewer() {
+      if (!projectData) return;
 
-      // --- إضافة شعار الأرضية لإخفاء حامل الكاميرا (Nadir Logo) ---
-      const nadirElement = document.createElement("div");
-      nadirElement.className = "nadir-logo";
-      nadirElement.innerHTML = `<img src="/logo.png" alt="Company Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 30px rgba(0,0,0,0.8);" onerror="this.style.display='none'" />`;
+      const metadataMap: Record<string, { width: number; format: string }> = {};
 
-      currentSceneObj
-        .hotspotContainer()
-        .createHotspot(
-          nadirElement,
-          { yaw: 0, pitch: Math.PI / 2 },
-          { perspective: { radius: 1000 } },
-        );
+      await Promise.all(
+        projectData.scenes.map(async (sceneData) => {
+          try {
+            const baseUrl = cloudBaseUrl
+              ? `${cloudBaseUrl}/tiles/${sceneData.sceneId}`
+              : `/tiles/${sceneData.sceneId}`;
+            const metaRes = await fetch(`${baseUrl}/metadata.json`);
+            if (metaRes.ok) {
+              const metaJson = await metaRes.json();
+              if (metaJson) {
+                metadataMap[sceneData.sceneId] = {
+                  width: metaJson.width || 3840,
+                  format: metaJson.format || "jpeg",
+                };
+                return;
+              }
+            }
+          } catch (e) {}
+          metadataMap[sceneData.sceneId] = { width: 3840, format: "jpeg" };
+        }),
+      );
 
-      sceneData.hotspots.forEach((hotspot: Hotspot) => {
-        let currentYaw = hotspot.yaw;
-        let currentPitch = hotspot.pitch;
-        // الحاوية الأساسية (لإحداثيات Marzipano)
-        const hotspotWrapper = document.createElement("div");
+      if (!isMounted) return;
 
-        const distance = hotspot.distance || 3.0;
-        const type = hotspot.type || "ground-radar";
-        const opacity = hotspot.opacity !== undefined ? hotspot.opacity : 1;
-        const rotation = hotspot.rotation || 0;
-        const width = hotspot.width || 100;
-        const height = hotspot.height || 100;
-        const borderRadius =
-          hotspot.borderRadius !== undefined ? hotspot.borderRadius : 8;
-        const label = hotspot.label || "";
+      for (const sceneData of projectData.scenes) {
+        if (!isMounted) return;
 
-        hotspotWrapper.style.zIndex = Math.round(1000 - distance).toString();
-        // العنصر المرئي (للتصميم والحركة)
-        const hotspotVisual = document.createElement("div");
-        hotspotVisual.className = "hotspot-visual";
-        hotspotVisual.style.cursor = isEditMode ? "grab" : "pointer";
-        hotspotVisual.title = label; // ضمان ظهور اسم الغرفة (Native Tooltip) كحل احتياطي قوي
+        const baseUrl = cloudBaseUrl
+          ? `${cloudBaseUrl}/tiles/${sceneData.sceneId}`
+          : `/tiles/${sceneData.sceneId}`;
 
-        // --- تطبيق الحجم المبدئي بناءً على زاوية الميل الأولية ---
-        const initialScale = calculateScale(currentPitch);
-        hotspotVisual.style.setProperty(
-          "--depth-scale",
-          initialScale.toString(),
-        );
+        const meta = metadataMap[sceneData.sceneId] || {
+          width: 3840,
+          format: "jpeg",
+        };
+        const ext = meta.format.toLowerCase() === "webp" ? "webp" : "jpg";
+        const imageUrl = `${baseUrl}/pano.${ext}`;
 
-        // 1. حاوية النص التوضيحي
-        const tooltip = document.createElement("div");
-        tooltip.className = "hs-tooltip";
-        if (type === "3d-blur") {
-          tooltip.style.display = "none";
-        } else {
-          tooltip.style.display = label ? "block" : "none";
-          tooltip.innerHTML = `
-            <span class="hs-tooltip-text">${label}</span>
-            <div class="hs-tooltip-arrow"></div>
-          `;
-        }
+        const source = Marzipano.ImageUrlSource.fromString(imageUrl);
+        const geometry = new Marzipano.EquirectGeometry([
+          { width: meta.width },
+        ]);
 
-        // 2. حاوية الأيقونة أو الشكل المختار
-        const iconContainer = document.createElement("div");
-        iconContainer.className = "hs-icon-container";
-        iconContainer.innerHTML = getHotspotStyle(
-          type,
-          hotspot.customImageUrl,
-          opacity,
-          rotation,
-          width,
-          height,
-          borderRadius,
-        );
+        const view = new Marzipano.RectilinearView({
+          yaw: sceneData.initialYaw ?? 0,
+          pitch: sceneData.initialPitch ?? 0,
+          fov: Math.PI / 2,
+        });
 
-        hotspotVisual.appendChild(tooltip);
-        hotspotVisual.appendChild(iconContainer);
-        hotspotWrapper.appendChild(hotspotVisual);
-        hotspotElementsRef.current[sceneData.sceneId][hotspot.targetSceneId] =
-          hotspotVisual;
+        const scene = viewer.createScene({ source, geometry, view });
+        scenes[sceneData.sceneId] = { scene, data: sceneData };
+      }
 
-        const hs = currentSceneObj
+      if (!isMounted) return;
+      scenesRef.current = scenes;
+
+      projectData.scenes.forEach((sceneData: Scene) => {
+        if (!scenes[sceneData.sceneId]) return;
+
+        const currentSceneObj = scenes[sceneData.sceneId].scene;
+
+        if (!hotspotElementsRef.current[sceneData.sceneId])
+          hotspotElementsRef.current[sceneData.sceneId] = {};
+
+        const nadirElement = document.createElement("div");
+        nadirElement.className = "nadir-logo";
+        nadirElement.innerHTML = `<img src="/logo.png" alt="Company Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 30px rgba(0,0,0,0.8);" onerror="this.style.display='none'" />`;
+        currentSceneObj
           .hotspotContainer()
-          .createHotspot(hotspotWrapper, {
-            yaw: currentYaw,
-            pitch: currentPitch,
-          });
+          .createHotspot(
+            nadirElement,
+            { yaw: 0, pitch: Math.PI / 2 },
+            { perspective: { radius: 1000 } },
+          );
 
-        if (isEditMode) {
-          // --- فتح نافذة التعديل عند الضغط بزر الماوس الأيمن (كليك يمين) ---
-          hotspotVisual.addEventListener("contextmenu", (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            setEditingHotspot({
-              sourceSceneId: sceneData.sceneId,
-              targetSceneId: hotspot.targetSceneId,
+        sceneData.hotspots.forEach((hotspot: Hotspot) => {
+          let currentYaw = hotspot.yaw;
+          let currentPitch = hotspot.pitch;
+
+          const hotspotWrapper = document.createElement("div");
+          const distance = hotspot.distance || 3.0;
+          const type = hotspot.type || "ground-radar";
+          const opacity = hotspot.opacity !== undefined ? hotspot.opacity : 1;
+          const rotation = hotspot.rotation || 0;
+          const width = hotspot.width || 100;
+          const height = hotspot.height || 100;
+          const borderRadius =
+            hotspot.borderRadius !== undefined ? hotspot.borderRadius : 8;
+          const label = hotspot.label || "";
+
+          hotspotWrapper.style.zIndex = Math.round(1000 - distance).toString();
+
+          const hotspotVisual = document.createElement("div");
+          hotspotVisual.className = "hotspot-visual";
+          hotspotVisual.style.cursor = isEditMode ? "grab" : "pointer";
+          hotspotVisual.title = label;
+
+          const initialScale = calculateScale(currentPitch);
+          hotspotVisual.style.setProperty(
+            "--depth-scale",
+            initialScale.toString(),
+          );
+
+          const tooltip = document.createElement("div");
+          tooltip.className = "hs-tooltip";
+          if (type === "3d-blur" || type === "polygon-blur") {
+            tooltip.style.display = "none";
+          } else {
+            tooltip.style.display = label ? "block" : "none";
+            tooltip.innerHTML = `<span class="hs-tooltip-text">${label}</span><div class="hs-tooltip-arrow"></div>`;
+          }
+
+          const iconContainer = document.createElement("div");
+          iconContainer.className = "hs-icon-container";
+          iconContainer.innerHTML = getHotspotStyle(
+            type,
+            hotspot.customImageUrl,
+            opacity,
+            rotation,
+            width,
+            height,
+            borderRadius,
+          );
+
+          hotspotVisual.appendChild(tooltip);
+          hotspotVisual.appendChild(iconContainer);
+          hotspotWrapper.appendChild(hotspotVisual);
+          hotspotElementsRef.current[sceneData.sceneId][hotspot.targetSceneId] =
+            hotspotVisual;
+
+          const hs = currentSceneObj
+            .hotspotContainer()
+            .createHotspot(hotspotWrapper, {
               yaw: currentYaw,
               pitch: currentPitch,
-              type: type as HotspotType,
-              customImageUrl: hotspot.customImageUrl || "",
-              opacity: opacity,
-              rotation: rotation,
-              width: width,
-              height: height,
-              borderRadius: borderRadius,
-              label: label,
-              domElement: hotspotVisual,
-              originalHotspotRef: hotspot,
             });
-          });
 
-          // --- منطق السحب والإفلات (للمطور فقط) ---
-          let isDragging = false;
-          let startX = 0;
-          let startY = 0;
+          // دالة تنفيذ الانتقال الآمنة الموحدة
+          const triggerSafeTransition = () => {
+            if (type === "3d-blur" || type === "polygon-blur") return;
 
-          hotspotVisual.addEventListener("mousedown", (e) => {
-            if (e.button !== 0) return; // السماح للكليك يمين بالمرور لفتح القائمة
-            e.preventDefault();
-            e.stopPropagation();
-            viewer.controls().disable();
-            isDragging = false;
-            startX = e.clientX;
-            startY = e.clientY;
-            hotspotVisual.style.cursor = "grabbing";
+            if (type === "rich-info") {
+              window.dispatchEvent(
+                new CustomEvent("hotspot:show-info", { detail: hotspot }),
+              );
+              return;
+            }
 
-            const onMouseMove = (moveEvent: MouseEvent) => {
-              const dx = moveEvent.clientX - startX;
-              const dy = moveEvent.clientY - startY;
-              if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
-                isDragging = true;
-              }
-              if (isDragging) {
-                const view = viewer.view();
-                if (!view) return;
-                const rect = viewerElement.getBoundingClientRect();
-                const coords = view.screenToCoordinates({
-                  x: moveEvent.clientX - rect.left,
-                  y: moveEvent.clientY - rect.top,
-                });
-                if (coords) hs.setPosition(coords);
+            // فحص قفل الانتقال لمنع تداخل الحركات
+            if (isTransitioningRef.current) return;
 
-                // --- تطبيق التحجيم الديناميكي لحظة بلحظة أثناء السحب ---
-                const newScale = calculateScale(coords.pitch);
-                hotspotVisual.style.setProperty(
-                  "--depth-scale",
-                  newScale.toString(),
-                );
-              }
-            };
-
-            const onMouseUp = (upEvent: MouseEvent) => {
-              viewer.controls().enable();
-              window.removeEventListener("mousemove", onMouseMove);
-              window.removeEventListener("mouseup", onMouseUp);
-
-              if (isDragging) {
-                const view = viewer.view();
-                if (!view) return;
-                const rect = viewerElement.getBoundingClientRect();
-                const coords = view.screenToCoordinates({
-                  x: upEvent.clientX - rect.left,
-                  y: upEvent.clientY - rect.top,
-                });
-                if (coords) {
-                  // --- إعادة تطبيق الحجم النهائي وتغيير شكل المؤشر ---
-                  const finalScale = calculateScale(coords.pitch);
-                  hotspotVisual.style.setProperty(
-                    "--depth-scale",
-                    finalScale.toString(),
-                  );
-                  hotspotVisual.style.cursor = "grab";
-
-                  console.log(
-                    `📌 سهم الانتقال للمشهد [${hotspot.targetSceneId}] تم نقله!`,
-                  );
-
-                  fetch("/api/update-hotspot", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                      sourceSceneId: sceneData.sceneId,
-                      targetSceneId: hotspot.targetSceneId,
-                      yaw: currentYaw,
-                      pitch: currentPitch,
-                      newYaw: coords.yaw,
-                      newPitch: coords.pitch,
-                    }),
-                  })
-                    .then((res) => {
-                      if (!res.ok) {
-                        console.warn(
-                          "مسار الحفظ قيد التجهيز من قبل Turbopack...",
-                        );
-                        return { success: false };
-                      }
-                      return res.json();
-                    })
-                    .then((data) => {
-                      if (data.success) {
-                        console.log(
-                          "✅ تم حفظ الإحداثيات تلقائياً في ملف JSON!",
-                        );
-                        currentYaw = coords.yaw;
-                        currentPitch = coords.pitch;
-                      } else
-                        console.error("❌ حدث خطأ أثناء الحفظ:", data.error);
-                    })
-                    .catch((err) =>
-                      console.error("❌ فشل الاتصال بالخادم للحفظ:", err),
-                    );
-                }
-              } else {
-                hotspotVisual.style.cursor = "grab"; // إعادة المؤشر في حالة النقر العادي
-                if (type === "3d-blur") return; // التشويش لا يُنتقل منه
-                const target = scenes[hotspot.targetSceneId];
-                if (target) {
-                  const currentView = viewer.view();
-                  if (currentView) {
-                    let newTargetYaw = currentView.yaw();
-                    if (
-                      sceneData.northOffset !== undefined &&
-                      target.data.northOffset !== undefined
-                    ) {
-                      newTargetYaw =
-                        currentYaw +
-                        sceneData.northOffset -
-                        target.data.northOffset;
-                    }
-
-                    // حركة سينمائية: الالتفات والاندفاع نحو الباب (زوم إن)
-                    viewer.lookTo(
-                      {
-                        yaw: currentYaw,
-                        pitch: currentPitch,
-                        fov: currentView.fov() * 0.6,
-                      },
-                      { duration: 700 },
-                    );
-
-                    // العبور الشبحي (Cross-fade) في منتصف الاندفاع
-                    setTimeout(() => {
-                      target.scene.view().setParameters({
-                        yaw: newTargetYaw,
-                        pitch: currentView.pitch(),
-                        fov: Math.PI / 2,
-                      });
-                      target.scene.switchTo({ transitionDuration: 1500 });
-                      setCurrentSceneId(hotspot.targetSceneId);
-                    }, 400);
-                  }
-                }
-              }
-            };
-
-            window.addEventListener("mousemove", onMouseMove);
-            window.addEventListener("mouseup", onMouseUp);
-          });
-        } else {
-          // --- منطق الضغط العادي (للعميل / الزائر) ---
-          hotspotVisual.addEventListener("click", (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            if (type === "3d-blur") return; // طبقة التشويش مجرد غطاء بصري ولا تقوم بالانتقال
             const target = scenes[hotspot.targetSceneId];
             if (target) {
-              console.log(`جاري الانتقال إلى المشهد: ${hotspot.targetSceneId}`);
-
               const currentView = viewer.view();
               if (currentView) {
+                isTransitioningRef.current = true;
                 let newTargetYaw = currentView.yaw();
                 if (
                   sceneData.northOffset !== undefined &&
@@ -353,7 +238,6 @@ export function useMarzipano({
                     target.data.northOffset;
                 }
 
-                // حركة سينمائية: الالتفات والاندفاع نحو الباب (زوم إن)
                 viewer.lookTo(
                   {
                     yaw: currentYaw,
@@ -363,7 +247,6 @@ export function useMarzipano({
                   { duration: 700 },
                 );
 
-                // العبور الشبحي (Cross-fade) في منتصف الاندفاع
                 setTimeout(() => {
                   target.scene.view().setParameters({
                     yaw: newTargetYaw,
@@ -372,61 +255,205 @@ export function useMarzipano({
                   });
                   target.scene.switchTo({ transitionDuration: 1500 });
                   setCurrentSceneId(hotspot.targetSceneId);
+
+                  // تحرير القفل بعد انتهاء الـ cross-fade بالكامل
+                  setTimeout(() => {
+                    isTransitioningRef.current = false;
+                  }, 1500);
                 }, 400);
               }
-            } else {
-              console.error(
-                `المشهد المطلوب غير موجود في بيانات JSON: ${hotspot.targetSceneId}`,
-              );
             }
-          });
-        }
+          };
+
+          if (isEditMode) {
+            hotspotVisual.addEventListener("contextmenu", (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setEditingHotspot({
+                sourceSceneId: sceneData.sceneId,
+                targetSceneId: hotspot.targetSceneId,
+                yaw: currentYaw,
+                pitch: currentPitch,
+                type: type as HotspotType,
+                customImageUrl: hotspot.customImageUrl || "",
+                opacity,
+                rotation,
+                width,
+                height,
+                borderRadius,
+                label,
+                infoTitle: hotspot.infoTitle,
+                infoDescription: hotspot.infoDescription,
+                infoImage: hotspot.infoImage,
+                infoLink: hotspot.infoLink,
+                domElement: hotspotVisual,
+                originalHotspotRef: hotspot,
+              });
+            });
+
+            let isDragging = false;
+            let startX = 0;
+            let startY = 0;
+
+            hotspotVisual.addEventListener("mousedown", (e) => {
+              if (e.button !== 0) return;
+              e.preventDefault();
+              e.stopPropagation();
+
+              viewer.controls().disable();
+              isDragging = false;
+              startX = e.clientX;
+              startY = e.clientY;
+              hotspotVisual.style.cursor = "grabbing";
+
+              const onMouseMove = (moveEvent: MouseEvent) => {
+                const dx = moveEvent.clientX - startX;
+                const dy = moveEvent.clientY - startY;
+                if (Math.abs(dx) > 3 || Math.abs(dy) > 3) isDragging = true;
+
+                if (isDragging) {
+                  const view = viewer.view();
+                  if (!view) return;
+                  const rect = viewerElement.getBoundingClientRect();
+                  const coords = view.screenToCoordinates({
+                    x: moveEvent.clientX - rect.left,
+                    y: moveEvent.clientY - rect.top,
+                  });
+                  if (coords) hs.setPosition(coords);
+
+                  const newScale = calculateScale(coords.pitch);
+                  hotspotVisual.style.setProperty(
+                    "--depth-scale",
+                    newScale.toString(),
+                  );
+                }
+              };
+
+              const onMouseUp = (upEvent: MouseEvent) => {
+                viewer.controls().enable();
+                window.removeEventListener("mousemove", onMouseMove);
+                window.removeEventListener("mouseup", onMouseUp);
+
+                if (isDragging) {
+                  const view = viewer.view();
+                  if (!view) return;
+                  const rect = viewerElement.getBoundingClientRect();
+                  const coords = view.screenToCoordinates({
+                    x: upEvent.clientX - rect.left,
+                    y: upEvent.clientY - rect.top,
+                  });
+                  if (coords) {
+                    const finalScale = calculateScale(coords.pitch);
+                    hotspotVisual.style.setProperty(
+                      "--depth-scale",
+                      finalScale.toString(),
+                    );
+                    hotspotVisual.style.cursor = "grab";
+
+                    fetch("/api/update-hotspot", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        sourceSceneId: sceneData.sceneId,
+                        targetSceneId: hotspot.targetSceneId,
+                        yaw: currentYaw,
+                        pitch: currentPitch,
+                        newYaw: coords.yaw,
+                        newPitch: coords.pitch,
+                      }),
+                    })
+                      .then((res) => (res.ok ? res.json() : { success: false }))
+                      .then((data) => {
+                        if (data.success) {
+                          currentYaw = coords.yaw;
+                          currentPitch = coords.pitch;
+                        }
+                      });
+                  }
+                } else {
+                  hotspotVisual.style.cursor = "grab";
+                  triggerSafeTransition();
+                }
+              };
+
+              window.addEventListener("mousemove", onMouseMove);
+              window.addEventListener("mouseup", onMouseUp);
+            });
+          } else {
+            hotspotVisual.addEventListener("click", (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              triggerSafeTransition();
+            });
+          }
+        });
       });
-    });
 
-    if (projectData.scenes.length > 0) {
-      const sceneToLoad =
-        currentSceneId && scenes[currentSceneId]
-          ? currentSceneId
-          : projectData.scenes[0].sceneId;
+      if (projectData.scenes.length > 0) {
+        const sceneToLoad =
+          currentSceneId && scenes[currentSceneId]
+            ? currentSceneId
+            : projectData.scenes[0].sceneId;
 
-      if (!hasLandedRef.current) {
-        // --- حركة الهبوط المظلي (Parachute Drop) عند التحميل لأول مرة ---
-        hasLandedRef.current = true;
-        const targetScene = scenes[sceneToLoad].scene;
-        const view = targetScene.view();
+        if (!hasLandedRef.current) {
+          hasLandedRef.current = true;
+          const targetScene = scenes[sceneToLoad].scene;
 
-        // 1. الكاميرا تنظر للأسفل تماماً مع زاوية واسعة كأننا نسقط من السماء
-        view.setParameters({ pitch: -Math.PI / 2, fov: Math.PI * 0.75 });
-        targetScene.switchTo();
-        setCurrentSceneId(sceneToLoad);
+          if (isEditMode) {
+            targetScene.switchTo();
+            setCurrentSceneId(sceneToLoad);
+            setIsLanding(false);
+          } else {
+            const view = targetScene.view();
+            view.setParameters({ pitch: -Math.PI / 2, fov: Math.PI * 0.75 });
+            targetScene.switchTo();
+            setCurrentSceneId(sceneToLoad);
 
-        // 2. بعد ثانية (لإعطاء فرصة لقراءة شاشة التحديد)، نبدأ الاندفاع للأرض
-        setTimeout(() => {
-          setIsLanding(false); // إخفاء شاشة الخريطة/الرادار للعميل
-          setTimeout(() => {
-            // 3. رفع الرأس بمرونة للمستوى الأفقي (كأننا هبطنا على الأرض)
-            viewer.lookTo(
-              {
-                pitch: projectData.scenes[0].initialPitch ?? 0,
-                yaw: projectData.scenes[0].initialYaw ?? 0,
-                fov: Math.PI / 2,
-              },
-              { duration: 2500 },
-            );
-          }, 200);
-        }, 1500);
-      } else {
-        // التنقل العادي أو إعادة التحميل في وضع التعديل
-        scenes[sceneToLoad].scene.switchTo();
-        setCurrentSceneId(sceneToLoad);
+            // التعديل الهندسي: مراقبة تدخل العميل لفسخ التوجيه القسري فوراً
+            let userIntervened = false;
+            const cancelOverride = () => {
+              userIntervened = true;
+            };
+            viewerElement.addEventListener("mousedown", cancelOverride, {
+              once: true,
+            });
+            viewerElement.addEventListener("touchstart", cancelOverride, {
+              once: true,
+            });
+            viewerElement.addEventListener("wheel", cancelOverride, {
+              once: true,
+            });
+
+            setTimeout(() => {
+              setIsLanding(false);
+              setTimeout(() => {
+                if (!userIntervened && isMounted) {
+                  viewer.lookTo(
+                    {
+                      pitch: scenes[sceneToLoad].data.initialPitch ?? 0,
+                      yaw: scenes[sceneToLoad].data.initialYaw ?? 0,
+                      fov: Math.PI / 2,
+                    },
+                    { duration: 2500 },
+                  );
+                }
+              }, 200);
+            }, 1500);
+          }
+        } else {
+          scenes[sceneToLoad].scene.switchTo();
+          setCurrentSceneId(sceneToLoad);
+        }
       }
     }
 
+    initViewer();
+
     return () => {
+      isMounted = false;
       viewer.destroy();
     };
-  }, [projectData, isEditMode]);
+  }, [projectData, isEditMode, cloudBaseUrl]);
 
   return { viewerInstanceRef, scenesRef, hotspotElementsRef };
 }

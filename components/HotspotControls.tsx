@@ -1,6 +1,6 @@
-import React from "react";
-import type { EditingHotspot, ProjectData, Scene } from "./project";
-import { getHotspotStyle } from "./hotspot";
+"use client";
+import React, { useState } from "react";
+import type { EditingHotspot, ProjectData, HotspotType } from "./project";
 
 interface HotspotControlsProps {
   editingHotspot: EditingHotspot;
@@ -25,842 +25,653 @@ export default function HotspotControls({
   handleSaveEdit,
   handleDeleteHotspot,
 }: HotspotControlsProps) {
+  const [isDraggingMenu, setIsDraggingMenu] = useState(false);
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+  const [isUploading, setIsUploading] = useState(false);
+
+  const onMouseDownMenu = (e: React.MouseEvent<HTMLDivElement>) => {
+    setIsDraggingMenu(true);
+    setDragOffset({ x: e.clientX - menuPos.x, y: e.clientY - menuPos.y });
+  };
+
+  const onMouseMoveMenu = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isDraggingMenu) {
+      setMenuPos({ x: e.clientX - dragOffset.x, y: e.clientY - dragOffset.y });
+    }
+  };
+
+  const onMouseUpMenu = () => setIsDraggingMenu(false);
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploading(true);
+    const formData = new FormData();
+    formData.append("image", file);
+
+    try {
+      const response = await fetch("/api/upload-hotspot-image", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setEditingHotspot({ ...editingHotspot, infoImage: data.url });
+      } else {
+        alert(`❌ فشل الرفع: ${data.error}`);
+      }
+    } catch (error) {
+      alert("❌ حدث خطأ في الاتصال بالخادم أثناء رفع الصورة.");
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
   return (
     <div
       style={{
-        position: "fixed",
-        top: menuPos.y,
+        position: "absolute",
         left: menuPos.x,
-        zIndex: 9999,
+        top: menuPos.y,
+        width: "320px",
+        backgroundColor: "rgba(10, 10, 10, 0.95)",
+        border: "1px solid #333",
+        borderRadius: "12px",
+        boxShadow: "0 10px 40px rgba(0,0,0,0.8)",
+        zIndex: 100000,
+        color: "white",
+        fontFamily: "sans-serif",
+        backdropFilter: "blur(10px)",
+        display: "flex",
+        flexDirection: "column",
+        overflow: "hidden",
       }}
+      onMouseMove={onMouseMoveMenu}
+      onMouseUp={onMouseUpMenu}
+      onMouseLeave={onMouseUpMenu}
     >
       <div
+        onMouseDown={onMouseDownMenu}
         style={{
-          background: "rgba(30,30,30,0.95)",
-          padding: "24px",
-          borderRadius: "12px",
-          width: "360px",
-          boxShadow: "0 10px 40px rgba(0,0,0,0.8)",
-          color: "white",
+          padding: "12px 16px",
+          backgroundColor: "#111",
+          borderBottom: "1px solid #222",
+          cursor: "grab",
           display: "flex",
-          flexDirection: "column",
-          gap: "16px",
-          border: "1px solid #444",
-          fontFamily: "system-ui, sans-serif",
-          backdropFilter: "blur(10px)",
+          justifyContent: "space-between",
+          alignItems: "center",
         }}
       >
-        <h3
-          onMouseDown={(e) => {
-            const startX = e.clientX - menuPos.x;
-            const startY = e.clientY - menuPos.y;
-            const onMouseMove = (moveEvent: MouseEvent) =>
-              setMenuPos({
-                x: moveEvent.clientX - startX,
-                y: moveEvent.clientY - startY,
-              });
-            const onMouseUp = () => {
-              window.removeEventListener("mousemove", onMouseMove);
-              window.removeEventListener("mouseup", onMouseUp);
-              setMenuPos((prev) => {
-                localStorage.setItem("360_last_menu_pos", JSON.stringify(prev));
-                return prev;
-              });
-            };
-            window.addEventListener("mousemove", onMouseMove);
-            window.addEventListener("mouseup", onMouseUp);
-          }}
-          style={{
-            margin: 0,
-            borderBottom: "1px solid #444",
-            paddingBottom: "12px",
-            fontSize: "18px",
-            textAlign: "center",
-            cursor: "move",
-            userSelect: "none",
-            background: "rgba(0,0,0,0.3)",
-            borderRadius: "6px",
-          }}
-          title="اسحب من هنا لتحريك القائمة"
+        <span
+          style={{ fontWeight: "bold", fontSize: "14px", color: "#00ffcc" }}
         >
-          تخصيص النقطة التفاعلية
-        </h3>
-
-        <div
+          ⚙️ إعدادات النقطة التفاعلية
+        </span>
+        <button
+          onClick={() => setEditingHotspot(null)}
           style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "12px",
-            maxHeight: "60vh",
-            overflowY: "auto",
-            paddingRight: "4px",
+            background: "none",
+            border: "none",
+            color: "#aaa",
+            cursor: "pointer",
+            fontSize: "16px",
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-            <label
-              style={{
-                fontSize: "14px",
-                color: "#aaa",
-                fontWeight: "bold",
-              }}
-            >
-              الأشكال الأساسية المبنية في الكود:
-            </label>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "8px",
-              }}
-            >
-              {[
-                { id: "ground-radar", label: "رادار أرضي" },
-                { id: "orb", label: "كرة زجاجية" },
-                { id: "map-pin", label: "دبوس" },
-                { id: "arrow", label: "سهم عائم" },
-                { id: "3d-arrow", label: "سهم ثلاثي الأبعاد" },
-                { id: "3d-blur", label: "مربع تشويش (Blur)" },
-              ].map((shape) => (
-                <button
-                  key={shape.id}
-                  onClick={() => {
-                    setEditingHotspot({
-                      ...editingHotspot,
-                      type: shape.id as any,
-                      customImageUrl: "",
-                    });
-                    const iconContainer =
-                      editingHotspot.domElement.querySelector(
-                        ".hs-icon-container",
-                      );
-                    if (iconContainer)
-                      iconContainer.innerHTML = getHotspotStyle(
-                        shape.id,
-                        "",
-                        editingHotspot.opacity,
-                        editingHotspot.rotation,
-                        editingHotspot.width,
-                        editingHotspot.height,
-                      );
-                  }}
-                  style={{
-                    padding: "8px",
-                    background:
-                      editingHotspot.type === shape.id &&
-                      !editingHotspot.customImageUrl
-                        ? "#0078ff"
-                        : "#2a2a2a",
-                    color: "white",
-                    border: "1px solid #444",
-                    borderRadius: "6px",
-                    cursor: "pointer",
-                    fontSize: "13px",
-                    transition: "background 0.2s",
-                  }}
-                >
-                  {shape.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {editingHotspot.type !== "3d-blur" && (
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "8px",
-                marginTop: "8px",
-              }}
-            >
-              <label
-                style={{
-                  fontSize: "14px",
-                  color: "#aaa",
-                  fontWeight: "bold",
-                }}
-              >
-                الأيقونات المخصصة (من مجلد public/icons):
-              </label>
-              {availableIcons.length > 0 ? (
-                <div
-                  style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    gap: "8px",
-                    background: "#222",
-                    padding: "12px",
-                    borderRadius: "6px",
-                    border: "1px solid #333",
-                  }}
-                >
-                  {availableIcons.map((iconUrl) => (
-                    <div
-                      key={iconUrl}
-                      onClick={() => {
-                        setEditingHotspot({
-                          ...editingHotspot,
-                          type: "custom-image",
-                          customImageUrl: iconUrl,
-                        });
-                        const iconContainer =
-                          editingHotspot.domElement.querySelector(
-                            ".hs-icon-container",
-                          );
-                        if (iconContainer)
-                          iconContainer.innerHTML = getHotspotStyle(
-                            "custom-image",
-                            iconUrl,
-                            editingHotspot.opacity,
-                            editingHotspot.rotation,
-                            editingHotspot.width,
-                            editingHotspot.height,
-                          );
-                      }}
-                      style={{
-                        width: "48px",
-                        height: "48px",
-                        borderRadius: "6px",
-                        border:
-                          editingHotspot.customImageUrl === iconUrl
-                            ? "2px solid #0078ff"
-                            : "2px solid transparent",
-                        background: "#333",
-                        padding: "4px",
-                        cursor: "pointer",
-                        transition: "border 0.2s",
-                      }}
-                      title={iconUrl.replace("/icons/", "")}
-                    >
-                      <img
-                        src={iconUrl}
-                        alt="icon"
-                        style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "contain",
-                        }}
-                      />
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div
-                  style={{
-                    background: "#222",
-                    padding: "16px",
-                    borderRadius: "6px",
-                    border: "1px dashed #555",
-                    color: "#888",
-                    fontSize: "13px",
-                    textAlign: "center",
-                    lineHeight: "1.6",
-                  }}
-                >
-                  لم يتم العثور على أيقونات هنا.
-                  <br />
-                  قم بإنشاء مجلد باسم <b>icons</b> داخل مجلد <b>public</b>
-                  <br />
-                  وضع صورك بداخله لتظهر هنا تلقائياً للاختيار منها.
-                </div>
-              )}
-            </div>
-          )}
-
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "8px",
-              marginTop: "8px",
-            }}
-          >
-            <label
-              style={{
-                fontSize: "14px",
-                color: "#aaa",
-                fontWeight: "bold",
-              }}
-            >
-              الشفافية (Opacity):
-            </label>
-            <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-              <input
-                type="range"
-                min="0.1"
-                max="1"
-                step="0.1"
-                value={editingHotspot.opacity || 1}
-                onChange={(e) => {
-                  const val = parseFloat(e.target.value);
-                  const newOp = isNaN(val) ? 1 : val;
-                  setEditingHotspot({ ...editingHotspot, opacity: newOp });
-                  const iconContainer =
-                    editingHotspot.domElement.querySelector(
-                      ".hs-icon-container",
-                    );
-                  if (iconContainer)
-                    iconContainer.innerHTML = getHotspotStyle(
-                      editingHotspot.type,
-                      editingHotspot.customImageUrl,
-                      newOp,
-                      editingHotspot.rotation,
-                      editingHotspot.width,
-                      editingHotspot.height,
-                    );
-                }}
-                style={{ flex: 1, cursor: "pointer" }}
-              />
-              <input
-                type="number"
-                min="0.1"
-                max="1"
-                step="0.1"
-                value={editingHotspot.opacity || 1}
-                onChange={(e) => {
-                  const val = parseFloat(e.target.value);
-                  const newOp = isNaN(val) ? 1 : val;
-                  setEditingHotspot({ ...editingHotspot, opacity: newOp });
-                  const iconContainer =
-                    editingHotspot.domElement.querySelector(
-                      ".hs-icon-container",
-                    );
-                  if (iconContainer)
-                    iconContainer.innerHTML = getHotspotStyle(
-                      editingHotspot.type,
-                      editingHotspot.customImageUrl,
-                      newOp,
-                      editingHotspot.rotation,
-                      editingHotspot.width,
-                      editingHotspot.height,
-                    );
-                }}
-                style={{
-                  width: "60px",
-                  padding: "4px",
-                  background: "#333",
-                  color: "white",
-                  border: "1px solid #555",
-                  borderRadius: "4px",
-                  textAlign: "center",
-                }}
-              />
-            </div>
-          </div>
-
-          {editingHotspot.type !== "3d-blur" && (
-            <>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  marginTop: "8px",
-                }}
-              >
-                <label
-                  style={{
-                    fontSize: "14px",
-                    color: "#aaa",
-                    fontWeight: "bold",
-                  }}
-                >
-                  اتجاه السهم (Rotation):
-                </label>
-                <div
-                  style={{
-                    display: "flex",
-                    gap: "12px",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <div
-                    onMouseDown={(e) => {
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const centerX = rect.left + rect.width / 2;
-                      const centerY = rect.top + rect.height / 2;
-                      const onMouseMove = (moveEvent: MouseEvent) => {
-                        const dx = moveEvent.clientX - centerX;
-                        const dy = moveEvent.clientY - centerY;
-                        let angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
-                        if (angle < 0) angle += 360;
-                        const newRot = Math.round(angle);
-                        setEditingHotspot((prev: any) => ({
-                          ...prev,
-                          rotation: newRot,
-                        }));
-                        const iconContainer =
-                          editingHotspot.domElement.querySelector(
-                            ".hs-icon-container",
-                          );
-                        if (iconContainer)
-                          iconContainer.innerHTML = getHotspotStyle(
-                            editingHotspot.type,
-                            editingHotspot.customImageUrl,
-                            editingHotspot.opacity,
-                            newRot,
-                            editingHotspot.width,
-                            editingHotspot.height,
-                          );
-                      };
-                      const onMouseUp = () => {
-                        window.removeEventListener("mousemove", onMouseMove);
-                        window.removeEventListener("mouseup", onMouseUp);
-                      };
-                      window.addEventListener("mousemove", onMouseMove);
-                      window.addEventListener("mouseup", onMouseUp);
-                    }}
-                    style={{
-                      width: "40px",
-                      height: "40px",
-                      borderRadius: "50%",
-                      background: "#222",
-                      border: "2px solid #555",
-                      position: "relative",
-                      cursor: "grab",
-                      boxShadow: "inset 0 0 10px rgba(0,0,0,0.8)",
-                      flexShrink: 0,
-                    }}
-                    title="اسحب الدائرة لتغيير الاتجاه"
-                  >
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: "50%",
-                        left: "50%",
-                        width: "2px",
-                        height: "18px",
-                        background: "#00ffcc",
-                        transformOrigin: "top center",
-                        transform: `rotate(${editingHotspot.rotation || 0}deg) translate(-50%, -100%)`,
-                        borderRadius: "2px",
-                      }}
-                    ></div>
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: "50%",
-                        left: "50%",
-                        width: "6px",
-                        height: "6px",
-                        background: "white",
-                        borderRadius: "50%",
-                        transform: "translate(-50%, -50%)",
-                      }}
-                    ></div>
-                  </div>
-                  <input
-                    type="range"
-                    min="0"
-                    max="360"
-                    step="1"
-                    value={editingHotspot.rotation || 0}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      const newRot = isNaN(val) ? 0 : val;
-                      setEditingHotspot({
-                        ...editingHotspot,
-                        rotation: newRot,
-                      });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          editingHotspot.opacity,
-                          newRot,
-                          editingHotspot.width,
-                          editingHotspot.height,
-                        );
-                    }}
-                    style={{ flex: 1, cursor: "pointer" }}
-                  />
-                  <input
-                    type="number"
-                    min="0"
-                    max="360"
-                    step="1"
-                    value={editingHotspot.rotation || 0}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      const newRot = isNaN(val) ? 0 : val;
-                      setEditingHotspot({
-                        ...editingHotspot,
-                        rotation: newRot,
-                      });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          editingHotspot.opacity,
-                          newRot,
-                          editingHotspot.width,
-                          editingHotspot.height,
-                        );
-                    }}
-                    style={{
-                      width: "55px",
-                      padding: "4px",
-                      background: "#333",
-                      color: "white",
-                      border: "1px solid #555",
-                      borderRadius: "4px",
-                      textAlign: "center",
-                    }}
-                  />
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  marginTop: "8px",
-                }}
-              >
-                <label
-                  style={{
-                    fontSize: "14px",
-                    color: "#aaa",
-                    fontWeight: "bold",
-                  }}
-                >
-                  اسم الغرفة (يظهر عند الوقوف بالماوس):
-                </label>
-                <input
-                  type="text"
-                  placeholder="مثال: المطبخ، الصالة..."
-                  value={editingHotspot.label || ""}
-                  onChange={(e) =>
-                    setEditingHotspot({
-                      ...editingHotspot,
-                      label: e.target.value,
-                    })
-                  }
-                  style={{
-                    width: "100%",
-                    padding: "10px",
-                    background: "#2a2a2a",
-                    color: "white",
-                    border: "1px solid #444",
-                    borderRadius: "6px",
-                    outline: "none",
-                    fontSize: "14px",
-                  }}
-                />
-              </div>
-            </>
-          )}
-
-          {editingHotspot.type === "3d-blur" && (
-            <>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  marginTop: "8px",
-                }}
-              >
-                <label
-                  style={{
-                    fontSize: "14px",
-                    color: "#aaa",
-                    fontWeight: "bold",
-                  }}
-                >
-                  العرض (Width):
-                </label>
-                <div
-                  style={{ display: "flex", gap: "12px", alignItems: "center" }}
-                >
-                  <input
-                    type="range"
-                    min="50"
-                    max="600"
-                    step="10"
-                    value={editingHotspot.width || 100}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      setEditingHotspot({ ...editingHotspot, width: val });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          editingHotspot.opacity,
-                          editingHotspot.rotation,
-                          val,
-                          editingHotspot.height,
-                        );
-                    }}
-                    style={{ flex: 1, cursor: "pointer" }}
-                  />
-                  <span
-                    style={{
-                      width: "40px",
-                      textAlign: "center",
-                      fontSize: "13px",
-                    }}
-                  >
-                    {editingHotspot.width || 100}px
-                  </span>
-                </div>
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  marginTop: "8px",
-                }}
-              >
-                <label
-                  style={{
-                    fontSize: "14px",
-                    color: "#aaa",
-                    fontWeight: "bold",
-                  }}
-                >
-                  الطول (Height):
-                </label>
-                <div
-                  style={{ display: "flex", gap: "12px", alignItems: "center" }}
-                >
-                  <input
-                    type="range"
-                    min="50"
-                    max="600"
-                    step="10"
-                    value={editingHotspot.height || 100}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      setEditingHotspot({ ...editingHotspot, height: val });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          editingHotspot.opacity,
-                          editingHotspot.rotation,
-                          editingHotspot.width,
-                          val,
-                        );
-                    }}
-                    style={{ flex: 1, cursor: "pointer" }}
-                  />
-                  <span
-                    style={{
-                      width: "40px",
-                      textAlign: "center",
-                      fontSize: "13px",
-                    }}
-                  >
-                    {editingHotspot.height || 100}px
-                  </span>
-                </div>
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  marginTop: "8px",
-                }}
-              >
-                <label
-                  style={{
-                    fontSize: "14px",
-                    color: "#aaa",
-                    fontWeight: "bold",
-                  }}
-                >
-                  الشكل (مربع ⟷ دائري):
-                </label>
-                <div
-                  style={{ display: "flex", gap: "12px", alignItems: "center" }}
-                >
-                  <input
-                    type="range"
-                    min="0"
-                    max="50"
-                    step="1"
-                    value={editingHotspot.borderRadius || 8}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      setEditingHotspot({
-                        ...editingHotspot,
-                        borderRadius: val,
-                      });
-                      const iconContainer =
-                        editingHotspot.domElement.querySelector(
-                          ".hs-icon-container",
-                        );
-                      if (iconContainer)
-                        iconContainer.innerHTML = getHotspotStyle(
-                          editingHotspot.type,
-                          editingHotspot.customImageUrl,
-                          editingHotspot.opacity,
-                          editingHotspot.rotation,
-                          editingHotspot.width,
-                          editingHotspot.height,
-                          val,
-                        );
-                    }}
-                    style={{ flex: 1, cursor: "pointer" }}
-                  />
-                  <span
-                    style={{
-                      width: "40px",
-                      textAlign: "center",
-                      fontSize: "13px",
-                    }}
-                  >
-                    {editingHotspot.borderRadius || 8}%
-                  </span>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-
-        <div style={{ display: "flex", gap: "12px", marginTop: "12px" }}>
-          <button
-            onClick={handleSaveEdit}
-            style={{
-              flex: 1,
-              padding: "12px",
-              background: "#0078ff",
-              color: "white",
-              border: "none",
-              borderRadius: "6px",
-              cursor: "pointer",
-              fontWeight: "bold",
-              fontSize: "15px",
-              transition: "background 0.2s",
-            }}
-            onMouseOver={(e) => (e.currentTarget.style.background = "#0066cc")}
-            onMouseOut={(e) => (e.currentTarget.style.background = "#0078ff")}
-          >
-            حفظ وتطبيق
-          </button>
-          <button
-            onClick={handleDeleteHotspot}
-            style={{
-              flex: 1,
-              padding: "12px",
-              background: "#e74c3c",
-              color: "white",
-              border: "none",
-              borderRadius: "6px",
-              cursor: "pointer",
-              fontWeight: "bold",
-              fontSize: "15px",
-              transition: "background 0.2s",
-            }}
-            onMouseOver={(e) => (e.currentTarget.style.background = "#c0392b")}
-            onMouseOut={(e) => (e.currentTarget.style.background = "#e74c3c")}
-          >
-            حذف النقطة
-          </button>
-          <button
-            onClick={() => {
-              const iconContainer =
-                editingHotspot.domElement.querySelector(".hs-icon-container");
-              if (iconContainer) {
-                iconContainer.innerHTML = getHotspotStyle(
-                  editingHotspot.originalHotspotRef.type || "ground-radar",
-                  editingHotspot.originalHotspotRef.customImageUrl || "",
-                  editingHotspot.originalHotspotRef.opacity ?? 1,
-                  editingHotspot.originalHotspotRef.rotation || 0,
-                  editingHotspot.originalHotspotRef.width || 100,
-                  editingHotspot.originalHotspotRef.height || 100,
-                  editingHotspot.originalHotspotRef.borderRadius || 8,
-                );
-              }
-              setEditingHotspot(null);
-            }}
-            style={{
-              flex: 1,
-              padding: "12px",
-              background: "transparent",
-              color: "#ccc",
-              border: "1px solid #555",
-              borderRadius: "6px",
-              cursor: "pointer",
-              fontWeight: "bold",
-              fontSize: "15px",
-              transition: "background 0.2s",
-            }}
-            onMouseOver={(e) => (e.currentTarget.style.background = "#333")}
-            onMouseOut={(e) =>
-              (e.currentTarget.style.background = "transparent")
-            }
-          >
-            إلغاء
-          </button>
-        </div>
+          ✕
+        </button>
       </div>
 
-      {editingHotspot.type !== "3d-blur" && (
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "8px",
-            marginTop: "8px",
-          }}
-        >
+      <div
+        style={{ padding: "16px", overflowY: "auto", maxHeight: "450px" }}
+        className="custom-scrollbar"
+      >
+        <div style={{ marginBottom: "12px" }}>
           <label
-            style={{ fontSize: "14px", color: "#aaa", fontWeight: "bold" }}
+            style={{
+              display: "block",
+              fontSize: "11px",
+              color: "#aaa",
+              marginBottom: "4px",
+            }}
           >
-            وجهة السهم (الانتقال إلى مشهد):
+            نوع النقطة:
           </label>
           <select
-            value={
-              editingHotspot.newTargetSceneId || editingHotspot.targetSceneId
-            }
+            value={editingHotspot.type || "ground-radar"}
             onChange={(e) =>
               setEditingHotspot({
                 ...editingHotspot,
-                newTargetSceneId: e.target.value,
+                type: e.target.value as HotspotType,
               })
             }
             style={{
               width: "100%",
-              padding: "10px",
-              background: "#2a2a2a",
+              padding: "8px",
+              backgroundColor: "#000",
+              border: "1px solid #333",
               color: "white",
-              border: "1px solid #444",
               borderRadius: "6px",
               outline: "none",
-              fontSize: "14px",
-              cursor: "pointer",
             }}
           >
-            {projectData.scenes.map((s: Scene) => (
-              <option key={s.sceneId} value={s.sceneId}>
-                {s.name || `المشهد ${s.sceneId.split("_").pop()}`}
-              </option>
-            ))}
+            <option value="ground-radar">رادار أرضي (Ground Radar)</option>
+            <option value="orb">نقطة مضيئة (Energy Orb)</option>
+            <option value="map-pin">دبوس خريطة (Map Pin)</option>
+            <option value="arrow">سهم مسطح (Flat Arrow)</option>
+            <option value="3d-arrow">سهم ثلاثي الأبعاد (3D Arrow)</option>
+            <option value="custom-image">أيقونة مخصصة (Custom Icon)</option>
+            <option value="rich-info">
+              نقطة معلومات تفصيلية (Rich Info Modal)
+            </option>
           </select>
         </div>
-      )}
+
+        {/* التعديل الهندسي: إضافة قائمة اختيار ومعاينة الأيقونات المخصصة */}
+        {editingHotspot.type === "custom-image" && (
+          <div
+            style={{
+              marginBottom: "12px",
+              padding: "12px",
+              backgroundColor: "#0a0a0a",
+              border: "1px solid rgba(0,255,204,0.3)",
+              borderRadius: "8px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "8px",
+            }}
+          >
+            <h4
+              style={{
+                color: "#00ffcc",
+                fontSize: "12px",
+                fontWeight: "bold",
+                margin: 0,
+                borderBottom: "1px solid #222",
+                paddingBottom: "6px",
+              }}
+            >
+              🎨 اختيار الأيقونة المخصصة:
+            </h4>
+            <div>
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "10px",
+                  color: "#888",
+                  marginBottom: "4px",
+                }}
+              >
+                اختر شكل من المجلد العام (public/icons):
+              </label>
+              <select
+                value={editingHotspot.customImageUrl || ""}
+                onChange={(e) =>
+                  setEditingHotspot({
+                    ...editingHotspot,
+                    customImageUrl: e.target.value,
+                  })
+                }
+                style={{
+                  width: "100%",
+                  padding: "8px",
+                  backgroundColor: "#000",
+                  border: "1px solid #333",
+                  color: "white",
+                  borderRadius: "6px",
+                  outline: "none",
+                  fontSize: "12px",
+                }}
+              >
+                <option value="">-- اختر أيقونة متاحة --</option>
+                {availableIcons.map((iconPath, index) => (
+                  <option key={index} value={iconPath}>
+                    {iconPath.replace("/icons/", "")}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "10px",
+                  color: "#888",
+                  marginBottom: "4px",
+                }}
+              >
+                أو اكتب مسار / رابط صورة خارجي مباشرة:
+              </label>
+              <input
+                type="text"
+                value={editingHotspot.customImageUrl || ""}
+                onChange={(e) =>
+                  setEditingHotspot({
+                    ...editingHotspot,
+                    customImageUrl: e.target.value,
+                  })
+                }
+                style={{
+                  width: "100%",
+                  padding: "6px",
+                  backgroundColor: "#000",
+                  border: "1px solid #333",
+                  color: "white",
+                  borderRadius: "4px",
+                  fontSize: "12px",
+                  outline: "none",
+                }}
+                placeholder="مثال: /icons/door.png"
+              />
+            </div>
+            {editingHotspot.customImageUrl && (
+              <div
+                style={{
+                  textAlign: "center",
+                  marginTop: "4px",
+                  padding: "8px",
+                  background: "#000",
+                  borderRadius: "4px",
+                  border: "1px dashed #333",
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: "10px",
+                    color: "#aaa",
+                    display: "block",
+                    marginBottom: "4px",
+                  }}
+                >
+                  معاينة الشكل:
+                </span>
+                <img
+                  src={editingHotspot.customImageUrl}
+                  alt="Icon Preview"
+                  style={{
+                    maxWidth: "40px",
+                    maxHeight: "40px",
+                    margin: "0 auto",
+                    display: "inline-block",
+                  }}
+                  onError={(e) => {
+                    (e.currentTarget as HTMLElement).style.display = "none";
+                  }}
+                />
+              </div>
+            )}
+          </div>
+        )}
+
+        {editingHotspot.type !== "rich-info" &&
+          editingHotspot.type !== "polygon-blur" &&
+          editingHotspot.type !== "3d-blur" && (
+            <div style={{ marginBottom: "12px" }}>
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "11px",
+                  color: "#aaa",
+                  marginBottom: "4px",
+                }}
+              >
+                ارتباط بالمشهد:
+              </label>
+              <select
+                value={
+                  editingHotspot.newTargetSceneId ||
+                  editingHotspot.targetSceneId
+                }
+                onChange={(e) =>
+                  setEditingHotspot({
+                    ...editingHotspot,
+                    newTargetSceneId: e.target.value,
+                  })
+                }
+                style={{
+                  width: "100%",
+                  padding: "8px",
+                  backgroundColor: "#000",
+                  border: "1px solid #333",
+                  color: "white",
+                  borderRadius: "6px",
+                  outline: "none",
+                }}
+              >
+                {projectData.scenes.map((scene) => (
+                  <option key={scene.sceneId} value={scene.sceneId}>
+                    {scene.name || scene.sceneId}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+        <div style={{ marginBottom: "12px" }}>
+          <label
+            style={{
+              display: "block",
+              fontSize: "11px",
+              color: "#aaa",
+              marginBottom: "4px",
+            }}
+          >
+            عنوان التلميح السريع (Hover Label):
+          </label>
+          <input
+            type="text"
+            value={editingHotspot.label || ""}
+            onChange={(e) =>
+              setEditingHotspot({ ...editingHotspot, label: e.target.value })
+            }
+            style={{
+              width: "100%",
+              padding: "8px",
+              backgroundColor: "#000",
+              border: "1px solid #333",
+              color: "white",
+              borderRadius: "6px",
+              outline: "none",
+            }}
+            placeholder="مثال: مدخل الصالة، أو تفاصيل الرخام..."
+          />
+        </div>
+
+        {editingHotspot.type === "rich-info" && (
+          <div
+            style={{
+              marginTop: "16px",
+              padding: "12px",
+              backgroundColor: "#0a0a0a",
+              border: "1px solid rgba(0,255,204,0.3)",
+              borderRadius: "8px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "10px",
+            }}
+          >
+            <h4
+              style={{
+                color: "#00ffcc",
+                fontSize: "12px",
+                fontWeight: "bold",
+                margin: 0,
+                borderBottom: "1px solid #222",
+                paddingBottom: "6px",
+              }}
+            >
+              محتوى النافذة الزجاجية التفصيلية:
+            </h4>
+            <div>
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "10px",
+                  color: "#888",
+                  marginBottom: "4px",
+                }}
+              >
+                العنوان الرئيسي (Modal Title)
+              </label>
+              <input
+                type="text"
+                value={editingHotspot.infoTitle || ""}
+                onChange={(e) =>
+                  setEditingHotspot({
+                    ...editingHotspot,
+                    infoTitle: e.target.value,
+                  })
+                }
+                style={{
+                  width: "100%",
+                  padding: "6px",
+                  backgroundColor: "#000",
+                  border: "1px solid #333",
+                  color: "white",
+                  borderRadius: "4px",
+                  fontSize: "12px",
+                  outline: "none",
+                }}
+                placeholder="مثال: مواصفات الرخام"
+              />
+            </div>
+            <div>
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "10px",
+                  color: "#888",
+                  marginBottom: "4px",
+                }}
+              >
+                الوصف التفصيلي (Description)
+              </label>
+              <textarea
+                value={editingHotspot.infoDescription || ""}
+                onChange={(e) =>
+                  setEditingHotspot({
+                    ...editingHotspot,
+                    infoDescription: e.target.value,
+                  })
+                }
+                style={{
+                  width: "100%",
+                  padding: "6px",
+                  backgroundColor: "#000",
+                  border: "1px solid #333",
+                  color: "white",
+                  borderRadius: "4px",
+                  fontSize: "12px",
+                  minHeight: "60px",
+                  resize: "vertical",
+                  outline: "none",
+                }}
+                placeholder="التفاصيل الهندسية هنا..."
+              />
+            </div>
+
+            <div>
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "10px",
+                  color: "#888",
+                  marginBottom: "4px",
+                }}
+              >
+                صورة توضيحية (رفع محلي أو مسار)
+              </label>
+              <div style={{ display: "flex", gap: "6px" }}>
+                <input
+                  type="text"
+                  value={editingHotspot.infoImage || ""}
+                  onChange={(e) =>
+                    setEditingHotspot({
+                      ...editingHotspot,
+                      infoImage: e.target.value,
+                    })
+                  }
+                  style={{
+                    flex: 1,
+                    padding: "6px",
+                    backgroundColor: "#000",
+                    border: "1px solid #333",
+                    color: "white",
+                    borderRadius: "4px",
+                    fontSize: "12px",
+                    outline: "none",
+                  }}
+                  placeholder="/uploads/hotspots/..."
+                />
+                <label
+                  style={{
+                    cursor: "pointer",
+                    backgroundColor: "#222",
+                    color: "#00ffcc",
+                    border: "1px solid #333",
+                    padding: "0 10px",
+                    borderRadius: "4px",
+                    display: "flex",
+                    alignItems: "center",
+                    fontSize: "12px",
+                    fontWeight: "bold",
+                    opacity: isUploading ? 0.5 : 1,
+                  }}
+                  title="رفع صورة من الجهاز"
+                >
+                  {isUploading ? "⏳..." : "رفع 📂"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    style={{ display: "none" }}
+                    onChange={handleImageUpload}
+                    disabled={isUploading}
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "10px",
+                  color: "#888",
+                  marginBottom: "4px",
+                }}
+              >
+                رابط خارجي للمزيد (External Link)
+              </label>
+              <input
+                type="text"
+                value={editingHotspot.infoLink || ""}
+                onChange={(e) =>
+                  setEditingHotspot({
+                    ...editingHotspot,
+                    infoLink: e.target.value,
+                  })
+                }
+                style={{
+                  width: "100%",
+                  padding: "6px",
+                  backgroundColor: "#000",
+                  border: "1px solid #333",
+                  color: "white",
+                  borderRadius: "4px",
+                  fontSize: "12px",
+                  outline: "none",
+                }}
+                placeholder="https://"
+              />
+            </div>
+          </div>
+        )}
+
+        <div
+          style={{
+            display: "flex",
+            gap: "10px",
+            marginBottom: "12px",
+            marginTop: "12px",
+          }}
+        >
+          <div style={{ flex: 1 }}>
+            <label
+              style={{
+                display: "block",
+                fontSize: "11px",
+                color: "#aaa",
+                marginBottom: "4px",
+              }}
+            >
+              حجم النقطة:
+            </label>
+            <input
+              type="range"
+              min="0.5"
+              max="2"
+              step="0.1"
+              value={editingHotspot.opacity || 1}
+              onChange={(e) =>
+                setEditingHotspot({
+                  ...editingHotspot,
+                  opacity: parseFloat(e.target.value),
+                })
+              }
+              style={{ width: "100%" }}
+            />
+          </div>
+          <div style={{ flex: 1 }}>
+            <label
+              style={{
+                display: "block",
+                fontSize: "11px",
+                color: "#aaa",
+                marginBottom: "4px",
+              }}
+            >
+              الدوران:
+            </label>
+            <input
+              type="range"
+              min="0"
+              max="360"
+              step="1"
+              value={editingHotspot.rotation || 0}
+              onChange={(e) =>
+                setEditingHotspot({
+                  ...editingHotspot,
+                  rotation: parseInt(e.target.value),
+                })
+              }
+              style={{ width: "100%" }}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div
+        style={{
+          padding: "12px 16px",
+          backgroundColor: "#111",
+          borderTop: "1px solid #222",
+          display: "flex",
+          gap: "10px",
+        }}
+      >
+        <button
+          onClick={handleSaveEdit}
+          style={{
+            flex: 1,
+            backgroundColor: "#00ffcc",
+            color: "#000",
+            border: "none",
+            padding: "8px",
+            borderRadius: "6px",
+            fontWeight: "bold",
+            cursor: "pointer",
+          }}
+        >
+          حفظ التعديلات
+        </button>
+        <button
+          onClick={handleDeleteHotspot}
+          style={{
+            backgroundColor: "#ff0044",
+            color: "#fff",
+            border: "none",
+            padding: "8px 12px",
+            borderRadius: "6px",
+            fontWeight: "bold",
+            cursor: "pointer",
+          }}
+          title="حذف هذه النقطة"
+        >
+          🗑️
+        </button>
+      </div>
     </div>
   );
 }

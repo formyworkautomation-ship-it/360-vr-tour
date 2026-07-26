@@ -15,6 +15,15 @@ export const getHotspotStyle = (
     `;
   }
   switch (type) {
+    case "rich-info":
+      return `
+        <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; opacity: ${opacity}; transform: rotate(${rotation}deg); transition: transform 0.2s;">
+          <div style="position: absolute; width: 100%; height: 100%; background: rgba(0, 255, 204, 0.3); border-radius: 50%; animation: pulse-animation 2s infinite;"></div>
+          <div style="position: relative; background: rgba(0,0,0,0.8); width: 34px; height: 34px; border-radius: 50%; border: 2px solid #00ffcc; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,255,204,0.4);">
+            <span style="color: #00ffcc; font-family: serif; font-weight: bold; font-size: 20px; font-style: italic; line-height: 1;">i</span>
+          </div>
+        </div>
+      `;
     case "ground-radar":
       return `
         <div class="hs-ground-radar" style="opacity: ${opacity};">
@@ -62,17 +71,10 @@ export const getHotspotStyle = (
   }
 };
 
-// --- دالة رياضية جديدة لحساب الحجم بناءً على البعد الرأسي (Pitch) ---
-// pitch = 0 (الأفق) => أصغر حجم
-// pitch = -PI/2 (أسفل الكاميرا) => أكبر حجم
 export const calculateScale = (pitch: number) => {
-  // أخذ القيمة المطلقة لتجنب الانعكاس، 0=الأفق (أبعد)، 1.57=رأسي (أقرب)
   const absPitch = Math.abs(pitch);
   const ratio = Math.min(1, absPitch / (Math.PI / 2));
-
-  const minScale = 0.65; // حجم أصغر في الأفق (بعيد) لزيادة الواقعية
-  const maxScale = 2.5; // حجم كبير أسفل الكاميرا
-
-  // منحنى تكبير أسي لجعل الانتقال طبيعياً
+  const minScale = 0.65;
+  const maxScale = 2.5;
   return minScale + (maxScale - minScale) * Math.pow(ratio, 1.8);
 };
