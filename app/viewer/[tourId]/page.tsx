@@ -25,10 +25,18 @@ export default function ViewerPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // التحويل التلقائي الذكي: قراءة محلية أثناء التطوير، وقراءة سحابية مباشرة على Vercel
-  const r2PublicUrl =
+  // التحويل التلقائي الذكي: دعم كل مسميات المتغيرات مع معالجة وتصحيح أي نقص في الشرطات أو علامات تنصيص
+  const rawR2Url =
     process.env.NEXT_PUBLIC_R2_PUBLIC_URL ||
+    process.env.NEXT_PUBLIC_IMAGE_BASE_URL ||
     "https://pub-b6034bcac1434951aa26f927765bf856.r2.dev";
+
+  // تطبيع وتنظيف الرابط برمجياً (حذف علامات التنصيص الزائدة، تصحيح https:/ إلى https://، وإزالة الشرطات المائلة في النهاية)
+  const r2PublicUrl = rawR2Url
+    .replace(/["']/g, "")
+    .replace(/^(https?):\/(?!\/)/, "$1://")
+    .replace(/\/+$/, "");
+
   const cloudBaseUrl =
     process.env.NODE_ENV === "production"
       ? `${r2PublicUrl}/${tourId}`
